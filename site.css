@@ -630,9 +630,10 @@
 .sol.is-flow .sol-card { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .sol.is-flow .sol-card.is-wait { transform: translateX(100%); transition: none; }
 @media (hover: hover) {
-  .sol.is-live .sol-go:enabled:hover .sol-go-a, .sol.is-live .sol-go:enabled:hover .sol-go-b { transition: transform 0.6s cubic-bezier(0.53, 0, 0, 1); }
-  .sol.is-live .sol-go:enabled:hover .sol-go-a { transform: translateY(calc(100% + 1px)); }
-  .sol.is-live .sol-go:enabled:hover .sol-go-b { transform: translateY(0); }
+  /* .is-mute: címkére kattintás után, amíg az egér le nem megy a címkékről (a lap scriptje adja): az álló egér alá csúszó címke nem vált zöldre */
+  .sol.is-live:not(.is-mute) .sol-go:enabled:hover .sol-go-a, .sol.is-live:not(.is-mute) .sol-go:enabled:hover .sol-go-b { transition: transform 0.6s cubic-bezier(0.53, 0, 0, 1); }
+  .sol.is-live:not(.is-mute) .sol-go:enabled:hover .sol-go-a { transform: translateY(calc(100% + 1px)); }
+  .sol.is-live:not(.is-mute) .sol-go:enabled:hover .sol-go-b { transform: translateY(0); }
 }
 /* Referenciák sávjai (.stk-ref): három sáv; a bal cellában csak a sorszám, a jobb cellában címke, cím, leírás és megjegyzés, gomb nélkül */
 .stk-ref { --stk-last: 2; }
@@ -770,7 +771,8 @@
 /* ---- Lépcső-ábra a „Három lépés” mellett: három fok és a zöld kocka. A kocka helyét a lépések állása adja (--sp, 0-tól 5-ig):
    0-nál a levegőben áll a lépcső előtt, az 1. görgetésre ívben az első fokra kerül, a 3.-ra a másodikra, az 5.-re a harmadikra.
    Minden út ív: a kocka a levegőben megy át, a következő fok sarka fölött (--q1, --q2, --q3: a három út állása 0-tól 1-ig). */
-.stair-cube { --q1: clamp(0, var(--sp), 1); --q2: clamp(0, calc(var(--sp) - 2), 1); --q3: clamp(0, calc(var(--sp) - 4), 1); }
+/* A fokok közti út két görgetés: amikor a két lépés közti vonal zöld (--sp 2, illetve 4), a kocka félúton, az ív tetején van a levegőben. */
+.stair-cube { --q1: clamp(0, var(--sp), 1); --q2: clamp(0, calc((var(--sp) - 1) / 2), 1); --q3: clamp(0, calc((var(--sp) - 3) / 2), 1); }
 .sfig .stair-cube { transform: translate3d(calc((22 * (var(--q1) + var(--q2) + var(--q3)) - 22) * var(--u)), 0, calc((22 - 14 * var(--q1) + 10 * (var(--q2) + var(--q3)) + 24 * var(--q1) * (1 - var(--q1)) + 48 * (var(--q2) * (1 - var(--q2)) + var(--q3) * (1 - var(--q3)))) * var(--u))); }
 /* 02: alapból mindhárom kocka piros a tálcáján. Rámutatásra a tálcák kiürülnek, és 3 s-os körben fut az animáció:
    1 s alatt egymás után leesik a három szürke kocka (fent, középen, lent), sorban zöldre villannak és vissza szürkére,

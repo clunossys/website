@@ -1075,6 +1075,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     this.glideStop();
+    this.solUnmute();
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('wheel', this.onWheel);
     window.removeEventListener('resize', this.onScroll);
@@ -1278,7 +1279,34 @@ class Component extends DCLogic {
     if (Math.abs(y - now) < 1) { return; }
     // ez a mozgás nem egérgörgetés: a görgetés hosszának mérésébe nem számít bele
     if (this.gest) { this.gest.bad = true; }
-    if (smooth) { this.glide(now, y); } else { window.scrollTo(0, y); }
+    if (smooth) { this.solMute(); this.glide(now, y); } else { window.scrollTo(0, y); }
+  }
+  // Kattintás után a címkék elcsúsznak, és az álló egér alá másik címke kerül: azon ne induljon el a zöld áttűnés (.is-mute).
+  // A némítás addig tart, amíg az egér tényleg el nem mozdul, és le nem megy a címkékről; utána újra rámutatva a szokott módon vált.
+  // (Görgetés után a böngésző ugyanarra a pontra is küld egérmozgást: az nem számít elmozdulásnak.)
+  solMute() {
+    var s = this.sol, self = this;
+    if (!s || !s.el) { return; }
+    this.solUnmute();
+    // az egér helye a kattintáskor (billentyűről indítva nincs: akkor az első egérmozgás helye számít)
+    var ev = window.event;
+    var ref = ev && ev.type === 'click' && ev.detail > 0 ? [ev.clientX, ev.clientY] : null;
+    var mv = function (e) {
+      if (!ref) { ref = [e.clientX, e.clientY]; return; }
+      if (e.clientX === ref[0] && e.clientY === ref[1]) { return; }
+      if (e.target && e.target.closest && e.target.closest('.sol-go')) { return; }
+      self.solUnmute();
+    };
+    s.el.classList.add('is-mute');
+    document.addEventListener('mousemove', mv, true);
+    this.mute = { el: s.el, mv: mv };
+  }
+  solUnmute() {
+    var m = this.mute;
+    if (!m) { return; }
+    m.el.classList.remove('is-mute');
+    document.removeEventListener('mousemove', m.mv, true);
+    this.mute = null;
   }
   // Gördülés saját időzítéssel (a böngésző beépített sima görgetése ehhez lassú volt): egy kártyányi út kb. 0,23 s,
   // három kártyányi kb. 0,32 s, gyors indulással és lassuló érkezéssel. Ha a látogató közben görget, koppint
@@ -1386,8 +1414,8 @@ class Component extends DCLogic {
       st.timer = setTimeout(function () { if (st.on) { self.autoPlay(el, st); } }, 900);
     }, ((parseFloat(d) || 1) + 2) * 1000);
   }
-  // A lépcső kockája: a levegőből az első fokra (1), onnan a másodikra (3), majd a harmadikra (5) lép; a köztes állások
-  // (2, 4) a lépések vonalai, ott a kocka áll, ezért azokat átmenet nélkül állítjuk be. A lépések kerete közben zöld marad.
+  // A lépcső kockája: a levegőből az első fokra (1), onnan a másodikra (3), majd a harmadikra (5) lép; egy fokról a következőre
+  // egyetlen ívben megy át (1-ről 3-ra, 3-ról 5-re). A lépések kerete közben zöld marad.
   autoCube(el, st) {
     var self = this;
     var jump = function (v) { el.classList.remove('is-auto'); el.style.setProperty('--sp', String(v)); void el.offsetWidth; el.classList.add('is-auto'); };
@@ -1397,7 +1425,7 @@ class Component extends DCLogic {
     var step = function () {
       if (!st.on) { return; }
       if (i >= seq.length) { self.autoCube(el, st); return; }
-      jump(seq[i][0] - 1);
+      jump(i === 0 ? 0 : seq[i][0] - 2);
       el.style.setProperty('--sp', String(seq[i][0]));
       st.timer = setTimeout(step, seq[i][1]);
       i++;
@@ -1410,7 +1438,8 @@ class Component extends DCLogic {
   }
   // Három lépés: amikor a blokk a fejléc alá ér, rögzül (.is-live), és onnantól még öt görgetésig a helyén marad.
   // A --sp görgetésenként eggyel nő: 1 = az 1-es kerete zöld, 2 = az 1-2 közti vonal, 3 = a 2-es kerete, 4 = a 2-3 közti vonal,
-  // 5 = a 3-as kerete. A lépcső kockája az 1., a 3. és az 5. görgetésre lép (a site.css-ben a --sp-ből számol).
+  // 5 = a 3-as kerete. A lépcső kockája az 1. görgetésre az első fokra lép; a 2. és a 4. görgetésnél (zöld vonal) félúton van
+  // a levegőben a két fok között, a 3. és az 5. görgetésre érkezik meg a következő fokra (a site.css-ben a --sp-ből számol).
   // Alacsony ablakban a blokk előbb feljebb áll meg (--steps-top), aztán a lépések közei szűkülnek (--steps-gap), hogy kiférjen;
   // ha így sem fér ki, a három lépésnek kell látszania, a zárómondat lejjebb marad. Ha még az sem fér ki, nincs rögzítés,
   // de a zöld ugyanúgy végigfut: a lépések akkor váltanak, amikor görgetés közben a képernyő közepe tájára érnek (.is-flow).
