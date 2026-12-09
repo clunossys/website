@@ -267,6 +267,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() {
     clearTimeout(this.closeT);
+    clearTimeout(this.settleT);
     if (!this.rootEl) { return; }
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('wheel', this.onWheel);
@@ -289,7 +290,7 @@ class Component extends DCLogic {
     var caps = Array.prototype.slice.call(word.querySelectorAll('.sw')).map(function (el) {
       return { el: el, lo: el.querySelector('.a'), up: el.querySelector('.b') };
     });
-    groups.forEach(function (el) { el.style.width = ''; el.style.opacity = ''; });
+    groups.forEach(function (el) { el.style.width = ''; el.style.opacity = ''; el.style.visibility = ''; });
     caps.forEach(function (c) { c.el.style.width = ''; c.lo.style.transform = ''; c.up.style.transform = ''; });
     this.groups = groups;
     this.caps = caps;
@@ -378,6 +379,7 @@ class Component extends DCLogic {
       var e = self.smooth(self.clamp((q - i * stagger) / (1 - (n - 1) * stagger)));
       el.style.width = (self.widths[i] * (1 - e)).toFixed(2) + 'px';
       el.style.opacity = self.clamp(1 - e * 1.35).toFixed(3);
+      el.style.visibility = e >= 1 ? 'hidden' : '';
     });
   }
   step(now) {
@@ -387,13 +389,28 @@ class Component extends DCLogic {
     this.progress = this.progress < this.target ? Math.min(this.target, this.progress + delta) : Math.max(this.target, this.progress - delta);
     this.paint(this.progress);
     if (this.progress !== this.target) { this.frame = requestAnimationFrame(this.step); }
-    else { this.frame = null; this.lastTime = null; }
+    else { this.frame = null; this.lastTime = null; this.settle(); }
+  }
+  // Az átalakulás alatt a logó saját rétegen fut; a végén a réteg megszűnik, így a böngésző az egész területet újrarajzolja.
+  // E nélkül tört nagyításnál (pl. 67 vagy 80%-os zoom) a halványuló betűk utolsó képpontoszlopa vékony vonalként ott ragadhat.
+  settle() {
+    var self = this, logo = this.logoEl;
+    if (!logo) { return; }
+    logo.style.willChange = '';
+    var bar = logo.parentNode;
+    if (!bar) { return; }
+    bar.style.transform = 'translateZ(0)';
+    clearTimeout(this.settleT);
+    this.settleT = setTimeout(function () { bar.style.transform = ''; }, 120);
   }
   setTarget(v) {
     if (v === this.target) { return; }
     this.target = v;
-    if (this.reduce && this.reduce.matches) { this.progress = v; this.paint(v); return; }
-    if (this.frame === null) { this.lastTime = null; this.frame = requestAnimationFrame(this.step); }
+    if (this.reduce && this.reduce.matches) { this.progress = v; this.paint(v); this.settle(); return; }
+    if (this.frame === null) {
+      if (this.logoEl) { clearTimeout(this.settleT); this.logoEl.style.willChange = 'transform'; this.logoEl.parentNode.style.transform = ''; }
+      this.lastTime = null; this.frame = requestAnimationFrame(this.step);
+    }
   }
   onScroll() { if (this.atTop()) { this.setTarget(0); } else { this.setTarget(1); } }
   onWheel(e) { if (e.deltaY > 0) { this.setTarget(1); } else if (e.deltaY < 0 && this.atTop()) { this.setTarget(0); } }
