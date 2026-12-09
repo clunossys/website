@@ -31,12 +31,16 @@
 [data-theme="dark"] {
   --bg: #09090B; --surface: #131316; --line: #27272A; --text: #FAFAFA; --text-soft: #D4D4D8; --text-muted: #A1A1AA;
   --wall: #71717A; --thread: #34D399; --thread-text: #34D399; --on-thread: #09090B; --focus: #34D399; --alert: #F87171;
+  /* dim: a kijelentések még nem világos szavai és az ábrák felületének pontjai; fig-edge: az ábrák élei */
+  --dim: #71717A; --fig-edge: #A1A1AA;
   --hover: rgba(255, 255, 255, 0.05);
   color-scheme: dark;
 }
 [data-theme="light"] {
   --bg: #FAFAFA; --surface: #FFFFFF; --line: #E4E4E7; --text: #09090B; --text-soft: #3F3F46; --text-muted: #52525B;
   --wall: #71717A; --thread: #059669; --thread-text: #047857; --on-thread: #FFFFFF; --focus: #047857; --alert: #DC2626;
+  /* világos háttéren a wall szürkéje ezekre túl sötét: itt egy-egy fokkal világosabbak (2026. 12. 03.) */
+  --dim: #A1A1AA; --fig-edge: #71717A;
   --hover: rgba(9, 9, 11, 0.04);
   color-scheme: light;
 }
@@ -91,15 +95,18 @@
 
 /* ---------- Gomb és szöveges link ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border: 1px solid var(--text); border-radius: var(--radius-md); background: var(--text); color: var(--bg); font-family: var(--font-body); font-weight: 500; font-size: 15px; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.btn:hover, .btn.is-hover { background: var(--text-muted); border-color: var(--text-muted); }
+.btn.is-hover { background: var(--text-muted); border-color: var(--text-muted); }
+@media (hover: hover) { .btn:hover { background: var(--text-muted); border-color: var(--text-muted); } }
 .btn-sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
 .btn-ghost { background: transparent; color: var(--text); }
-.btn-ghost:hover, .btn-ghost.is-hover { background: var(--surface); border-color: var(--text); }
+.btn-ghost.is-hover { background: var(--surface); border-color: var(--text); }
+@media (hover: hover) { .btn-ghost:hover { background: var(--surface); border-color: var(--text); } }
 .btn-block { width: 100%; }
 .btn-pill { border-radius: var(--radius-pill); }
 .is-focus { outline: 2px solid var(--focus); outline-offset: 4px; }
 .link { color: var(--thread-text); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.link:hover, .link.is-hover { text-decoration-thickness: 2px; }
+.link.is-hover { text-decoration-thickness: 2px; }
+@media (hover: hover) { .link:hover { text-decoration-thickness: 2px; } }
 
 /* ---------- Rács és szakaszok ---------- */
 .wrap { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: 40px; }
@@ -123,14 +130,14 @@
 .hdr { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
 /* A fejléc végleges: az oldal új alapértékei (15 px, 1,6 sorköz, betűköz) helyett a sajátjait tartja */
 .hdr { font-size: 17px; line-height: 1.55; letter-spacing: normal; }
-.mm .btn { min-height: 48px; font-size: 16px; }
 .hdr[data-state="scrolled"] { border-bottom-color: var(--line); }
 .hdr-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; max-width: 1280px; height: var(--header-h); margin-inline: auto; padding-inline: 40px; }
 .hdr .logo { transform-origin: left center; }
 .hdr[data-state="scrolled"] .logo { transform: scale(0.84); }
-.hdr-nav { display: flex; align-items: center; gap: 2px; }
+.hdr-nav { display: flex; align-items: center; gap: 2px; margin-left: auto; }
 .nav-item { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); font-family: var(--font-body); font-weight: 500; font-size: 14px; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.nav-item:hover, .nav-item[aria-expanded="true"] { background: var(--surface); color: var(--text); }
+.nav-item[aria-expanded="true"] { background: var(--surface); color: var(--text); }
+@media (hover: hover) { .nav-item:hover { background: var(--surface); color: var(--text); } }
 .nav-item[aria-current="page"] { color: var(--text); text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 8px; }
 /* A választó a Rólunk feliratától és a Konzultáció gomb szélétől egyforma messze van (22 px) */
 .nav-sep { flex: none; width: 1px; height: 16px; margin: 0 20px 0 8px; background: var(--line); }
@@ -139,7 +146,13 @@
 .chev { flex: none; transition: transform 0.15s ease; }
 .nav-item[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .hdr-menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text); cursor: pointer; }
-.hdr-menu-btn:hover { background: var(--surface); }
+@media (hover: hover) { .hdr-menu-btn:hover { background: var(--surface); } }
+/* Témaváltó: csak ikon, gomb-keret nélkül. Világos témában hold látszik (sötétre vált), sötétben nap (világosra vált).
+   A fejlécsáv jobb szélén áll: asztalon a Konzultáció gomb után, mobilon a menügomb előtt. Az ikon széle a tartalom jobb széléhez ér. */
+.hdr-tools { flex: none; display: flex; align-items: center; margin: 0 -7px 0 -12px; }
+.hdr-theme { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--text-muted); cursor: pointer; }
+@media (hover: hover) { .hdr-theme:hover { color: var(--text); } }
+.hdr-theme svg { width: 18px; height: 18px; }
 
 /* Rögzített fejléc: a valódi oldalon position: fixed (a tartalom felső margója --header-h).
    A canvason a lapon belüli .hdr-slot tartja a helyén, mert a lap gyökere konténer. */
@@ -156,14 +169,6 @@
 .lw .sw .a { display: block; }
 .lw .sw .b { position: absolute; left: 0; top: 0; opacity: 0; }
 
-/* Tömör téma kapcsoló (lábléc) és teljes (mobil menü) */
-.ts { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: var(--radius-md); }
-.ts button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--text-muted); cursor: pointer; }
-.ts button:hover { color: var(--text); }
-.ts button[aria-checked="true"] { background: var(--text); color: var(--bg); }
-.ts button:focus-visible { outline-offset: 2px; }
-.ts-full { display: flex; width: 100%; }
-.ts-full button { flex: 1 1 0; width: auto; height: 44px; padding: 0 10px; font-family: var(--font-body); font-weight: 500; font-size: 14px; }
 
 /* Szolgáltatások panel (a linear.app lenyíló paneljének mintájára) */
 /* A panel kicsit rálóg a fejlécre: a fejléc alsó vonala pont a belső doboz felső szélére esik (1 px keret + 8 px belső margó) */
@@ -182,10 +187,11 @@
 /* Rámutatás a panelen: világosabb réteg és halvány keret, 0,12 s ease-out-quad átmenettel (mint a linear.app-on) */
 .pi, .ps, .panel-strip { border: 1px solid transparent; transition: background-color 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94), border-color 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .pi { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: var(--radius-md); color: var(--text); text-decoration: none; }
-.pi:hover, .pi.is-hover, .ps:hover, .ps.is-hover, .panel-strip:hover, .panel-strip.is-hover { background: var(--hover); border-color: var(--line); }
+.pi.is-hover, .ps.is-hover, .panel-strip.is-hover { background: var(--hover); border-color: var(--line); }
+@media (hover: hover) { .pi:hover, .ps:hover, .panel-strip:hover { background: var(--hover); border-color: var(--line); } }
 /* A panel betűi a linear.app paneljének méretén: 13 px, 1,5 sorköz, -0,01 em; a név 500-as, a leírás 400-as */
 .pi-t { display: flex; align-items: center; gap: 8px; font-weight: 500; font-size: 13px; line-height: 1.5; letter-spacing: -0.01em; }
-.pi[aria-current="page"] .pi-t::before, .ps[aria-current="page"]::before, .mm-sub a[aria-current="page"]::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--thread); }
+.pi[aria-current="page"] .pi-t::before, .ps[aria-current="page"]::before, .mm-list a[aria-current="page"]::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--thread); }
 .pi-d { font-size: 13px; line-height: 1.5; letter-spacing: -0.01em; color: var(--text-muted); }
 .panel-side { padding: 12px 8px; }
 /* A jobb oszlop pontjai (a linear.app mintájára): normál vastagság, text szín. Így erősebbek a leírásoknál (text-muted), de halkabbak a félkövér címeknél. */
@@ -197,18 +203,21 @@
 /* A nyíl a linear.app mintájára kisebb (12 px-es szöveg méretéhez igazodik) és halványabb (wall) */
 .panel-more svg { flex: none; width: 10px; height: 10px; color: var(--wall); }
 
-/* Mobil menü (teljes képernyős panel) */
-.mm { display: flex; flex-direction: column; min-height: 780px; padding: 8px 20px 24px; background: var(--bg); border-top: 1px solid var(--line); }
-.mm-group { padding-block: 16px 8px; }
-.mm-group-title { font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3; padding-bottom: 8px; }
-.mm-sub { border-left: 1px solid var(--line); margin-left: 2px; }
-.mm-sub + .mm-sub { margin-top: 12px; }
-.mm-sub a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding-left: 16px; color: var(--text); font-size: 16px; text-decoration: none; }
-.mm-all { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; }
-.mm-main a { display: flex; align-items: center; min-height: 52px; border-top: 1px solid var(--line); color: var(--text); font-family: var(--font-display); font-weight: 700; font-size: 20px; line-height: 1.3; text-decoration: none; }
-.mm-main a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--thread); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.mm-foot { display: flex; flex-direction: column; gap: 20px; margin-top: auto; padding-top: 32px; }
-.mm-foot-label { font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+/* Mobil menü (teljes képernyős panel, a linear.app mobil menüjének mintájára): a fejléc sorában a logó, a Konzultáció gomb
+   és a bezáró X áll (a témaváltó ilyenkor nem látszik); alatta csoportok: kis, halvány csoportnév, alatta nagy feliratú linkek.
+   Nincs elválasztó vonal, a csoportokat a köz tagolja. Az utolsó csoportnak (Kinek?, Rólunk) nincs neve.
+   A lapokon (ahol a fejlécet a .hdr-slot tartja) a panel a fejléc alatti képernyőt tölti ki, és ha a tartalma hosszabb, magában gördül. */
+.mm { min-height: 780px; padding: 12px 20px 48px; background: var(--bg); }
+.hdr-slot .mm { min-height: min(780px, calc(100vh - 64px)); min-height: min(780px, calc(100dvh - 64px)); max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow-y: auto; overscroll-behavior: contain; }
+.mm-nav { animation: mm-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+@keyframes mm-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+.mm-group + .mm-group { margin-top: 28px; }
+.mm-label { margin-bottom: 4px; font-family: var(--font-body); font-weight: 400; font-size: 14px; line-height: 1.4; color: var(--text-muted); }
+.mm-list a { display: flex; align-items: center; gap: 12px; min-height: 44px; color: var(--text); font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; text-decoration: none; }
+.mm-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 4px; color: var(--text-muted); font-size: 15px; text-decoration: none; }
+.mm-more svg { flex: none; width: 12px; height: 12px; }
+/* A Konzultáció gomb a fejléc sorában csak nyitott mobil menünél látszik */
+.mm-cta { display: none; }
 
 /* ---------- Főoldal ---------- */
 /* Főoldal: bemutatkozó nyitó szakasz (szöveg balra, nagy logó jobbra) */
@@ -233,21 +242,23 @@
 .intro-lead { margin-top: 28px; max-width: 46ch; }
 .intro-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .btn-thread { background: var(--thread-text); border-color: var(--thread-text); color: var(--on-thread); outline: 2px solid transparent; outline-offset: 0px; transition: outline-color 0.15s ease, outline-offset 0.15s ease; }
-.btn-thread:hover, .btn-thread.is-hover { background: var(--thread-text); border-color: var(--thread-text); outline-color: var(--thread-text); outline-offset: 4px; }
+.btn-thread.is-hover { background: var(--thread-text); border-color: var(--thread-text); outline-color: var(--thread-text); outline-offset: 4px; }
+@media (hover: hover) { .btn-thread:hover { background: var(--thread-text); border-color: var(--thread-text); outline-color: var(--thread-text); outline-offset: 4px; } }
 .btn-thread:focus-visible { outline-color: var(--focus); outline-offset: 4px; }
 .btn-line { background: transparent; border-color: var(--wall); color: var(--text); }
-.btn-line:hover, .btn-line.is-hover { background: var(--surface); border-color: var(--text); }
+.btn-line.is-hover { background: var(--surface); border-color: var(--text); }
+@media (hover: hover) { .btn-line:hover { background: var(--surface); border-color: var(--text); } }
 .intro-art { grid-column: 8 / span 5; display: flex; justify-content: center; }
 
 /* Nagy labirintus 3D-ben, pontokból, mint egy skicc a tervezőasztalon (a jel felirat nélkül).
    Falak: 12 egység magasak (a 96 egységes rajzon), a négyzet valódi kocka (10 × 10 × 10). Minden lap átlátszó, csak pontok:
-   a felületeken ritkább pontrács (wall), az éleken sűrű pontsor (text-muted), alatta halvány pontrácsos alaplap.
+   a felületeken ritkább pontrács (dim), az éleken sűrű pontsor (fig-edge), alatta halvány pontrácsos alaplap (wall).
    Nézőpont: a jobb alsó sarok és az alsó él közepe közötti irányból (22,5°), 48°-kal felülről, a tárgy közepére nézve.
    48°-nál a külső és a belső fal már nem takarja egymást (41°-nál válnak szét, itt kb. 2 egység rés van köztük).
    Az alaplap pontrácsa a tárgyon túl is folytatódik: asztalon az egész első blokkot kitölti, mobilon az ábra sávját.
    A jel mérete a lap szélességével nő (340 és 460 px között), hogy a kapun kilépő kockának jobbra maradjon hely. */
 .hero-logo { --hl-mark: clamp(340px, calc(36cqw - 12px), 460px); --u: calc(var(--hl-mark) / 96); --hl-d: 12; --hl-c: 10; --hl-az: 22.5deg; --hl-el: 48deg; --hl-lift: calc(var(--hl-mark) * -0.03); --fl-x0: -520; --fl-x1: 220; --fl-y0: -280; --fl-y1: 220; position: relative; flex: none; width: var(--hl-mark); height: calc(var(--hl-mark) * 0.84); perspective: calc(var(--hl-mark) * 4); perspective-origin: 50% calc(50% + var(--hl-lift)); user-select: none; }
-.hl-board { --sc: var(--wall); --ec: var(--text-muted); position: absolute; left: 50%; top: calc(50% + var(--hl-lift)); width: var(--hl-mark); height: var(--hl-mark); margin: calc(var(--hl-mark) / -2) 0 0 calc(var(--hl-mark) / -2); transform-style: preserve-3d; transform: rotateX(calc(90deg - var(--hl-el))) rotateZ(var(--hl-az)) translateZ(calc(var(--hl-d) * var(--u) * -0.5)); }
+.hl-board { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); position: absolute; left: 50%; top: calc(50% + var(--hl-lift)); width: var(--hl-mark); height: var(--hl-mark); margin: calc(var(--hl-mark) / -2) 0 0 calc(var(--hl-mark) / -2); transform-style: preserve-3d; transform: rotateX(calc(90deg - var(--hl-el))) rotateZ(var(--hl-az)) translateZ(calc(var(--hl-d) * var(--u) * -0.5)); }
 .hl-cube { --sc: var(--thread); --ec: var(--thread-text); --hl-h: var(--hl-c); position: absolute; left: calc(43 * var(--u)); top: calc(43 * var(--u)); width: calc(10 * var(--u)); height: calc(10 * var(--u)); transform-style: preserve-3d; }
 /* Pontok: felület 2 egységenként, él 0,75 egységenként */
 .hl-board i { --sg: calc(2 * var(--u)); --eg: calc(0.75 * var(--u)); --dr: max(0.6px, calc(0.14 * var(--u))); --er: max(0.7px, calc(0.2 * var(--u))); --sdot: radial-gradient(circle, var(--sc) 0 var(--dr), transparent calc(var(--dr) + 0.6px)); --edot: radial-gradient(circle, var(--ec) 0 var(--er), transparent calc(var(--er) + 0.6px)); position: absolute; }
@@ -269,13 +280,93 @@
    (35 egység/s) végigmegy a labirintuson, kilép a kapun, és egy kockányira a faltól megáll; ott marad, amíg az egér az ábrán van.
    Az egér levételekor ugyanazon az úton, ugyanazzal a tempóval megy vissza, akár félútról is. Áttűnés nincs. */
 .hl-cube { transform: translate(calc(var(--cx, 0) * var(--u)), calc(var(--cy, 0) * var(--u))); }
+/* ---- Nyitó animáció a főoldalon (első betöltéskor és újratöltéskor; a lap scriptje dönti el és indítja).
+   A lap gyökerén három osztály vezérli: .is-intro (az első rajzolástól: minden rejtve, csak a háttér látszik),
+   .is-intro-run (fut az idővonal), .is-intro-land (a jel a helyére ért). A végén a script mindet leveszi; az animációk
+   végállapota megegyezik az alapállapottal, így nincs ugrás.
+   Idővonal (másodperc):
+   0,15-0,65  a képernyő közepén egy pontból szürke, telt négyzet nő ki (.hi-sq)
+   0,65-1,3   a négyzetből kinő a jel belső fala, a nyílásával felfelé (.hi-in)
+   1,3-2,0    a belső falból kinő a külső fal, szintén felfelé nyitva (.hi-out)
+   2,0-2,8    a belső fal negyed fordulatot tesz az óramutató járásával ellentétesen, a külső azzal megegyezően;
+              közben a négyzet zöldre vált. A végén ez a jel végleges alakja.
+   2,75-3,25  a telt jel pontokra bomlik: a felületén pontrács nyílik (a pontok a labirintus tetejének pontjai), a pontok
+              a végleges méretükre húzódnak össze (.hi-logo maszkja, --hr); 3,0-3,3 között áttűnik alatta a pontozott
+              labirintus (felülnézetből, ugyanott, ugyanakkora), 3,1-3,35 között a telt jel maradéka eltűnik.
+              Korábban (2026. 12. 04. előtt) ez egyetlen képkocka alatt történt 3,0-nál.
+   3,1        megjelenik az alaplap pontrácsa
+   3,25-4,5   felülről megérkezik a fejléc; a labirintus elcsavarodva és megdőlve térbelivé válik, és a helyére úszik
+              (és megnő) a nyitó szakaszban
+   3,5-4,3    balról beúszik a szöveg, és balról kihúzódik a szakasz alsó vonala
+   5,15       vége
+   Bármilyen beavatkozásra (görgő, érintés, billentyű, kattintás) az animáció azonnal véget ér.
+   A telt jel (.hi-logo) a labirintus dobozában fekszik; 1,0159-szeres, mert a labirintus teteje a perspektíva miatt ennyivel
+   nagyobbnak látszik felülről. A jel a képernyő közepéről indul: a --hi-dx és --hi-dy eltolást a script méri ki. */
+.hi-logo { display: none; position: absolute; left: 50%; top: calc(50% + var(--hl-lift)); width: var(--hl-mark); height: var(--hl-mark); margin: calc(var(--hl-mark) / -2) 0 0 calc(var(--hl-mark) / -2); overflow: visible; transform: scale(1.0159); pointer-events: none; }
+.hi-logo * { transform-box: view-box; transform-origin: 48px 48px; }
+.hi-sq { fill: var(--wall); }
+.hi-in, .hi-out { fill: none; stroke: var(--wall); stroke-width: 5; }
+/* overflow-x: clip: az animáció alatt a nagyobb pontrács és a középről induló jel nem ad vízszintes görgetést (se asztalon, se mobilon) */
+.is-intro { --hi-s: 0.75; overflow-x: clip; }
+/* Az animáció alatt a nyitó szakasz sávja nem vág (a jel a képernyő valódi közepén állhat, és az alaplap pontrácsa az egész
+   képernyőt kitölti, amikor megjelenik); a pontrács ehhez jobbra és lefelé nagyobb. A sáv alatti szakasz közben a pontrács
+   fölé kerül: ahogy az alsó vonal balról kihúzódik, a szakasz háttere letakarja alatta a pontokat. */
+.is-intro .intro-band { overflow: visible; }
+.is-intro .hero-logo { --fl-x1: 560; --fl-y1: 460; }
+.is-intro .stmt { position: relative; z-index: 2; }
+.is-intro .hdr-slot { transform: translateY(-101%); }
+.is-intro .intro-text { opacity: 0; transform: translateX(-72px); }
+.is-intro .intro-art { pointer-events: none; }
+.is-intro .stmt { clip-path: inset(0 100% 0 0); }
+.is-intro .hero-logo { transform-origin: 50% calc(50% + var(--hl-lift)); transform: translate(var(--hi-dx, 0px), var(--hi-dy, 0px)) scale(var(--hi-s)); }
+.is-intro .hero-logo .hl-board { transform: rotateX(0deg) rotateZ(0deg) translateZ(calc(var(--hl-d) * var(--u) * -0.5)); }
+/* A pontozott labirintus lapjai egyenként tűnnek át (a tábla egészén nem lehet áttetszőség: az kilapítaná a térbeli elrendezést).
+   Indulás előtt rejtve vannak; futás közben a hi-dots animáció tartja őket rejtve 3,0-ig, onnan a saját áttetszőségükig viszi. */
+.is-intro:not(.is-intro-run) .hero-logo .hl-board > :is(svg, i):not(.hl-floor), .is-intro:not(.is-intro-run) .hero-logo .hl-cube > i { opacity: 0; }
+.is-intro .hero-logo .hl-floor { opacity: 0; }
+.is-intro .intro-shade-r { opacity: 0; }
+/* A telt jelen pontrács-maszk van, a labirintus tetejének pontrácsához igazítva (2 egységenként egy pont). Amíg a pont sugara
+   (--hr) 1,5 egység, a pontok teljesen összeérnek: a jel telt. Az átmenetnél a sugár a pontok végleges méretére csökken. */
+.is-intro .hi-logo { display: block; --hr: calc(1.5 * var(--u)); -webkit-mask: radial-gradient(circle, #000 0 var(--hr), transparent calc(var(--hr) + 0.6px)) 0 0 / calc(2 * var(--u)) calc(2 * var(--u)) repeat; mask: radial-gradient(circle, #000 0 var(--hr), transparent calc(var(--hr) + 0.6px)) 0 0 / calc(2 * var(--u)) calc(2 * var(--u)) repeat; }
+.is-intro .hi-sq { transform: scale(0); }
+.is-intro .hi-in { opacity: 0; transform: rotate(90deg) scale(0.3); }
+.is-intro .hi-out { opacity: 0; transform: rotate(-90deg) scale(0.44); }
+.is-intro-run .hi-sq { animation: hi-sq 3s linear both; }
+.is-intro-run .hi-in { animation: hi-in 3s linear both; }
+.is-intro-run .hi-out { animation: hi-out 3s linear both; }
+.is-intro-run .hi-logo { animation: hi-dotify 0.5s linear 2.75s both, hi-hide 0.25s ease 3.1s both; }
+.is-intro-run .hero-logo { animation: hi-fly 1.25s cubic-bezier(0.6, 0, 0.2, 1) 3.25s both; }
+.is-intro-run .hero-logo .hl-board { animation: hi-twist 1.25s cubic-bezier(0.6, 0, 0.2, 1) 3.25s both; }
+.is-intro-run .hero-logo .hl-board > :is(svg, i):not(.hl-floor), .is-intro-run .hero-logo .hl-cube > i { animation: hi-dots 0.3s ease 3s both; }
+.is-intro-run .hero-logo .hl-floor { animation: hi-floor 0.7s ease-out 3.1s both; }
+.is-intro-run .intro-shade-r { animation: hi-fade 0.4s ease 4.1s both; }
+.is-intro-run .hdr-slot { animation: hi-down 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 3.25s both; }
+.is-intro-run .intro-text { animation: hi-left 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 3.5s both; }
+.is-intro-run .stmt { animation: hi-wipe 0.8s cubic-bezier(0.6, 0, 0.2, 1) 3.5s both; }
+@keyframes hi-sq { 0%, 5% { transform: scale(0); fill: var(--wall); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); } 21.67% { transform: scale(1); fill: var(--wall); } 66.67% { transform: scale(1); fill: var(--wall); animation-timing-function: ease-in-out; } 93.33%, 100% { transform: scale(1); fill: var(--thread); } }
+@keyframes hi-in { 0%, 21.67% { opacity: 0; transform: rotate(90deg) scale(0.3); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); } 25% { opacity: 1; } 43.33% { opacity: 1; transform: rotate(90deg) scale(1); } 66.67% { opacity: 1; transform: rotate(90deg) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); } 93.33%, 100% { opacity: 1; transform: rotate(0deg) scale(1); } }
+@keyframes hi-out { 0%, 43.33% { opacity: 0; transform: rotate(-90deg) scale(0.44); animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1); } 46.67% { opacity: 1; } 66.67% { opacity: 1; transform: rotate(-90deg) scale(1); } 66.67% { opacity: 1; transform: rotate(-90deg) scale(1); animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1); } 93.33%, 100% { opacity: 1; transform: rotate(0deg) scale(1); } }
+@keyframes hi-hide { from { opacity: 1; } to { opacity: 0; } }
+/* A pont sugara úgy csökken, hogy a telt felület aránya nagyjából egyenletesen fogyjon (a lefedettség a sugár négyzetével arányos) */
+@keyframes hi-dotify { 0% { --hr: calc(1.42 * var(--u)); } 22% { --hr: calc(1 * var(--u)); } 50% { --hr: calc(0.8 * var(--u)); } 75% { --hr: calc(0.58 * var(--u)); } 90% { --hr: calc(0.38 * var(--u)); } 100% { --hr: max(0.6px, calc(0.14 * var(--u))); } }
+@keyframes hi-dots { from { opacity: 0; } }
+@keyframes hi-fly { from { transform: translate(var(--hi-dx, 0px), var(--hi-dy, 0px)) scale(var(--hi-s)); } to { transform: translate(0px, 0px) scale(1); } }
+@keyframes hi-twist { from { transform: rotateX(0deg) rotateZ(0deg) translateZ(calc(var(--hl-d) * var(--u) * -0.5)); } to { transform: rotateX(calc(90deg - var(--hl-el))) rotateZ(var(--hl-az)) translateZ(calc(var(--hl-d) * var(--u) * -0.5)); } }
+@keyframes hi-floor { from { opacity: 0; } to { opacity: 0.4; } }
+@keyframes hi-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hi-down { from { transform: translateY(-101%); } to { transform: translateY(0); } }
+@keyframes hi-left { from { opacity: 0; transform: translateX(-72px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes hi-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @media (prefers-reduced-motion: reduce) {
   .tw-caret { animation: none !important; }
   .stmt-text .w { transition: none; }
   .dbox { transition: none; }
   .rbtn, .rbtn-t1, .rbtn-t2, .rbtn-i1, .rbtn-i2, .svx-index svg { transition: none; }
-  .stk-fig:hover .dbox, .stk-fig:hover .dbox > i, .stk-fig:hover .f4-line, .stk-fig:hover .s2-icons, .stk-fig:hover .s2-l { animation: none !important; transition: none !important; }
-  .steps-pin.is-live { transition: none; }
+  .stk-fig:is(:hover, .is-play) .dbox, .stk-fig:is(:hover, .is-play) .dbox > i, .stk-fig:is(:hover, .is-play) .f4-line, .stk-fig:is(:hover, .is-play) .s2-icons, .stk-fig:is(:hover, .is-play) .s2-l { animation: none !important; transition: none !important; }
+  .steps-pin.is-live, .steps-pin.is-flow { transition: none; }
+  .mm-nav { animation: none; }
+  .sfx-ln { animation: none; }
+  .sol-go-a, .sol-go-b { transition: none !important; }
   .spread-h.is-live::before, .spread-h.is-live span:nth-child(2) { transition: none; }
   .btn-thread { transition: none; }
   .panel-stage, .pane, .pane.is-left, .pane.is-right, .pi, .ps, .panel-strip { transition: none; }
@@ -290,9 +381,14 @@
 /* --stmt-extra: görgethető lapon a szöveg ennyivel lejjebb kezd (100 px, kb. 1 görgetés), így később ér a képernyő közepére */
 .stmt { --p: 999; box-sizing: border-box; height: var(--stmt-h, auto); padding-block: calc(var(--stmt-pad, 160px) + var(--stmt-extra, 0px)) var(--stmt-padb, 105px); border-top: 1px solid var(--line); }
 .stmt-pin { position: sticky; top: var(--stmt-top, 30vh); }
+/* Ha a szöveg magasabb, mint a fejléc alatti hely (keskeny és alacsony ablak), akkor is rögzül és szavanként világosodik ki (.is-tall):
+   a rögzített doboz a fejléc alatti teljes területet kitölti (--stmt-view), a szöveg pedig a kivilágosodással együtt lassan
+   felfelé csúszik benne (--stmt-shift, a script állítja), így az éppen soron lévő szó mindig látszik. */
+.stmt.is-tall .stmt-pin { height: var(--stmt-view, auto); overflow: hidden; overflow: clip; }
+.stmt.is-tall .stmt-pin > .wrap { padding-top: 24px; transform: translateY(var(--stmt-shift, 0px)); }
 .stmt-text { max-width: 1040px; line-height: 1.3; text-wrap: pretty; }
 /* Egy szó akkor világos, ha --p >= --i + 1. Halvány: wall, világos: text; a váltás 0,4 s. */
-.stmt-text .w { color: color-mix(in srgb, var(--text) calc(clamp(0, (var(--p) - var(--i) - 1) * 1000 + 1, 1) * 100%), var(--wall)); transition: color 0.4s; }
+.stmt-text .w { color: color-mix(in srgb, var(--text) calc(clamp(0, (var(--p) - var(--i) - 1) * 1000 + 1, 1) * 100%), var(--dim, var(--wall))); transition: color 0.4s; }
 .col-head { grid-column: 1 / span 9; }
 .col-story { margin-top: 56px; align-items: start; }
 .col-a { grid-column: 1 / span 5; }
@@ -332,7 +428,7 @@
 .sit-head { margin-bottom: 192px; }
 /* A sávok alján lévő vonalhoz közvetlenül csatlakozó kijelentés: saját felső vonal nélkül */
 .stmt-join { border-top: 0; }
-/* Ugrási pont (.jump): ide érkezik a Szolgáltatások panel „Megoldásainkról bővebben” sávja (#megoldasok). Pontosan egy fejlécnyivel
+/* Ugrási pont (.jump): ide érkezik a Szolgáltatások panel „Megoldásainkról bővebben” sávja (#solutions). Pontosan egy fejlécnyivel
    a cím teteje fölött áll, saját ráhagyás nélkül, így érkezéskor a cím fölötti vonal a fejléc alsó vonalára kerül. */
 .jump { position: absolute; left: 0; top: calc(var(--sp-pt) - var(--header-h)); width: 1px; height: 1px; pointer-events: none; scroll-margin-top: 0; }
 /* Dokkolás: amikor a cím fölötti vonal pontosan a fejléc alsó vonalának sorára esik (.is-docked, a lap scriptje állítja), a fejléc
@@ -382,10 +478,162 @@
    egy sorban maradjon (10,4em-nyi hely kell). */
 .stk-sol .stk-no { justify-content: flex-end; padding: 0 32px 0 40px; white-space: nowrap; font-size: min(var(--stk-tag), calc((25cqw - 72px) / 10.4)); }
 .stk-no-tag { font-weight: inherit; text-transform: uppercase; letter-spacing: 0.02em; }
-/* A sávok alatt: egyszerű, kis betűs, kiemelt szöveges link a Minden szolgáltatásunk oldalra (nem gomb), a jobb cellák
-   szövegével egy vonalban */
-.stk-more { padding: 28px 40px 0 calc(50% + 33px); font-size: 15px; line-height: 1.5; }
-.stk-more .link { font-weight: 500; }
+/* ---- Megoldások (.sol): teljes képernyős blokk. Balra egy nagy ábra áll, jobbról csúsznak be a megoldások kártyái.
+   Élő lapon a blokk a fejléc alatt rögzül (.is-live, a lap scriptje kapcsolja be), és a görgetés viszi a --sol-p értékét
+   0-tól 4-ig: 0-nál az ábra a teljes képernyőt kitölti; 0 és 1 között az első kártya jobbról beúszik, és maga előtt tolja
+   az ábrát, ami arányosan összemegy a bal oldalra; utána a többi kártya sorban becsúszik, és teljesen ráfed az előzőre.
+   A kártya bal szélén címkesáv áll (--sol-strip széles, mindkét szélén vonallal). A kártya úgy áll meg, hogy a sáv közepe,
+   vagyis az elforgatott címke szövegének középvonala, pontosan a lap közepére essen: a kártya ezért fél sávnyival
+   szélesebb a lap felénél (--sol-in). A címkék a sávban egymás alatti, vonallal elválasztott blokkok: amikor új kártya ér
+   a helyére, a korábbi címkék blokkja eggyel lejjebb csúszik. Script nélkül, álló keretben és csökkentett mozgásnál a
+   blokk nem mozog: balra az ábra, jobbra a négy kártya egymás alatt. */
+.sol-sec { --sol-strip: clamp(44px, 4.4cqw, 64px); }
+/* --t1, --t2, --t3: a 2., 3. és 4. kártya érkezésének vége (az út 62%-ától 90%-áig megy 0-ról 1-re): ekkor csúsznak lejjebb a korábbi címkék,
+   még mielőtt az érkező kártya sávja (az út utolsó 8%-án) a helyükre érne.
+   --sol-pad: a címke fölötti és alatti hely a blokkjában. --sol-in: a kártya szélessége (a lap fele, fél sáv és a bal szél 1 px-e). */
+.sol { --stk-strip: 64px; --stk-tag: 18px; --sol-p: 4; --sol-pad: 24px; --sol-in: calc(50% + var(--sol-strip) / 2 + 1px); --t1: clamp(0, calc((var(--sol-p) - 1.62) / 0.28), 1); --t2: clamp(0, calc((var(--sol-p) - 2.62) / 0.28), 1); --t3: clamp(0, calc((var(--sol-p) - 3.62) / 0.28), 1); position: relative; border-block: 1px solid var(--line); }
+.sol-pin { display: grid; grid-template-columns: calc(100% - var(--sol-in)) minmax(0, 1fr); }
+.sol-fig { container-type: size; position: relative; display: flex; align-items: center; justify-content: center; min-height: 480px; overflow: hidden; overflow: clip; }
+/* Az ábra egysége és nagyítása a területen (.sol-fig) van megadva: --fu0 egy egység hossza nagyítás nélkül, --fs a nagyítás
+   (rögzített blokkban 2-ről 1-re megy). A rajz mérete (--sfx-w, --sfx-h) is itt áll, a generátor írja ki. */
+.sol-fig { --fu0: min(calc(90cqw / var(--sfx-w)), calc(92cqh / var(--sfx-h))); --fs: 1; }
+/* A nagy ábra helye: a rendelkezésre álló területtel arányosan nő és megy össze (4:3) */
+/* ---- A megoldások nagy ábrája (.sfx): középen a nyitó szakasz labirintusa a zöld kockával, körülötte a négy megoldás
+   egy-egy kis térbeli tárgycsoportja a kép négy sarkában (bal felső, jobb felső, jobb alsó, bal alsó: a kártyák sorrendjében).
+   A csoportok (.sfx-sat) ugyanabból a pontozott dobozkészletből állnak, mint a többi ábra; keret vagy talp nincs alattuk.
+   Mindegyiket zöld, áramló pontvonal köti a labirintushoz (.sfx-ln, a fonal).
+   A blokk állása (--sol-p) vezérli: 0-nál csak a labirintus látszik, a képernyő közepén, kétszer akkora méretben. Az első
+   kártya érkezésével az ábra a felére megy össze és a bal oldalra húzódik, közben megjelenik az első csoport. A k-adik
+   kártyánál (--i) a kártya útjának 8%-ától 58%-áig húzódik ki a vonal a labirintustól, 50%-ától 95%-áig pedig megjelenik
+   és leereszkedik a tárgycsoport. Visszafelé görgetve ugyanez visszafelé megy.
+   Álló keretben és csökkentett mozgásnál a végállapot látszik (--sol-p: 4): mind a négy csoport, áramló vonalakkal. Mobilon élő lapon
+   a csoportok ugyanúgy görgetésre jelennek meg (.is-flow).
+   Méret: --sfx-w és --sfx-h a kép szélessége és magassága egységben (a labirintus 96 egység; a generátor írja ki),
+   --u egy egység hossza. A nézőpont a nyitó ábráé (22,5°, 48°), a perspektíva gyengébb (12-szeres távolság), hogy a
+   közelebbi és a távolabbi csoportok közel egyformák legyenek. Az alaplap pontrácsa csak a tárgyak körül látszik (lásd lent: az alaplap árnyéka). */
+.sfx { --u: var(--fu0); --hl-mark: calc(96 * var(--u)); --hl-d: 12; --hl-c: 10; --hl-az: 22.5deg; --hl-el: 48deg; --hl-lift: 0px; --fl-x0: -116; --fl-x1: 124; --fl-y0: -116; --fl-y1: 108; position: relative; flex: none; width: calc(var(--sfx-w) * var(--u)); height: calc(var(--sfx-h) * var(--u)); perspective: calc(var(--hl-mark) * 12); user-select: none; pointer-events: none; }
+/* Tárgycsoport: a dobozai (.dbox) a csoport bal felső sarkához mérve állnak. Megjelenéskor a lapjai áttűnnek, a csoport 8 egységnyit ereszkedik. */
+.sfx .dbox { transition: none; }
+.sfx-sat { --q: clamp(0, calc(var(--sol-p) - var(--i)), 1); --po: clamp(0, calc((var(--q) - 0.5) / 0.45), 1); position: absolute; left: calc(var(--sx) * var(--u)); top: calc(var(--sy) * var(--u)); width: 0; height: 0; transform-style: preserve-3d; transform: translateZ(calc((1 - var(--po)) * 8 * var(--u))); }
+.sfx-sat i, .sfx-sat svg { opacity: var(--po); }
+/* Pontozott rajz a csoportban. .sfx-g: fekvő sík a csoport bal felső sarkához mérve (--bx, --by a helye, --bw, --bd a mérete), --bz
+   magasságban (alapból a talajon, 0,6 egységgel az alaplap felett). .sfx-up: álló sík, az alapvonala --bx, --by pontból indul --r
+   irányba, a rajzában a függőleges tengely a magasság. A rajz a csoport saját egységeiben készül (a képen 1,3-szeres).
+   Vonalak: alapból szürke rajz (összekötők), .g zöld kiemelés (nyíl), .d ritkább, szaggatott kapcsolat, .t sűrűbb pontsor a betűkhöz.
+   Lapos, lekerekített tárgyak: .e él (a dobozok éleinek pontsora), .m az oldal ritkább pontsora félmagasságban, .f a felső lap
+   pontrácsa (a képen 2 egységenként, mint a dobozok lapjain), .p sima, a háttér színével telített lap a betűk alatt; .k zöld darab. */
+.sfx-g { position: absolute; left: calc(var(--bx, 0) * var(--u)); top: calc(var(--by, 0) * var(--u)); width: calc(var(--bw) * var(--u)); height: calc(var(--bd) * var(--u)); overflow: visible; transform: translateZ(calc(var(--bz, 0.6) * var(--u))); }
+.sfx-up { position: absolute; left: calc(var(--bx) * var(--u)); top: calc(var(--by) * var(--u)); width: calc(var(--bw) * var(--u)); height: calc(var(--bd) * var(--u)); overflow: visible; transform-origin: 0 0; transform: rotateZ(var(--r, 0deg)) rotateX(90deg); }
+.sfx-g *, .sfx-up * { fill: none; stroke: var(--fig-edge, var(--text-muted)); stroke-width: 0.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 0.85; }
+.sfx-g .g { stroke: var(--thread); stroke-width: 0.6; }
+.sfx-g .d { stroke-dasharray: 0 1.4; }
+.sfx-g .t { stroke-width: 0.55; stroke-dasharray: 0 0.7; }
+.sfx-g .k { --sc: var(--thread); --ec: var(--thread-text); }
+.sfx-g .e, .sfx-up .e { stroke: var(--ec); stroke-width: 0.38; stroke-dasharray: 0 0.6; }
+.sfx-g .m, .sfx-g .f { stroke: var(--sc); stroke-width: 0.27; stroke-dasharray: 0 1.5385; }
+.sfx-g .p { fill: var(--bg); stroke: none; }
+/* Kisebb rajzon a pontok vastagabbak, hogy a dobozok pontjaihoz hasonlóan (amelyek legalább 1,2 és 1,4 px-esek) olvashatók maradjanak */
+@container site (max-width: 1279px) { .sfx-g .e, .sfx-up .e { stroke-width: 0.43; } .sfx-g .m, .sfx-g .f { stroke-width: 0.34; } }
+@container site (max-width: 1023px) { .sfx-g .e, .sfx-up .e { stroke-width: 0.53; } .sfx-g .m, .sfx-g .f { stroke-width: 0.45; } }
+/* Az alaplap árnyéka (2026. 12. 04.): az alaplap pontrácsa csak a labirintus és a megjelent kis ábrák körül látszik, azon túl
+   lágyan a háttérbe olvad. Maszk az alaplapon, a rajz síkjában, így a képen a labirintus körüli határ a falakkal párhuzamos.
+   - A labirintus körül téglalap: a külső faltól az alaplap pontjaiban mérve balra 5 (--ml), jobbra 6 (--mr), fent 7 (--mt),
+     lent 5 (--mb) pontig ér (egy pont 4 egység). A pontok az utolsó két és fél ponton halványulnak el.
+   - Minden kis ábra körül ellipszis (--b?x, --b?y a közepe, --b?rx, --b?ry a sugarai a rajz egységeiben; a generátor írja ki),
+     ami az ábrával együtt jelenik meg (--a1 ... --a4). Ahol egy ellipszis és a téglalap összeér, a határ egybefolyik.
+   A tárgyakat az árnyék nem érinti: csak az alaplap pontjait takarja ki. Az alaplap mérete a megvilágított részhez igazodik. */
+.sfx .hl-floor { --ml: 5; --mr: 6; --mt: 7; --mb: 5; --X0: calc(48 + var(--fl-x0)); --Y0: calc(48 + var(--fl-y0));
+  --a1: clamp(0, calc((var(--sol-p) - 0.3) / 0.5), 1); --a2: clamp(0, calc((var(--sol-p) - 1.3) / 0.5), 1); --a3: clamp(0, calc((var(--sol-p) - 2.3) / 0.5), 1); --a4: clamp(0, calc((var(--sol-p) - 3.3) / 0.5), 1);
+  --mask: radial-gradient(ellipse calc(var(--b1rx) * var(--u)) calc(var(--b1ry) * var(--u)) at calc((var(--b1x) - var(--X0)) * var(--u)) calc((var(--b1y) - var(--Y0)) * var(--u)), rgb(0 0 0 / var(--a1)) 62%, transparent 100%),
+    radial-gradient(ellipse calc(var(--b2rx) * var(--u)) calc(var(--b2ry) * var(--u)) at calc((var(--b2x) - var(--X0)) * var(--u)) calc((var(--b2y) - var(--Y0)) * var(--u)), rgb(0 0 0 / var(--a2)) 62%, transparent 100%),
+    radial-gradient(ellipse calc(var(--b3rx) * var(--u)) calc(var(--b3ry) * var(--u)) at calc((var(--b3x) - var(--X0)) * var(--u)) calc((var(--b3y) - var(--Y0)) * var(--u)), rgb(0 0 0 / var(--a3)) 62%, transparent 100%),
+    radial-gradient(ellipse calc(var(--b4rx) * var(--u)) calc(var(--b4ry) * var(--u)) at calc((var(--b4x) - var(--X0)) * var(--u)) calc((var(--b4y) - var(--Y0)) * var(--u)), rgb(0 0 0 / var(--a4)) 62%, transparent 100%),
+    linear-gradient(to right, transparent calc((11.5 - (var(--ml) + 1) * 4 - var(--X0)) * var(--u)), #000 calc((11.5 - (var(--ml) - 1.5) * 4 - var(--X0)) * var(--u)), #000 calc((84.5 + (var(--mr) - 1.5) * 4 - var(--X0)) * var(--u)), transparent calc((84.5 + (var(--mr) + 1) * 4 - var(--X0)) * var(--u))),
+    linear-gradient(to bottom, transparent calc((11.5 - (var(--mt) + 1) * 4 - var(--Y0)) * var(--u)), #000 calc((11.5 - (var(--mt) - 1.5) * 4 - var(--Y0)) * var(--u)), #000 calc((84.5 + (var(--mb) - 1.5) * 4 - var(--Y0)) * var(--u)), transparent calc((84.5 + (var(--mb) + 1) * 4 - var(--Y0)) * var(--u)));
+  -webkit-mask-image: var(--mask); -webkit-mask-repeat: no-repeat; -webkit-mask-composite: source-over, source-over, source-over, source-over, source-in, source-over;
+  mask-image: var(--mask); mask-repeat: no-repeat; mask-composite: add, add, add, add, intersect, add; }
+/* A megoldás neve a kis ábrája mellett (a két felsőnél fölötte, a két alsónál alatta): sima felirat a képen, nem a térben.
+   --nx, --ny a helye a rajz közepétől (egységben); a kis ábrával együtt jelenik meg.
+   Csak ott látszik, ahol a kártyák az ábra alá kerülnek (1024 px alatt, lásd a mobil szabályokat), zöld (thread-text) színnel:
+   amíg a kártyák az ábra mellett állnak, a kártya maga mondja meg, melyik megoldásról van szó. */
+.sfx-name { display: none; --q: clamp(0, calc(var(--sol-p) - var(--i)), 1); position: absolute; left: calc(50% + var(--nx) * var(--u)); top: calc(50% + var(--ny) * var(--u)); transform: translate(-50%, -100%); font-family: var(--font-display); font-weight: 500; font-size: clamp(10px, calc(3.4 * var(--u)), 15px); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; color: var(--thread-text); opacity: clamp(0, calc((var(--q) - 0.6) / 0.35), 1); }
+.sfx-name.is-below { transform: translate(-50%, 0); }
+/* Fonal: zöld pontsor az alaplapon, a labirintus falától a talp széléig (--x, --y: kezdőpont, --len: hossz, --ang: irány).
+   A pontok a labirintustól a rajz felé áramlanak (0,6 s alatt lépnek egy pontnyit). */
+.sfx-ln { --q: clamp(0, calc(var(--sol-p) - var(--i)), 1); --lw: max(2.4px, calc(0.7 * var(--u))); --lp: calc(1.6 * var(--u)); --lr: max(0.85px, calc(0.25 * var(--u))); left: 0; top: calc(var(--lw) / -2); height: var(--lw); width: calc(var(--len) * clamp(0, calc((var(--q) - 0.08) / 0.5), 1) * var(--u)); transform-origin: 0 50%; transform: translate3d(calc(var(--x) * var(--u)), calc(var(--y) * var(--u)), calc(0.6 * var(--u))) rotate(var(--ang)); background: radial-gradient(circle, var(--thread) 0 var(--lr), transparent calc(var(--lr) + 0.6px)) 0 50% / var(--lp) 100% repeat-x; animation: sfx-flow 0.6s linear infinite; }
+@keyframes sfx-flow { to { background-position-x: var(--lp); } }
+.sol-cards { margin: 0; padding: 0; list-style: none; }
+.sol-card { display: grid; grid-template-columns: var(--sol-strip) minmax(0, 1fr); min-height: 380px; background: var(--bg); border-left: 1px solid var(--line); }
+.sol-card + .sol-card { border-top: 1px solid var(--line); }
+/* Címke: saját blokk a sáv tetején, alul vonallal lezárva. A szöveg 90 fokkal az óramutató járása szerint elforgatva áll
+   (fentről lefelé olvasható), a blokk közepén. A blokk egy gomb: rögzített (élő) blokkban a címkére kattintva a lap a
+   címke kártyájához gördül; ahol nincs rögzítés (álló keret, mobil), ott a lap scriptje letiltja, és csak címke.
+   A gombban a felirat kétszer szerepel: .sol-go-a az alapállapot, .sol-go-b a rámutatáskor becsúszó zöld réteg.
+   A felirat (.sol-go-t) doboza a nagybetűk magasságára van vágva (text-box-trim), így a doboz közepe a betűk középvonala,
+   és ez kerül a sáv közepére. Ahol a böngésző ezt nem ismeri, ott a sor a betűtípus méretei miatt kb. 0,09em-rel jobbra
+   esne: ezt ott eltolás hozza vissza. */
+.sol-tag { position: relative; align-self: start; margin: 0; padding-bottom: 1px; font-family: var(--font-display); font-weight: 500; font-size: var(--stk-tag); line-height: 1; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; color: var(--text); }
+.sol-go { position: relative; display: grid; width: 100%; margin: 0; padding: 0; border: 0; border-radius: 0; overflow: hidden; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; white-space: inherit; opacity: 1; cursor: default; }
+.sol-go-a, .sol-go-b { grid-area: 1 / 1; display: flex; align-items: center; justify-content: center; padding: var(--sol-pad) 0; writing-mode: vertical-rl; }
+.sol-go-t { display: block; position: relative; left: -0.09em; }
+@supports (text-box-trim: trim-both) {
+  .sol-go-t { left: 0; text-box-trim: trim-both; text-box-edge: cap alphabetic; }
+}
+.sol-go-b { display: none; }
+/* Elválasztó vonal a címke blokkja alatt: a sáv bal szélétől (a kártya függőleges vonalától) a jobb széléig. Az első kártya
+   címkéje alatt nincs vonal: a vonalak csak két címke közé kerülnek. */
+.sol-tag::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line); transform-origin: 0 50%; }
+.sol-card:first-child .sol-tag::after { content: none; }
+/* A kártya szövege egy tömbben, függőlegesen középen áll (a nagy ábra közepével egy magasságban); a bal széle a címkesáv jobb széle */
+.sol-body { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-width: 0; padding: 40px 40px 40px 24px; border-left: 1px solid var(--line); }
+.sol .stk-desc { margin-top: 0; }
+.sol .stk-title { font-size: clamp(26px, 2.5cqw, 36px); }
+.sol-body .rbtn { margin-top: 24px; }
+.sol.is-live { height: var(--sol-track, auto); }
+.sol.is-live .sol-pin { --sol-pad: clamp(12px, 2.9cqh, 24px); container-type: size; position: sticky; top: var(--header-h); display: block; height: var(--sol-h, calc(100vh - var(--header-h))); overflow: hidden; overflow: clip; }
+.sol.is-live .sol-fig { --fu0: min(calc((45cqw - 0.45 * var(--sol-strip)) / var(--sfx-w)), 0.5625cqh); --fs: calc(2 - clamp(0, var(--sol-p), 1)); container-type: normal; position: absolute; left: 0; top: 0; bottom: 0; width: calc(100% - var(--sol-in) * clamp(0, var(--sol-p), 1)); min-height: 0; }
+/* Rögzített blokkban az ábra mérete a bal félhez igazodik; amíg az első kártya be nem ér, nagyítva látszik (2-szerestől 1-ig).
+   A nagyítás transform, nem méretváltás: így görgetés közben nem kell az ábrát újra felépíteni. */
+.sol.is-live .sfx { transform: scale(var(--fs)); }
+/* Minden kártya ugyanoda érkezik, így teljesen ráfed az előzőre. A kártya a left értékével mozog (nem transformmal),
+   hogy a címkék a rájuk csúszó kártyák fölött maradhassanak. */
+.sol.is-live .sol-card { --pi: clamp(0, calc(var(--sol-p) - var(--i)), 1); position: absolute; top: 0; bottom: 0; left: calc(100% - var(--sol-in) * var(--pi)); width: var(--sol-in); min-height: 0; border-top: 0; }
+/* Címkék: mindegyik a saját kártyájával érkezik a sáv tetejére, és a kártyák fölött marad. Amikor újabb kártya ér a helyére,
+   a korábbi címkék blokkja annyival csúszik lejjebb, amilyen magas az új címke blokkja (--h1, --h2, --h3: a lap scriptje méri;
+   a blokk magasságában benne van az alsó vonal 1 px-e is).
+   Alacsony ablakban a blokkok belső köze és a betűméret annyit csökken, hogy a négy blokk egymás alatt kiférjen. */
+.sol.is-live .sol-tag { z-index: 3; background: var(--bg); font-size: min(var(--stk-tag), calc((100cqh - 8 * var(--sol-pad) - 8px) / 35)); transform: translateY(var(--off, 0px)); }
+.sol.is-live .sol-card:nth-child(1) .sol-tag { --off: calc(var(--h1, 0px) * var(--t1) + var(--h2, 0px) * var(--t2) + var(--h3, 0px) * var(--t3)); }
+.sol.is-live .sol-card:nth-child(2) .sol-tag { --off: calc(var(--h2, 0px) * var(--t2) + var(--h3, 0px) * var(--t3)); }
+.sol.is-live .sol-card:nth-child(3) .sol-tag { --off: calc(var(--h3, 0px) * var(--t3)); }
+/* Beúszás közben a kártya címkéje alatt nincs vonal: akkor húzódik ki balról (0,5 s), amikor a kártya a helyére ért és
+   rögzült (.is-fixed, a lap scriptje adja). Amint a kártya újra elindul, a vonal azonnal eltűnik. */
+.sol.is-live .sol-tag::after { transform: scaleX(0); }
+.sol.is-live .sol-card.is-fixed .sol-tag::after { transform: scaleX(1); transition: transform 0.5s cubic-bezier(0.6, 0, 0.2, 1); }
+/* Rámutatás: ugyanaz az áttűnés, mint a „Bővebben” gomb nyilas cellájában (0,6 s), a címkével együtt elforgatva: felülről
+   zöld réteg csúszik a blokkra a felirattal, az eredeti felirat alul kicsúszik. Csak azon a címkén él (és csak az kattintható),
+   amelyikre már teljesen rácsúszott és rögzült egy újabb kártya: a lap scriptje addig letiltva tartja a gombot. A legfelső
+   kártya címkéje és a még úton lévő kártyáé ezért sima felirat. */
+.sol.is-live .sol-go:enabled { cursor: pointer; }
+.sol.is-live .sol-go:focus-visible { outline-offset: -4px; }
+/* A zöld réteg 0,6 s alatt csúszik be; vissza gyorsabban, 0,2 s alatt húzódik (akkor is, ha kattintásra a kártya elindul) */
+.sol.is-live .sol-go-a, .sol.is-live .sol-go-b { transition: transform 0.2s cubic-bezier(0.3, 0, 0.2, 1); }
+.sol.is-live .sol-go-b { display: flex; background: var(--thread); color: var(--on-thread); transform: translateY(calc(-100% - 1px)); }
+/* Rögzítés nélküli mód (.is-flow): ha az ábra nem fér a kártyák mellé (keskeny képernyő), vagy a blokk nem fér ki a képernyőn.
+   Az ábra a fejléc alatt megáll, a kártyák a lappal gördülnek, és jobbról úsznak a helyükre, amikor a képernyőre érnek
+   (.is-wait, majd .is-in: a lap scriptje adja). A kis ábrák és a nevük itt is görgetésre jelennek meg: a --sol-p a kártyák
+   érkezéséből számol. A labirintus eleinte nagyobb (1,45-szörös, keskeny képernyőn 1,3-szoros: --fz a többlet), és az első kártya
+   érkezésére megy össze a végleges méretére. */
+.sol.is-flow .sol-fig { --fz: 0.45; --fs: calc(1 + var(--fz) * (1 - clamp(0, var(--sol-p), 1))); position: sticky; top: var(--header-h); z-index: 2; align-self: start; height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); min-height: 0; background: var(--bg); }
+.sol.is-flow .sfx { transform: scale(var(--fs)); }
+.sol.is-flow .sol-cards { overflow-x: hidden; overflow-x: clip; }
+.sol.is-flow .sol-card { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sol.is-flow .sol-card.is-wait { transform: translateX(100%); transition: none; }
+@media (hover: hover) {
+  .sol.is-live .sol-go:enabled:hover .sol-go-a, .sol.is-live .sol-go:enabled:hover .sol-go-b { transition: transform 0.6s cubic-bezier(0.53, 0, 0, 1); }
+  .sol.is-live .sol-go:enabled:hover .sol-go-a { transform: translateY(calc(100% + 1px)); }
+  .sol.is-live .sol-go:enabled:hover .sol-go-b { transform: translateY(0); }
+}
 /* Referenciák sávjai (.stk-ref): három sáv; a bal cellában csak a sorszám, a jobb cellában címke, cím, leírás és megjegyzés, gomb nélkül */
 .stk-ref { --stk-last: 2; }
 
@@ -418,16 +666,18 @@
 .dbox.is-thread { --sc: var(--thread); --ec: var(--thread-text); }
 /* Piros: a probléma színe az ábrákon (alert). Csak itt, az ábrák elemein használjuk. */
 .dbox.is-alert { --sc: var(--alert); --ec: var(--alert); }
-/* Az ábra csak akkor mozdul, ha az egér kifejezetten az ábra cellájában van (nem a sáv más részén) */
-.stk-fig:hover .dbox, .stk-fig.is-hover .dbox { --mx: var(--hx, 0); --my: var(--hy, 0); --mz: var(--hz, 0); --mry: var(--hry, 0deg); }
-/* 01: a legalsó lap rámutatásra zöldről pirosra vált, miközben a fölötte lévők felemelkednek.
+/* Az ábra csak akkor mozdul, ha az egér kifejezetten az ábra cellájában van (nem a sáv más részén).
+   Mobil nézetben nincs rámutatás: ott a lap scriptje indítja az ábrát, amikor a képernyőre ér (.is-play), és újra meg újra lejátssza.
+   A négy probléma ábrájának animációja egyformán 1 s. */
+.stk-fig:is(:hover, .is-play) .dbox, .stk-fig.is-hover .dbox { --mx: var(--hx, 0); --my: var(--hy, 0); --mz: var(--hz, 0); --mry: var(--hry, 0deg); }
+/* 01: a legalsó lap rámutatásra zöldről pirosra vált, miközben a fölötte lévők felemelkednek (1 s: --mt a mozgás, --ct a színváltás ideje).
    Az egér levételekor minden azonnal visszaáll: visszafelé nincs animáció (.fig-snap). */
 .fig-snap .dbox { transition: none; }
-.stk-fig:hover .fig-snap .dbox { transition: transform 0.7s cubic-bezier(0.32, 0.72, 0, 1) var(--delay, 0s), --sc 0.5s ease var(--cdelay, 0.15s), --ec 0.5s ease var(--cdelay, 0.15s); }
-.stk-fig:hover .dbox.to-alert { --sc: var(--alert); --ec: var(--alert); }
-/* 03: zöld lap két hasábon. Rámutatásra az egyik hasáb kicsúszik (0,7 s), a lap arra az oldalra leborul, aztán a másik hasáb
-   kifelé eldől (0,95 s-tól), a lap a földre kerül, és pirosra vált (1,3 s-tól). Levételkor azonnal visszaáll. */
-.stk-fig:hover .f3-sheet { animation: f3-sheet 1.5s linear 0.2s forwards; }
+.stk-fig:is(:hover, .is-play) .fig-snap .dbox { transition: transform var(--mt, 0.7s) cubic-bezier(0.32, 0.72, 0, 1) var(--delay, 0s), --sc var(--ct, 0.5s) ease var(--cdelay, 0.15s), --ec var(--ct, 0.5s) ease var(--cdelay, 0.15s); }
+.stk-fig:is(:hover, .is-play) .dbox.to-alert { --sc: var(--alert); --ec: var(--alert); }
+/* 03: zöld lap két hasábon. Rámutatásra az egyik hasáb kicsúszik (0,39 s), a lap arra az oldalra leborul, aztán a másik hasáb
+   kifelé eldől (0,53 s-tól), a lap a földre kerül, és pirosra vált (0,72 s-tól); az egész 1 s. Levételkor azonnal visszaáll. */
+.stk-fig:is(:hover, .is-play) .f3-sheet { animation: f3-sheet 0.83s linear 0.11s forwards; }
 @keyframes f3-sheet {
   0% { transform: translate3d(0, 0, calc(24 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
   30%, 52% { transform: translate3d(0, 0, calc(12 * var(--u))) rotateY(-20.5deg); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
@@ -438,9 +688,9 @@
    a hosszt és az irányt a hypot() és az atan2() számolja. --lk: 0 alaphelyzetben, 1 rámutatva (regisztrált szám, így átmenettel vált). */
 @property --lk { syntax: "<number>"; inherits: false; initial-value: 0; }
 .f4-line { --ax: calc(var(--p1x) + var(--d1x, 0) * var(--lk)); --ay: calc(var(--p1y) + var(--d1y, 0) * var(--lk)); --ex: calc(var(--p2x) + var(--d2x, 0) * var(--lk)); --ey: calc(var(--p2y) + var(--d2y, 0) * var(--lk)); --lw: max(1.5px, calc(0.4 * var(--u))); position: absolute; left: 0; top: calc(var(--lw) / -2); height: var(--lw); width: calc(hypot(var(--ex) - var(--ax), var(--ey) - var(--ay)) * var(--u)); background: var(--alert); transform-origin: 0 50%; transform: translate3d(calc(var(--ax) * var(--u)), calc(var(--ay) * var(--u)), calc(0.5 * var(--u))) rotate(atan2(var(--ey) - var(--ay), var(--ex) - var(--ax))); }
-/* Rámutatáskor, miközben a dobozok széthúzódnak, a vonalak lassan kétszer elhalványulnak és visszajönnek (2 × 1 s), utána égve maradnak.
+/* Rámutatáskor, miközben a dobozok széthúzódnak, a vonalak kétszer elhalványulnak és visszajönnek (2 × 0,5 s, együtt 1 s), utána égve maradnak.
    Levételkor azonnal visszaállnak. */
-.stk-fig:hover .f4-line { --lk: 1; transition: --lk 0.7s cubic-bezier(0.32, 0.72, 0, 1); animation: f4-blink 1s ease-in-out 2; }
+.stk-fig:is(:hover, .is-play) .f4-line { --lk: 1; transition: --lk 0.7s cubic-bezier(0.32, 0.72, 0, 1); animation: f4-blink 0.5s ease-in-out 2; }
 @keyframes f4-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.15; } }
 /* ---- Megoldás-ábrák (.sfig): a „Minden problémára / Van megoldás” szakasz ábrái. Minden mozgás kulcskockás animáció,
    amit az ábra cellájára mutatás indít, és a végén megáll (forwards); átmenet nincs.
@@ -468,11 +718,11 @@
 @keyframes s1-b { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(6 * var(--u))); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 8.97% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); } 11.54% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 17.31% { transform: translate3d(calc(16 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); } 18.59% { transform: translate3d(calc(16 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 24.36% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); } 79.49% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 87.18% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(3 * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(3 * var(--u))); } }
 @keyframes s1-c { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(3 * var(--u))); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 8.97% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); } 26.92% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 32.69% { transform: translate3d(calc(16 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); } 35.9% { transform: translate3d(calc(16 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 41.67% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); } 79.49% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 87.18% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } }
 @keyframes s1-d { 0% { transform: translate3d(calc(0 * var(--u)), 0, calc(0 * var(--u))) rotateY(0deg); } 44.87% { transform: translate3d(calc(0 * var(--u)), 0, calc(0 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 50.64% { transform: translate3d(calc(16 * var(--u)), 0, calc(0 * var(--u))) rotateY(0deg); } 66.67% { transform: translate3d(calc(16 * var(--u)), 0, calc(0 * var(--u))) rotateY(0deg); animation-timing-function: cubic-bezier(0.45, 0, 1, 1); } 71.79% { transform: translate3d(calc(30 * var(--u)), 0, calc(0 * var(--u))) rotateY(-40deg); animation-timing-function: cubic-bezier(0, 0, 0.4, 1); } 76.92% { transform: translate3d(calc(42 * var(--u)), 0, calc(0 * var(--u))) rotateY(-90deg); } 79.49% { transform: translate3d(calc(42 * var(--u)), 0, calc(0 * var(--u))) rotateY(-90deg); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 87.18% { transform: translate3d(calc(42 * var(--u)), 0, calc(9 * var(--u))) rotateY(-90deg); } 88.46% { transform: translate3d(calc(42 * var(--u)), 0, calc(9 * var(--u))) rotateY(-90deg); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 97.44% { transform: translate3d(calc(40 * var(--u)), 0, calc(9 * var(--u))) rotateY(-180deg); } 100% { transform: translate3d(calc(40 * var(--u)), 0, calc(9 * var(--u))) rotateY(-180deg); } }
-@keyframes s1-d-col { 0% { --sc: var(--wall); --ec: var(--text-muted); } 51.92% { --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 55.77% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 59.62% { --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 63.46% { --sc: var(--thread); --ec: var(--thread-text); } 100% { --sc: var(--thread); --ec: var(--thread-text); } }
-.stk-fig:hover .s1-a { animation: s1-a 7.8s linear forwards; }
-.stk-fig:hover .s1-b { animation: s1-b 7.8s linear forwards; }
-.stk-fig:hover .s1-c { animation: s1-c 7.8s linear forwards; }
-.stk-fig:hover .s1-d { animation: s1-d 7.8s linear forwards, s1-d-col 7.8s linear forwards; }
+@keyframes s1-d-col { 0% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 51.92% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 55.77% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 59.62% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 63.46% { --sc: var(--thread); --ec: var(--thread-text); } 100% { --sc: var(--thread); --ec: var(--thread-text); } }
+.stk-fig:is(:hover, .is-play) .s1-a { animation: s1-a 7.8s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s1-b { animation: s1-b 7.8s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s1-c { animation: s1-c 7.8s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s1-d { animation: s1-d 7.8s linear forwards, s1-d-col 7.8s linear forwards; }
 @keyframes s2-a { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } 13.89% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 33.33% { transform: translate3d(calc(31 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } 100% { transform: translate3d(calc(31 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } }
 @keyframes s2-c { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } 13.89% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 33.33% { transform: translate3d(calc(-31 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } 100% { transform: translate3d(calc(-31 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } }
 @keyframes s2-b { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); } 38.89% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(0 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 58.33% { transform: translate3d(calc(0 * var(--u)), calc(30 * var(--u)), calc(0 * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(30 * var(--u)), calc(0 * var(--u))); } }
@@ -480,22 +730,22 @@
 @keyframes s2-col { 0% { --sc: var(--alert); --ec: var(--alert); } 58.33% { --sc: var(--alert); --ec: var(--alert); animation-timing-function: ease-in-out; } 69.44% { --sc: var(--thread); --ec: var(--thread-text); } 100% { --sc: var(--thread); --ec: var(--thread-text); } }
 @keyframes s2-ic { 0% { opacity: 0; } 58.33% { opacity: 0; animation-timing-function: ease-out; } 69.44% { opacity: 1; } 100% { opacity: 1; } }
 @keyframes s2-ln { 0% { --lk: 0; } 61.11% { --lk: 0; animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 80.56% { --lk: 1; } 100% { --lk: 1; } }
-.stk-fig:hover .s2-a { animation: s2-a 3.6s linear forwards, s2-col 3.6s linear forwards; }
-.stk-fig:hover .s2-c { animation: s2-c 3.6s linear forwards, s2-col 3.6s linear forwards; }
-.stk-fig:hover .s2-b { animation: s2-b 3.6s linear forwards, s2-col 3.6s linear forwards; }
-.stk-fig:hover .s2-x > i { animation: s2-x-show 3.6s linear forwards; }
-.stk-fig:hover .s2-icons { animation: s2-ic 3.6s linear forwards; }
-.stk-fig:hover .s2-l { animation: s2-ln 3.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s2-a { animation: s2-a 3.6s linear forwards, s2-col 3.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s2-c { animation: s2-c 3.6s linear forwards, s2-col 3.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s2-b { animation: s2-b 3.6s linear forwards, s2-col 3.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s2-x > i { animation: s2-x-show 3.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s2-icons { animation: s2-ic 3.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s2-l { animation: s2-ln 3.6s linear forwards; }
 @keyframes s3-fl { 0% { transform: translate3d(calc(0 * var(--u)), calc(-16 * var(--u)), calc(var(--bz, 0) * var(--u))); } 6.58% { transform: translate3d(calc(0 * var(--u)), calc(-16 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 15.79% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 31.58% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 38.16% { transform: translate3d(calc(-16 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 56.58% { transform: translate3d(calc(-16 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 63.16% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } }
 @keyframes s3-fr { 0% { transform: translate3d(calc(0 * var(--u)), calc(-16 * var(--u)), calc(var(--bz, 0) * var(--u))); } 6.58% { transform: translate3d(calc(0 * var(--u)), calc(-16 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 15.79% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 67.11% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 73.68% { transform: translate3d(calc(16 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 92.11% { transform: translate3d(calc(16 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 98.68% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } }
 @keyframes s3-b { 0% { transform: translate3d(calc(0 * var(--u)), calc(-24 * var(--u)), calc(var(--bz, 0) * var(--u))); } 17.11% { transform: translate3d(calc(0 * var(--u)), calc(-24 * var(--u)), calc(var(--bz, 0) * var(--u))); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 26.32% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(var(--bz, 0) * var(--u))); } }
 @keyframes s3-b-show { 0% { opacity: 0; } 17.11% { opacity: 0; } 21.05% { opacity: 1; } 100% { opacity: 1; } }
-@keyframes s3-top { 0% { --sc: var(--wall); --ec: var(--text-muted); } 39.47% { --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 43.42% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 47.37% { --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 51.32% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 55.26% { --sc: var(--wall); --ec: var(--text-muted); } 75% { --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 78.95% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 82.89% { --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 86.84% { --sc: var(--thread); --ec: var(--thread-text); } 100% { --sc: var(--thread); --ec: var(--thread-text); } }
-.stk-fig:hover .s3-fl { animation: s3-fl 7.6s linear forwards; }
-.stk-fig:hover .s3-fr { animation: s3-fr 7.6s linear forwards; }
-.stk-fig:hover .s3-bl, .stk-fig:hover .s3-br { animation: s3-b 7.6s linear forwards; }
-.stk-fig:hover .s3-bl > i, .stk-fig:hover .s3-br > i { animation: s3-b-show 7.6s linear forwards; }
-.stk-fig:hover .s3-top { animation: s3-top 7.6s linear forwards; }
+@keyframes s3-top { 0% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 39.47% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 43.42% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 47.37% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 51.32% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 55.26% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 75% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 78.95% { --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: ease-in-out; } 82.89% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 86.84% { --sc: var(--thread); --ec: var(--thread-text); } 100% { --sc: var(--thread); --ec: var(--thread-text); } }
+.stk-fig:is(:hover, .is-play) .s3-fl { animation: s3-fl 7.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s3-fr { animation: s3-fr 7.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s3-bl, .stk-fig:is(:hover, .is-play) .s3-br { animation: s3-b 7.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s3-bl > i, .stk-fig:is(:hover, .is-play) .s3-br > i { animation: s3-b-show 7.6s linear forwards; }
+.stk-fig:is(:hover, .is-play) .s3-top { animation: s3-top 7.6s linear forwards; }
 /* ---- Referencia-ábrák (a „Hol tartunk ma? / Referenciák” sávjaiban), ugyanabból a készletből:
    R1 (tudásbázis): dokumentumkupac és mellette a rendszer zöld kockája. Rámutatásra a kupac szétnyílik, és sorban egy-egy lap
        a kocka felé kicsúszik és zöldre vált: ebből a dokumentumból jött a válasz. Az utolsó úgy marad (5 s). Levételkor visszaáll.
@@ -503,43 +753,43 @@
    R3 (nálunk már elromlott): három kocka toronyban, a középső zöld. Rámutatásra a szürke toronyból indul: a középső pirosra
        vált és kicsúszik, a felső leesik; a kocka zöldre vált, a felső felemelkedik, a zöld visszacsúszik (4,4 s). */
 .r2-m > i { opacity: 0; }
-@keyframes r1-a { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(9 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 14% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } 52% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 60% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 70% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 78% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } }
-@keyframes r1-b { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(6 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 14% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } 82% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 90% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 100% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } }
-@keyframes r1-c { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(3 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 14% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } 20% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 28% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 38% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 46% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } }
-.stk-fig:hover .r1-a { animation: r1-a 5s linear forwards; }
-.stk-fig:hover .r1-b { animation: r1-b 5s linear forwards; }
-.stk-fig:hover .r1-c { animation: r1-c 5s linear forwards; }
+@keyframes r1-a { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(9 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 14% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 52% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 60% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 70% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 78% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(36 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } }
+@keyframes r1-b { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(6 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 14% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 82% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 90% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 100% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(24 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } }
+@keyframes r1-c { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(3 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 14% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 20% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 28% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 38% { transform: translate3d(calc(-8 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 46% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(12 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } }
+.stk-fig:is(:hover, .is-play) .r1-a { animation: r1-a 5s linear forwards; }
+.stk-fig:is(:hover, .is-play) .r1-b { animation: r1-b 5s linear forwards; }
+.stk-fig:is(:hover, .is-play) .r1-c { animation: r1-c 5s linear forwards; }
 @keyframes r2-drop { 0% { transform: translate3d(0, 0, calc((var(--bz) + 10) * var(--u))); animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1); } 100% { transform: translate3d(0, 0, calc(var(--bz) * var(--u))); } }
 @keyframes r2-show { 0% { opacity: 0; } 40%, 100% { opacity: 1; } }
-.stk-fig:hover .r2-m { animation: r2-drop 0.5s linear var(--dl, 0s) both; }
-.stk-fig:hover .r2-m > i { animation: r2-show 0.5s linear var(--dl, 0s) both; }
-@keyframes r3-m { 0% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); } 9.09% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--wall); --ec: var(--text-muted); animation-timing-function: ease-in-out; } 18.18% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--alert); --ec: var(--alert); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 31.82% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--alert); --ec: var(--alert); } 50% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--alert); --ec: var(--alert); animation-timing-function: ease-in-out; } 61.36% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 79.55% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 93.18% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 100% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } }
+.stk-fig:is(:hover, .is-play) .r2-m { animation: r2-drop 0.5s linear var(--dl, 0s) both; }
+.stk-fig:is(:hover, .is-play) .r2-m > i { animation: r2-show 0.5s linear var(--dl, 0s) both; }
+@keyframes r3-m { 0% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 9.09% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); animation-timing-function: ease-in-out; } 18.18% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--alert); --ec: var(--alert); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 31.82% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--alert); --ec: var(--alert); } 50% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--alert); --ec: var(--alert); animation-timing-function: ease-in-out; } 61.36% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 79.55% { transform: translate3d(calc(20 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 93.18% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } 100% { transform: translate3d(calc(0 * var(--u)), 0, calc(14 * var(--u))); --sc: var(--thread); --ec: var(--thread-text); } }
 @keyframes r3-t { 0% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(28 * var(--u))); } 31.82% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(28 * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 40.91% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(14 * var(--u))); } 65.91% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(14 * var(--u))); animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1); } 77.27% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(28 * var(--u))); } 100% { transform: translate3d(calc(0 * var(--u)), calc(0 * var(--u)), calc(28 * var(--u))); } }
-.stk-fig:hover .r3-m { animation: r3-m 4.4s linear forwards; }
-.stk-fig:hover .r3-t { animation: r3-t 4.4s linear forwards; }
+.stk-fig:is(:hover, .is-play) .r3-m { animation: r3-m 4.4s linear forwards; }
+.stk-fig:is(:hover, .is-play) .r3-t { animation: r3-t 4.4s linear forwards; }
 /* ---- Lépcső-ábra a „Három lépés” mellett: három fok és a zöld kocka. A kocka helyét a lépések állása adja (--sp, 0-tól 5-ig):
    0-nál a levegőben áll a lépcső előtt, az 1. görgetésre ívben az első fokra kerül, a 3.-ra a másodikra, az 5.-re a harmadikra.
    Minden út ív: a kocka a levegőben megy át, a következő fok sarka fölött (--q1, --q2, --q3: a három út állása 0-tól 1-ig). */
 .stair-cube { --q1: clamp(0, var(--sp), 1); --q2: clamp(0, calc(var(--sp) - 2), 1); --q3: clamp(0, calc(var(--sp) - 4), 1); }
 .sfig .stair-cube { transform: translate3d(calc((22 * (var(--q1) + var(--q2) + var(--q3)) - 22) * var(--u)), 0, calc((22 - 14 * var(--q1) + 10 * (var(--q2) + var(--q3)) + 24 * var(--q1) * (1 - var(--q1)) + 48 * (var(--q2) * (1 - var(--q2)) + var(--q3) * (1 - var(--q3)))) * var(--u))); }
-/* 02: alapból mindhárom kocka piros a tálcáján. Rámutatásra a tálcák kiürülnek, és 6,6 s-os körben fut az animáció:
-   egymás után leesik a három szürke kocka (fent, középen, lent), aztán sorban zöldre váltanak és vissza szürkére,
-   végül mindhárom egyszerre pirosra villan, és 2 s-ig úgy marad; utána elölről kezdődik. Az egér levételekor a kockák pirosan a helyükön állnak. */
-@keyframes cube-drop-a { 0%, 3.03% { transform: translate3d(0, 0, calc((var(--bz, 0) + 46) * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 10.61%, 100% { transform: translate3d(0, 0, calc(var(--bz, 0) * var(--u))); } }
-@keyframes cube-show-a { 0%, 3.03% { opacity: 0; } 4.85%, 100% { opacity: 1; } }
-@keyframes cube-col-a { 0%, 34.85% { --sc: var(--wall); --ec: var(--text-muted); } 37.88%, 42.42% { --sc: var(--thread); --ec: var(--thread-text); } 45.45%, 66.67% { --sc: var(--wall); --ec: var(--text-muted); } 68.94%, 100% { --sc: var(--alert); --ec: var(--alert); } }
-@keyframes cube-drop-b { 0%, 12.12% { transform: translate3d(0, 0, calc((var(--bz, 0) + 46) * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 19.7%, 100% { transform: translate3d(0, 0, calc(var(--bz, 0) * var(--u))); } }
-@keyframes cube-show-b { 0%, 12.12% { opacity: 0; } 13.94%, 100% { opacity: 1; } }
-@keyframes cube-col-b { 0%, 43.94% { --sc: var(--wall); --ec: var(--text-muted); } 46.97%, 51.52% { --sc: var(--thread); --ec: var(--thread-text); } 54.55%, 66.67% { --sc: var(--wall); --ec: var(--text-muted); } 68.94%, 100% { --sc: var(--alert); --ec: var(--alert); } }
-@keyframes cube-drop-c { 0%, 21.21% { transform: translate3d(0, 0, calc((var(--bz, 0) + 46) * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 28.79%, 100% { transform: translate3d(0, 0, calc(var(--bz, 0) * var(--u))); } }
-@keyframes cube-show-c { 0%, 21.21% { opacity: 0; } 23.03%, 100% { opacity: 1; } }
-@keyframes cube-col-c { 0%, 53.03% { --sc: var(--wall); --ec: var(--text-muted); } 56.06%, 60.61% { --sc: var(--thread); --ec: var(--thread-text); } 63.64%, 66.67% { --sc: var(--wall); --ec: var(--text-muted); } 68.94%, 100% { --sc: var(--alert); --ec: var(--alert); } }
-.stk-fig:hover .cube-a { animation: cube-drop-a 6.6s linear infinite, cube-col-a 6.6s linear infinite; }
-.stk-fig:hover .cube-a > i { animation: cube-show-a 6.6s linear infinite; }
-.stk-fig:hover .cube-b { animation: cube-drop-b 6.6s linear infinite, cube-col-b 6.6s linear infinite; }
-.stk-fig:hover .cube-b > i { animation: cube-show-b 6.6s linear infinite; }
-.stk-fig:hover .cube-c { animation: cube-drop-c 6.6s linear infinite, cube-col-c 6.6s linear infinite; }
-.stk-fig:hover .cube-c > i { animation: cube-show-c 6.6s linear infinite; }
+/* 02: alapból mindhárom kocka piros a tálcáján. Rámutatásra a tálcák kiürülnek, és 3 s-os körben fut az animáció:
+   1 s alatt egymás után leesik a három szürke kocka (fent, középen, lent), sorban zöldre villannak és vissza szürkére,
+   végül mindhárom egyszerre pirosra vált, és 2 s-ig úgy marad; utána elölről kezdődik. Az egér levételekor a kockák pirosan a helyükön állnak. */
+@keyframes cube-drop-a { 0%, 0% { transform: translate3d(0, 0, calc((var(--bz, 0) + 46) * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 8.33%, 100% { transform: translate3d(0, 0, calc(var(--bz, 0) * var(--u))); } }
+@keyframes cube-show-a { 0%, 0% { opacity: 0; } 1.67%, 100% { opacity: 1; } }
+@keyframes cube-col-a { 0%, 16.67% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 18%, 19.33% { --sc: var(--thread); --ec: var(--thread-text); } 20.67%, 30% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 33.33%, 100% { --sc: var(--alert); --ec: var(--alert); } }
+@keyframes cube-drop-b { 0%, 4% { transform: translate3d(0, 0, calc((var(--bz, 0) + 46) * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 12.33%, 100% { transform: translate3d(0, 0, calc(var(--bz, 0) * var(--u))); } }
+@keyframes cube-show-b { 0%, 4% { opacity: 0; } 5.67%, 100% { opacity: 1; } }
+@keyframes cube-col-b { 0%, 20.67% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 22%, 23.33% { --sc: var(--thread); --ec: var(--thread-text); } 24.67%, 30% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 33.33%, 100% { --sc: var(--alert); --ec: var(--alert); } }
+@keyframes cube-drop-c { 0%, 8% { transform: translate3d(0, 0, calc((var(--bz, 0) + 46) * var(--u))); animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.45); } 16.33%, 100% { transform: translate3d(0, 0, calc(var(--bz, 0) * var(--u))); } }
+@keyframes cube-show-c { 0%, 8% { opacity: 0; } 9.67%, 100% { opacity: 1; } }
+@keyframes cube-col-c { 0%, 24.67% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 26%, 27.33% { --sc: var(--thread); --ec: var(--thread-text); } 28.67%, 30% { --sc: var(--dim, var(--wall)); --ec: var(--fig-edge, var(--text-muted)); } 33.33%, 100% { --sc: var(--alert); --ec: var(--alert); } }
+.stk-fig:is(:hover, .is-play) .cube-a { animation: cube-drop-a 3s linear infinite, cube-col-a 3s linear infinite; }
+.stk-fig:is(:hover, .is-play) .cube-a > i { animation: cube-show-a 3s linear infinite; }
+.stk-fig:is(:hover, .is-play) .cube-b { animation: cube-drop-b 3s linear infinite, cube-col-b 3s linear infinite; }
+.stk-fig:is(:hover, .is-play) .cube-b > i { animation: cube-show-b 3s linear infinite; }
+.stk-fig:is(:hover, .is-play) .cube-c { animation: cube-drop-c 3s linear infinite, cube-col-c 3s linear infinite; }
+.stk-fig:is(:hover, .is-play) .cube-c > i { animation: cube-show-c 3s linear infinite; }
 
 .svc-head { margin-bottom: 40px; }
 .svc-list { border-bottom: 1px solid var(--line); }
@@ -556,7 +806,7 @@
 .fit { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: baseline; padding-block: 36px; border-top: 1px solid var(--line); }
 .fit-name { grid-column: 1 / span 4; }
 .fit-name a { color: var(--text); text-decoration: none; }
-.fit-name a:hover { text-decoration: underline; text-decoration-color: var(--thread); text-underline-offset: 6px; }
+@media (hover: hover) { .fit-name a:hover { text-decoration: underline; text-decoration-color: var(--thread); text-underline-offset: 6px; } }
 .fit-text { grid-column: 5 / span 7; }
 
 .how-head { margin-bottom: 56px; align-items: start; }
@@ -594,16 +844,22 @@
    élő lapon a fejléc alatt rögzül, és onnantól még öt görgetésig a helyén marad: ezt a lap scriptje kapcsolja be (.is-live).
    A --sp egész lépésekben nő, görgetésenként eggyel: 1 = az 1-es kerete zöld (felülről kétoldalt körbefut), 2 = a vonal
    lefelé, 3 = a 2-es kerete, 4 = a vonal, 5 = a 3-as kerete. A lépések közti mozgást a --sp átmenete adja.
-   Script nélkül, álló keretben és mobilon --sp: 5, minden zöld. */
+   Alacsony ablakban a script a blokkot feljebb állítja meg (--steps-top: 40 és 16 px között) és a lépések közeit szűkíti
+   (--steps-gap: 56 és 28 px között), hogy rögzítve is kiférjen. Ha a három lépés így sem fér ki, nincs rögzítés (.is-flow):
+   a zöld akkor is végigfut, a lépések görgetés közben, a képernyő közepe táján váltanak.
+   Script nélkül, álló keretben és csökkentett mozgásnál --sp: 5, minden zöld. */
 @property --sp { syntax: "<number>"; inherits: true; initial-value: 5; }
-.steps-sec { padding-block: 55px 128px; }
+@property --hr { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* overflow-x: clip: a lépcső pontozott alaplapja 1280 px körüli ablakban 1 px-lel kilógott a lapról (vízszintes görgetést adott) */
+.steps-sec { padding-block: 55px 128px; overflow-x: clip; }
 .steps-pin { --sp: 5; }
-.steps-pin.is-live { position: sticky; top: calc(var(--header-h) + 40px); transition: --sp 0.6s cubic-bezier(0.45, 0, 0.25, 1); }
+.steps-pin.is-live { position: sticky; top: calc(var(--header-h) + var(--steps-top, 40px)); transition: --sp 0.6s cubic-bezier(0.45, 0, 0.25, 1); }
+.steps-pin.is-flow { transition: --sp 0.6s cubic-bezier(0.45, 0, 0.25, 1); }
 /* A rögzítés útja: a blokk utáni üres hely, csak élő lapon. A hosszát a script állítja be (--steps-run): öt görgetés,
    plusz az a darab, amennyivel az első megállás a rögzítés pontja után van; így az ötödik görgetésnél a blokk még áll. */
 .steps-pin.is-live + .steps-space { height: var(--steps-run, 551px); }
 .steps { grid-column: 1 / span 7; }
-.step { --k: 0; position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 32px; padding-bottom: 56px; }
+.step { --k: 0; position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 32px; padding-bottom: var(--steps-gap, 56px); }
 .step:nth-child(2) { --k: 2; }
 .step:nth-child(3) { --k: 4; }
 .step::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; border-left: 2px solid var(--wall); }
@@ -617,7 +873,10 @@
 .step p { margin-top: 12px; max-width: 60ch; }
 /* A lépések mellett jobbra a lépcső-ábra (a korábbi árdoboz helyén), a lépések magasságának közepén */
 .steps-fig { grid-column: 9 / span 4; align-self: center; display: flex; justify-content: center; --stk-mark: min(384px, calc((100cqw - 344px) / 3 + 72px)); }
-.steps-close { grid-column: 1 / span 7; margin-top: 56px; padding-left: 88px; }
+.steps-close { grid-column: 1 / span 7; margin-top: var(--steps-gap, 56px); padding-left: 88px; }
+/* Ha a lépések nem váltanak görgetésre (például csökkentett mozgásnál nem, álló keretben nem), mobil nézetben a kocka magától
+   járná végig a lépcsőt: a lap scriptje ilyenkor az ábra saját --sp értékét lépteti (.is-auto). Élő lapon a lépések állása viszi. */
+.steps-fig.is-auto { transition: --sp 0.6s cubic-bezier(0.45, 0, 0.25, 1); }
 
 .why-wrap { align-items: start; }
 .why-wrap h2 { grid-column: 1 / span 3; }
@@ -647,9 +906,10 @@
 .faq details[open] .faq-v { display: none; }
 .faq-a { padding: 0 56px 28px 0; max-width: 72ch; }
 
-.close-l { grid-column: 1 / span 5; align-self: start; }
-.close-l p { margin-top: 24px; }
-.close-r { grid-column: 7 / span 6; }
+/* Záró felhívás: szöveg és gomb (az űrlap a Kapcsolat oldalon van) */
+.close-l { grid-column: 1 / span 7; }
+.close-l p { margin-top: 24px; max-width: 60ch; }
+.close-l .btn { margin-top: 40px; }
 
 /* ---------- Űrlap ---------- */
 .form-panel { container: form / inline-size; padding: 40px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); }
@@ -659,7 +919,7 @@
 .lbl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; font-weight: 500; font-size: 14px; line-height: 1.4; letter-spacing: -0.013em; color: var(--text); }
 .opt { font-weight: 400; font-size: 13px; color: var(--text-muted); }
 .input { width: 100%; min-height: 48px; padding: 11px 14px; background: var(--bg); border: 1px solid var(--wall); border-radius: var(--radius-md); font-size: 16px; line-height: 1.4; }
-.input:hover { border-color: var(--text-muted); }
+@media (hover: hover) { .input:hover { border-color: var(--text-muted); } }
 textarea.input { min-height: 120px; resize: vertical; }
 .input[aria-invalid="true"] { border: 2px solid var(--text); padding: 10px 13px; }
 .hint { font-size: 13px; line-height: 1.5; letter-spacing: -0.01em; color: var(--text-muted); }
@@ -685,7 +945,7 @@ textarea.input { min-height: 120px; resize: vertical; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; letter-spacing: -0.01em; color: var(--text-muted); }
 .crumbs li + li::before { content: "/"; margin-right: 8px; color: var(--wall); }
 .crumbs a { color: var(--text-muted); text-decoration: none; }
-.crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .crumbs a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; } }
 .sub-top { padding-block: 64px 96px; }
 .sub-top .t-display { margin-top: 32px; max-width: 18em; }
 .sub-top .t-lead { margin-top: 28px; max-width: 46ch; }
@@ -712,8 +972,8 @@ textarea.input { min-height: 120px; resize: vertical; }
 .svx-index li { border-top: 1px solid var(--line); }
 .svx-index a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; color: var(--text); text-decoration: none; font-family: var(--font-display); font-weight: 500; font-size: 17px; line-height: 1.3; letter-spacing: -0.012em; }
 .svx-index svg { flex: none; color: var(--wall); transition: color 0.15s ease, transform 0.15s ease; }
-.svx-index a:hover span { text-decoration: underline; text-decoration-color: var(--thread); text-underline-offset: 6px; }
-.svx-index a:hover svg { color: var(--thread); transform: translateY(2px); }
+@media (hover: hover) { .svx-index a:hover span { text-decoration: underline; text-decoration-color: var(--thread); text-underline-offset: 6px; } }
+@media (hover: hover) { .svx-index a:hover svg { color: var(--thread); transform: translateY(2px); } }
 .svx .t-lead { max-width: 60ch; }
 .svx-k { margin: 36px 0 12px; }
 .svx .sub-c > p:not(.t-lead), .svx .list-sq { max-width: 62ch; }
@@ -746,7 +1006,7 @@ textarea.input { min-height: 120px; resize: vertical; }
 .nf-text .btn { margin-top: 40px; }
 .nf-links { margin-top: 56px; border-top: 1px solid var(--line); }
 .nf-links a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); color: var(--text-soft); font-weight: 500; text-decoration: none; }
-.nf-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) { .nf-links a:hover { text-decoration: underline; text-underline-offset: 4px; } }
 .nf-maze { grid-column: 8 / span 5; display: flex; justify-content: center; }
 .nf-maze svg { width: 100%; max-width: 420px; height: auto; }
 .maze-wall { fill: none; stroke: var(--wall); stroke-width: 5; }
@@ -757,7 +1017,7 @@ textarea.input { min-height: 120px; resize: vertical; }
 .legal-toc { grid-column: 1 / span 3; align-self: start; position: sticky; top: calc(var(--header-h) + 32px); }
 .legal-toc p { margin-bottom: 12px; font-size: 13px; letter-spacing: -0.01em; color: var(--text-muted); }
 .legal-toc a { display: flex; align-items: center; min-height: 36px; color: var(--text-soft); font-size: 14px; letter-spacing: -0.013em; text-decoration: none; }
-.legal-toc a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (hover: hover) { .legal-toc a:hover { text-decoration: underline; text-underline-offset: 3px; } }
 .legal-main { grid-column: 4 / span 7; }
 .legal-meta { margin-top: 16px; font-size: 13px; letter-spacing: -0.01em; color: var(--text-muted); }
 .legal-main > .t-lead { margin-top: 32px; }
@@ -773,18 +1033,57 @@ textarea.input { min-height: 120px; resize: vertical; }
 .mono { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; }
 
 /* ---------- Lábléc ---------- */
-.ftr { border-top: 1px solid var(--line); }
-.ftr-in { padding-block: 64px 32px; }
-.ftr-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 40px; }
-.ftr-logo { grid-column: 1 / span 4; }
-.ftr-logo img { display: block; height: 26px; width: auto; }
-.ftr-col { grid-column: span 2; }
-.ftr-col h2 { margin-bottom: 14px; font-size: 13px; font-weight: 500; line-height: 1.5; letter-spacing: -0.01em; color: var(--text); }
-.ftr-col li + li { margin-top: 10px; }
-.ftr-col a, .ftr-col button { display: inline-block; padding: 0; border: 0; background: none; color: var(--text-muted); font-size: 14px; line-height: 1.5; letter-spacing: -0.013em; text-align: left; text-decoration: none; cursor: pointer; transition: color 0.12s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-.ftr-col a:hover, .ftr-col button:hover { color: var(--text); }
-.ftr-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 13px; letter-spacing: -0.01em; color: var(--text-muted); }
-.ftr-theme { display: flex; align-items: center; gap: 12px; }
+/* ---- Lábléc: három sor, cellákra osztva (1 px line vonalakkal), teljes szélességben.
+   1. sor (.ftr-top): három egyforma cella a képernyő teljes szélességében: Szolgáltatások, Cég, Elérhetőségek. Mindegyikben fent a címsor
+      (.ftr-head): balra a nagybetűs cím, jobbra egy kis zöld négyzet (.ftr-sq); alatta a linkek, a címmel egyforma betűmérettel.
+      A cellák belső köze mindenhol ugyanaz (--ftr-pad: 1430 px-től 40 px, alatta arányosan kisebb, legalább 24 px), így a szöveg
+      minden cellában a cella bal széléhez igazodik; ugyanez a köz a 2. és a 3. sor széle is.
+   2. sor (.ftr-brand): egyetlen cella, benne a Clunossys logó a felirattal, a képernyő teljes szélességében (--ftr-pad margóval).
+   3. sor (.ftr-base): egyetlen cella: balra „© 2026 Clunossys”, középen a három jogi link és a Süti beállítások, jobbra a szolgáltató neve (a © sorral egy vonalban), alatta kisebben és halványan az adószáma.
+   Élő lapon (.is-live, a lábléc scriptje kapcsolja be) a 2. és a 3. sor egy egységként (.ftr-unit) az 1. sor alól bukkan elő:
+   az egység a képernyő alján áll (sticky), az 1. sor felfelé lecsúszik róla. Az egységen kezdetben teljes árnyék van
+   (.ftr-shade, fekete), ami az előbukkanással arányosan tűnik el (--ftr-p: 0-tól 1-ig, a script írja).
+   Ehhez az egység pályája (.ftr-under) a lábléc teteje fölé nyúlik egy egységnyivel, a lábléc pedig levágja, ami kilóg belőle;
+   az egység helyét a lábléc alsó belső köze tartja fenn (--ftr-u: az egység magassága). */
+.ftr { --ftr-pad: clamp(24px, 2.8cqw, 40px); position: relative; }
+.ftr-top { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--bg); border-block: 1px solid var(--line); }
+.ftr-cell { padding: 32px var(--ftr-pad) 56px; font-size: clamp(16px, 1.25cqw, 22px); }
+.ftr-cell + .ftr-cell { border-left: 1px solid var(--line); }
+.ftr-cell:nth-child(2) { --n: 1; }
+.ftr-cell:nth-child(3) { --n: 2; }
+.ftr-head { display: flex; align-items: center; justify-content: space-between; column-gap: 16px; margin-bottom: clamp(28px, 2.6cqw, 44px); }
+.ftr-head h2 { margin: 0; font-family: var(--font-display); font-size: inherit; font-weight: 500; line-height: 1.2; letter-spacing: 0.02em; text-transform: uppercase; color: var(--text); }
+.ftr-t i { display: inline-block; font-style: normal; }
+.ftr-sq { flex: none; width: 0.6em; height: 0.6em; background: var(--thread); }
+.ftr-cell li + li { margin-top: 8px; }
+.ftr-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: clamp(12px, 1.6cqw, 24px); row-gap: 8px; }
+.ftr-two li + li { margin-top: 0; }
+.ftr-cell a, .ftr-links a, .ftr-links button { display: inline-block; padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; font-size: 14px; line-height: 1.5; letter-spacing: -0.013em; text-align: left; text-decoration: none; cursor: pointer; transition: color 0.12s ease; }
+.ftr-cell a { font-size: inherit; line-height: 1.4; }
+@media (hover: hover) { .ftr-cell a:hover, .ftr-links a:hover, .ftr-links button:hover { color: var(--text); } }
+/* A címsor megjelenése. Élő lapon a lábléc scriptje a cellákat várakozóra állítja (.is-wait), és amikor egy cella a képernyőre ér,
+   elindítja (.is-in). A cím betűi egymás után, balról jobbra érkeznek: elmosódottan és kicsit lejjebbről indulnak, majd kiélesednek
+   a helyükön (--c a betű sorszáma, --n a celláé: a három cím egymás után indul). A zöld négyzet nem mozdul: a helyén tűnik fel, a címe
+   után. Script nélkül, álló keretben és csökkentett mozgásnál egyik osztály sincs a cellán: a cím és a négyzet egyszerűen ott van. */
+.ftr-cell.is-wait .ftr-t i { opacity: 0; filter: blur(8px); transform: translateY(0.5em); }
+.ftr-cell.is-wait .ftr-sq { opacity: 0; }
+.ftr-cell.is-in .ftr-t i { transition: opacity 0.5s ease, filter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--n, 0) * 0.15s + var(--c) * 0.035s); }
+.ftr-cell.is-in .ftr-sq { transition: opacity 0.6s ease calc(var(--n, 0) * 0.15s + 0.45s); }
+.ftr-unit { position: relative; background: var(--bg); }
+.ftr-brand { padding: 64px var(--ftr-pad); }
+.ftr-logo { display: block; border-radius: 4px; }
+.ftr-logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ftr-word { fill: var(--text); }
+.ftr-base { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: 32px; padding: 24px var(--ftr-pad) 32px; border-top: 1px solid var(--line); font-size: 13px; letter-spacing: -0.01em; color: var(--text-muted); }
+.ftr-legal { position: relative; justify-self: end; text-align: right; }
+/* Az adószám a név alatt, kisebben és halványan: a sorból kilóg lefelé (a sor alsó belső közébe), így a név a © sorral egy vonalban marad */
+.ftr-tax { position: absolute; right: 0; top: 100%; margin-top: 3px; font-size: 11px; line-height: 1.3; white-space: nowrap; opacity: 0.55; }
+.ftr-links ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; }
+.ftr-shade { display: none; position: absolute; inset: 0; background: #000; opacity: calc(1 - var(--ftr-p, 1)); pointer-events: none; }
+.ftr.is-live { padding-bottom: var(--ftr-u); overflow: clip; clip-path: inset(0); }
+.ftr.is-live .ftr-under { position: absolute; left: 0; right: 0; bottom: 0; top: calc(-1 * var(--ftr-u)); display: flex; flex-direction: column; justify-content: flex-end; }
+.ftr.is-live .ftr-unit { position: sticky; bottom: 0; }
+.ftr.is-live .ftr-shade { display: block; }
 
 /* ---------- Süti-sáv ---------- */
 .cb-host { container: cb / inline-size; padding-inline: 16px; }
@@ -796,6 +1095,17 @@ textarea.input { min-height: 120px; resize: vertical; }
   .cb-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cb-actions .btn { min-width: 0; }
 }
+
+/* ---------- Canvas-lapok (állapotok bemutatása) ---------- */
+.sheet { padding: 48px 0 64px; display: flex; flex-direction: column; gap: 48px; min-height: 100%; }
+.sheet-cap { padding-inline: 32px; margin-bottom: 12px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0; color: var(--text-muted); }
+.sheet-stage { position: relative; outline: 1px dashed var(--line); }
+.sheet-stage-panel { min-height: 420px; }
+.kit { padding: 64px 0 96px; }
+.kit-sec { padding-block: 48px; border-top: 1px solid var(--line); }
+.kit-sec > .sheet-cap { padding-inline: 0; margin-bottom: 24px; }
+.kit-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.kit-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
 
 /* ---------- Mobil: 1024 px alatt ---------- */
 @container site (max-width: 1023px) {
@@ -820,9 +1130,15 @@ textarea.input { min-height: 120px; resize: vertical; }
   /* A fejléc mobilon is végig ugyanolyan magas (64 px): görgetéskor csak a logó vált rövidre */
   .hdr-nav { display: none; }
   .hdr-menu-btn { display: inline-flex; }
+  .hdr-tools { margin: 0; }
+  .hdr-theme { width: 44px; height: 44px; }
+  .hdr-theme svg { width: 20px; height: 20px; }
+  .hdr.is-menu { border-bottom-color: transparent; }
+  .hdr.is-menu .hdr-theme { display: none; }
+  .mm-cta { display: inline-flex; min-height: 36px; padding: 0 14px; margin-right: 6px; }
   .panel { display: none; }
 
-  .intro { padding-block: 48px 0; }
+  .intro { padding-block: 0 56px; }
   .intro-text::before, .intro-shade, .intro-shade-r { display: none; }
   .intro-l { display: inline; white-space: normal; }
   .colleague { padding-block: 48px 0; }
@@ -835,8 +1151,16 @@ textarea.input { min-height: 120px; resize: vertical; }
   .duty dd { margin-top: 4px; }
   /* Mobilon az ábra saját, teljes szélességű sávot kap: a pontrács ezt tölti ki, a szöveg mögé nem megy.
      A logó a sáv közepén áll: a rajz közepe esik a képernyő közepére (a doboz ehhez 5 px-rel jobbra tolva). */
-  .intro-art { justify-content: center; margin: 48px -20px 0; padding: 40px 20px 64px; overflow: hidden; }
+  .intro-art { order: -1; justify-content: center; margin: 0 -20px 40px; padding: 40px 20px 56px; overflow: hidden; border-bottom: 1px solid var(--line); }
   .hero-logo { --hl-mark: 280px; left: 5px; --fl-x0: -236; --fl-x1: 184; --fl-y0: -168; --fl-y1: 136; }
+  /* Nyitó animáció mobilon: az ábra sávja nem vágja le a középről érkező jelet; az alaplap pontrácsa csak akkor jelenik meg, amikor a jel már a helyén van */
+  .is-intro .intro-art { overflow: visible; }
+  .is-intro-run .hero-logo .hl-floor { animation: none; }
+  .is-intro-land .intro-art { overflow: hidden; }
+  /* az ábra sávjának alsó vonala az animáció alatt nem látszik (a jel a képernyő közepén épül fel), a jel megérkezésekor jelenik meg */
+  .is-intro .intro-art { border-bottom-color: transparent; }
+  .is-intro-land .intro-art { border-bottom-color: var(--line); transition: border-color 0.5s ease; }
+  .is-intro-land .hero-logo .hl-floor { animation: hi-floor 0.6s ease-out both; }
   .hero { padding-block: 48px 72px; }
   .hero-lead { margin-top: 24px; }
   .hero-cta { margin-top: 32px; }
@@ -850,17 +1174,36 @@ textarea.input { min-height: 120px; resize: vertical; }
   .stk-item, .stk-item + .stk-item { position: static; height: auto; margin: 0; }
   .stk-grid { grid-template-columns: minmax(0, 1fr); }
   .stk-no { height: 56px; }
+  /* A sáv címkéje (pl. ELAKADÁS) mobilon a sorszám mellett áll, az ábra fölött: a .stk-no-ban ismételve szerepel (.stk-no-tag),
+     és csak itt látszik. A szöveg fölötti címke (.stk-tag) itt nem látszik, de a felolvasóprogramoknak megmarad. */
+  .stk-no-tag { margin-left: 0.4em; }
   .stk-fig { height: 300px; border-left: 0; border-block: 1px solid var(--line); }
   /* Mobilon minden ábra rajza a képernyő közepére kerül: a dobozt a --fig-mx tolja el (az ábra méretének hányada, ábránként megadva) */
   .fig { left: calc(var(--hl-mark) * var(--fig-mx, 0)); }
-  .stk-body { padding: 0 var(--stk-g) 36px; border-left: 0; }
+  .stk-body { padding: 24px var(--stk-g) 36px; border-left: 0; }
   .stk-tag { height: auto; margin-bottom: 10px; color: var(--text-muted); }
+  .stk-body > .stk-tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .stk-title { margin-top: 0; font-size: 24px; }
   .stk-desc { margin-top: 0; padding-top: 14px; }
   .stk-body .rbtn { margin-top: 24px; }
   .rbtn-text { min-width: 180px; }
   .stk-sol .stk-no { justify-content: flex-start; padding: 0 var(--stk-g); font-size: var(--stk-tag); }
-  .stk-more { padding: 24px 20px 0; }
+  /* Megoldások mobilon: felül az ábra saját sávban, alatta a négy kártya */
+  .sol-pin { grid-template-columns: minmax(0, 1fr); }
+  .sol-fig { min-height: 0; height: 340px; border-bottom: 1px solid var(--line); }
+  /* Itt a megoldások neve is ott áll az ábrán (zölddel), ezért az ábra mérete a nevekkel együtt számolt kiterjedéshez igazodik */
+  .sol-fig { --fu0: min(calc(90cqw / var(--sfx-wn, var(--sfx-w))), calc(92cqh / var(--sfx-hn, var(--sfx-h)))); }
+  .sfx-name { display: block; }
+  /* Élő lapon az ábra a fejléc alatt megáll, a kártyák alatta gördülnek el: alacsony képernyőn kisebb, hogy a kártyáknak is jusson hely */
+  .sol.is-flow .sol-fig { --fz: 0.3; top: 64px; height: clamp(232px, 42vh, 340px); height: clamp(232px, 42svh, 340px); }
+  .sol-card { grid-template-columns: minmax(0, 1fr); min-height: 0; border-left: 0; }
+  /* A probléma címkéje (ELAKADÁS stb.) a megoldások kártyáin mobilon nem látszik (a felolvasóprogramoknak megmarad):
+     a kártya a szolgáltatás nevével kezdődik */
+  .sol-tag { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .sol-tag::after { content: none; }
+  .sol { --stk-tag: 15px; }
+  .sol-body { padding: 28px 20px 36px; border-left: 0; }
+  .sol .stk-title { font-size: 24px; }
   .svc, .fit { grid-template-columns: minmax(0, 1fr); padding-block: 24px; }
   .svc > *, .fit > * { grid-column: 1 / -1; }
   .svc-sum, .fit-text { margin-top: 8px; }
@@ -885,7 +1228,10 @@ textarea.input { min-height: 120px; resize: vertical; }
   .step::after { left: 21px; top: 44px; height: calc((100% - 44px) * clamp(0, calc(var(--sp) - var(--k) - 1), 1)); }
   .step-num { width: 44px; height: 44px; font-size: 17px; }
   .step-title { margin-top: 9px; }
-  .steps-fig { margin-top: 40px; --stk-mark: min(300px, calc(100cqw - 40px)); }
+  /* Az ábra a lépések fölött áll. Élő lapon (.is-flow) a fejléc alatt megáll, teljes szélességű sávban, a lépések alatta gördülnek el:
+     így a kocka lépése is látszik, miközben a keretek zöldre váltanak. Ilyenkor az ábra kisebb, hogy a lépéseknek is jusson hely. */
+  .steps-fig { order: -1; margin: 0 0 40px; --stk-mark: min(300px, calc(100cqw - 40px)); }
+  .steps-pin.is-flow .steps-fig { position: sticky; top: 64px; z-index: 2; margin: 0 -20px 32px; padding: 12px 20px 16px; background: var(--bg); border-bottom: 1px solid var(--line); --stk-mark: clamp(168px, 30vh, 260px); --stk-mark: clamp(168px, 30svh, 260px); }
   .steps-close { margin-top: 40px; padding-left: 0; }
   .why { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
   .sec-left { position: static; }
@@ -896,7 +1242,6 @@ textarea.input { min-height: 120px; resize: vertical; }
   .faq-head { margin-bottom: 24px; }
   .faq summary { font-size: 16px; padding: 20px 0; }
   .faq-a { padding-right: 0; }
-  .close-r { margin-top: 48px; }
   .form-panel { padding: 24px 20px; }
 
   .sub-top { padding-block: 32px 56px; }
@@ -923,14 +1268,26 @@ textarea.input { min-height: 120px; resize: vertical; }
   .legal-toc { position: static; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
   .legal-main h2 { margin-top: 48px; }
 
-  .ftr-in { padding-block: 48px 28px; }
-  .ftr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
-  .ftr-logo { grid-column: 1 / -1; }
-  .ftr-col { grid-column: span 1; }
-  .ftr-col li + li { margin-top: 0; }
-  .ftr-col a, .ftr-col button { padding-block: 10px; }
-  .ftr-bottom { margin-top: 40px; }
+  /* Lábléc mobilon: a három cella egymás alatt (a szolgáltatások két oszlopban), a logó a képernyő szélességében, az alsó sor egymás alatt (linkek, név és adószám, legalul a © sor); nincs előbukkanás */
+  .ftr-top { grid-template-columns: minmax(0, 1fr); }
+  .ftr-cell { padding: 28px 20px 24px; font-size: 16px; }
+  .ftr-cell:nth-child(n) { --n: 0; }
+  .ftr-cell + .ftr-cell { border-left: 0; border-top: 1px solid var(--line); }
+  .ftr-head { margin-bottom: 14px; }
+  .ftr-cell li + li { margin-top: 0; }
+  .ftr-two { row-gap: 0; }
+  .ftr-cell a { padding-block: 10px; }
+  .ftr-brand { padding: 40px 20px; }
+  .ftr-base { grid-template-columns: minmax(0, 1fr); row-gap: 8px; padding: 20px 20px 28px; }
+  .ftr-links { order: 1; }
+  .ftr-links ul { flex-direction: column; gap: 0; }
+  .ftr-links a, .ftr-links button { padding-block: 10px; }
+  .ftr-legal { order: 2; justify-self: start; text-align: left; margin-top: 12px; }
+  .ftr-tax { position: static; margin-top: 2px; }
+  .ftr-copy { order: 3; margin-top: 8px; }
 
+  .sheet-cap { padding-inline: 20px; }
+  .kit-2 { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Csak az élő oldalon ---------- */
