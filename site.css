@@ -455,7 +455,7 @@
 /* 1 : 1 : 2 arányú tagolás a képernyő teljes szélességén: a sorszám cellája a képernyő első negyede, az ábráé a második,
    a szövegé a jobb fele. A cellákat függőleges vonal választja el (a 25%-nál és pontosan a képernyő közepén).
    A sorszám a tartalom bal széléhez igazodik (--stk-g), a jobb cella szövege a tartalom jobb széléig ér. */
-.stk-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 2fr); height: 100%; }
+.stk-grid { display: grid; grid-template-columns: minmax(calc(var(--stk-g) + 5.5 * var(--stk-tag)), 1fr) minmax(0, 1fr) minmax(0, 2fr); height: 100%; }
 .stk-no, .stk-tag { display: flex; align-items: center; height: var(--stk-strip); font-family: var(--font-display); font-weight: 500; font-size: var(--stk-tag); line-height: 1; letter-spacing: -0.012em; color: var(--text); }
 .stk-no { align-self: start; padding-left: var(--stk-g); }
 .stk-no span { margin-left: 0.4em; color: var(--wall); }
