@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <title>Ősforrás: holdfény kiadás</title>
 <meta name="claude:search" content="Moody fantasy platformer game in Hungarian with fine-grained pixel art, playable with touch buttons on a phone, with keyboard and mouse, or with a game controller. The player runs, double jumps with a somersault, fights with quick and heavy sword strikes, and finds a horn that gives a wind push. Sparks and stylish kills give experience, levels and points for a skill tree with small animated previews. Dark, rim-lit pixel figures against misty teal and gold moonlit ruins, like a modern atmospheric pixel side-scroller.">
-<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=VT323&display=swap">
 <style>
@@ -125,7 +125,7 @@ img{display:block;image-rendering:pixelated}
 .go:not(.mi),#tbuy{min-height:48px;padding:6px 26px 8px;color:#1b1405;font:700 28px/1 "Grenze Gotisch",serif;background:linear-gradient(#ffe9b0 0 3px,#f0c869 3px calc(100% - 5px),#b08a3c calc(100% - 5px));clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 3px,calc(100% - 3px) 3px,calc(100% - 3px) 6px,100% 6px,100% calc(100% - 6px),calc(100% - 3px) calc(100% - 6px),calc(100% - 3px) calc(100% - 3px),calc(100% - 6px) calc(100% - 3px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 3px),3px calc(100% - 3px),3px calc(100% - 6px),0 calc(100% - 6px),0 6px,3px 6px,3px 3px,6px 3px)}
 .alt,.alt2,#mapui .mt button,#dskip{min-height:44px;padding:4px 14px 6px;font:500 24px/1 "Grenze Gotisch",serif;color:#dcebe0;text-decoration:none!important;background:#12282ef0;box-shadow:inset 0 0 0 2px #45706c,0 0 0 2px #060d10}
 .ext .alt:focus,.ext .alt2:focus{outline:0;color:#fff;box-shadow:inset 0 0 0 2px var(--gold),0 0 0 2px #060d10}.ext .go:not(.mi):focus,.ext #tbuy:focus{outline:0;background:linear-gradient(#fff 0 3px,#ffe08c 3px calc(100% - 5px),#c79a42 calc(100% - 5px))}
-[data-pb]::after{display:none}.pad [data-pb]::after{content:attr(data-pb);display:inline-block;min-width:24px;margin-left:9px;padding:2px 6px 1px;border-radius:12px;background:#f3f0d8;color:#0d1c22;font:400 20px/1 "VT323",monospace;text-align:center;text-shadow:none;vertical-align:middle}
+[data-pb]::after{display:none}.pad [data-pb]::after,.pad #ovc .row button:not([data-pb]):focus::after{content:attr(data-pb);display:inline-block;min-width:24px;margin-left:9px;padding:2px 6px 1px;border-radius:12px;background:#f3f0d8;color:#0d1c22;font:400 20px/1 "VT323",monospace;text-align:center;text-shadow:none;vertical-align:middle}.pad #ovc .row button:not([data-pb]):focus::after{content:"A"}.pad #ovc:focus-within .row [data-pb="A"]:not(:focus)::after{display:none}.pad #ovc .row button{position:relative}.pad #ovc .row button::after{position:absolute;right:-9px;top:-11px;margin:0;box-shadow:0 0 0 2px #060d10}
 .port #ov.t{align-content:end;padding-bottom:max(26px,env(safe-area-inset-bottom,0px));background:linear-gradient(0deg,#060d10fa,#060d10d9 46%,#060d1000 84%)}
 .short #ov.t .mi{min-height:37px}.short .mi{min-height:42px;font-size:25px}.short .mi.go{font-size:30px}.short #ov.t h1{font-size:76px}.short #ov h1,.short #ov h2{font-size:32px}.short #ov.m h1::after,.short #ov.c h1::after,.short #ov.c h2::after{margin:4px 0 6px}.short #tgems{margin:6px 0 6px 4px}.short #ov{padding-block:8px}.short #ov p{font-size:20px;margin-bottom:7px}.short #ov .rel{max-height:58px}
 </style>
@@ -153,7 +153,7 @@ img{display:block;image-rendering:pixelated}
 #tmap .sel{box-shadow:0 0 0 3px var(--gold)}
 #tmap .later{position:absolute;left:0;right:0;margin:0;padding:0 20px;text-align:center;font-size:22px;line-height:1.2;color:var(--soft)}#tmap .later b{font-weight:400;color:var(--gold)}
 @media(max-width:760px){#ttabs button{padding:4px 9px;font-size:22px}#tree header{gap:4px}#tpts span{display:none}}
-#tmap i{position:absolute;transform:translateX(-50%);font-style:normal;font-size:18px;line-height:1;white-space:nowrap;pointer-events:none;text-shadow:0 0 3px #0a171c,1px 1px 0 #0a171c}
+#tmap i{position:absolute;transform:translateX(-50%);font-style:normal;font-size:18px;line-height:1;white-space:nowrap;pointer-events:none;padding:0 4px 1px;background:#0a1114b8;text-shadow:1px 1px 0 #0a171c}
 #tmap .hubi{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
 #tpop{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:14px;background:#060d10a8;overflow:auto;touch-action:pan-y}
 #tpop>div{position:relative;width:min(460px,100%);padding:4px;display:grid;gap:10px}
@@ -180,7 +180,7 @@ img{display:block;image-rendering:pixelated}
 .quiet #dbox{opacity:0;pointer-events:none}#dwho{display:block;font:500 25px/1 "Grenze Gotisch",serif;color:var(--gold);margin-bottom:5px}#dtx{margin:0;font-size:24px;line-height:1.08}#dmore{position:absolute;right:16px;bottom:8px;color:var(--gold)}#dgo{margin-top:10px}
 .short #dgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);margin:0}.port #dgo{position:static;transform:none;margin-top:10px}.short #dbox{min-height:84px;padding:0 8px}.short #dtx{font-size:21px}
 #book{position:absolute;inset:0;z-index:4;background:#0f171a;display:flex;flex-direction:column}
-#book header{box-shadow:0 2px 0 #45706c;display:flex;justify-content:space-between;align-items:center;padding:6px 16px;flex:none;gap:10px}#btabs{display:flex;gap:6px;margin-right:auto;margin-left:14px}#btabs button{min-height:44px;padding:4px 14px 6px;font:500 24px/1 "Grenze Gotisch",serif;color:#9db5ad;box-shadow:inset 0 -2px 0 #45706c}#btabs button.sel{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}.port #book h2{display:none}.port #btabs{margin-left:0}#book h2{font:700 36px/1 "Grenze Gotisch",serif;margin:0}
+#book header{box-shadow:0 2px 0 #45706c;display:flex;justify-content:space-between;align-items:center;padding:6px 16px;flex:none;gap:10px}#btabs{display:flex;gap:6px;margin-right:auto;margin-left:14px}#btabs button{min-height:44px;padding:4px 14px 6px;font:500 24px/1 "Grenze Gotisch",serif;color:#9db5ad;box-shadow:inset 0 -2px 0 #45706c}#btabs button.sel{color:var(--gold);box-shadow:inset 0 -3px 0 var(--gold)}.port #book h2{display:none}.port #btabs{margin-left:0;gap:2px}.port #btabs button{font-size:20px;padding:4px 7px 6px}#book h2{font:700 36px/1 "Grenze Gotisch",serif;margin:0}
 #bbd{flex:1;min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr)}
 #blist{overflow:auto;touch-action:pan-y;padding:4px 0 12px;background:#0a1114}
 #blist button{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:4px 14px;text-align:left;font-size:21px;line-height:1}#blist img{width:44px;height:44px;flex:none}#blist .un img{filter:brightness(0) invert(.32)}#blist .un{color:#7d938f}#blist .sel{background:linear-gradient(90deg,#f0c86942,#f0c86908);color:var(--gold)}
@@ -196,7 +196,7 @@ img{display:block;image-rendering:pixelated}
 <div id="mapui" hidden><div class="mt"><b id="mrealm"></b><nav><button id="mtree" data-pb="View">Képességfa</button><button id="mbook" data-pb="Y">Lexikon</button><button id="mback" data-pb="B">Főmenü</button></nav></div>
 <div class="mb"><div><h2 id="mname"></h2><p id="minfo"></p><p id="mrel"></p></div><button class="alt" id="mnew" data-pb="X" hidden>Elölről</button><button class="go" id="mgo" data-pb="A">Indulás</button></div></div>
 <div id="dlg" hidden><button id="dskip" data-pb="Start">Átugrás</button><div id="dbox"><span id="dwho"></span><p id="dtx" aria-live="polite"></p><span id="dmore" hidden>▼</span><button class="go" id="dgo" data-pb="A" hidden>Kezdés</button></div></div>
-<div id="book" hidden><header><h2>Lexikon</h2><nav id="btabs"><button id="bt0" data-pb="LB">Karakterek</button><button id="bt1" data-pb="RB">Bestiárium</button></nav><button class="alt2" id="bx" data-pb="B">Vissza</button></header><div id="bbd"><div id="blist"></div><div id="bpage"><canvas id="bcv" width="380" height="280" role="img" aria-label="Kép"></canvas><div id="btx"></div></div></div></div>
+<div id="book" hidden><header><h2>Lexikon</h2><nav id="btabs"><button id="bt0" data-pb="LB">Karakterek</button><button id="bt1">Bestiárium</button><button id="bt2" data-pb="RB">Tárgyak</button></nav><button class="alt2" id="bx" data-pb="B">Vissza</button></header><div id="bbd"><div id="blist"></div><div id="bpage"><canvas id="bcv" width="380" height="280" role="img" aria-label="Kép"></canvas><div id="btx"></div></div></div></div>
 <div id="tpop" role="dialog" aria-labelledby="tn" hidden><div><canvas id="tcv" width="380" height="200" role="img" aria-label="A képesség bemutatója"></canvas>
 <div id="ttx"><em id="tk"></em><h3 id="tn"></h3><p id="td"></p><p class="k" id="ti"></p><p id="tr"></p><div id="tbtn"><button id="tbuy" data-pb="A"></button><button class="alt2" id="tpx" data-pb="B">Bezárás</button></div></div></div></div>
 </div>
@@ -214,7 +214,7 @@ let touch=matchMedia('(pointer:coarse)').matches,mode=touch?'touch':'kb';
 const by=(t,k,p)=>mode==='touch'?t:mode==='pad'?p:k;
 
 /* ---------- sound: one bus for effects, one for music ---------- */
-let AC=null,master,fxG,musG,musLP,verb,mute=false,noiseBuf,vol={mus:3,fx:4}; // volumes go 0..5
+let AC=null,master,fxG,musG,musLP,verb,ambG=null,mute=false,noiseBuf,vol={mus:3,fx:4}; // volumes go 0..5
 try{mute=localStorage.getItem('osforras.mix.mute')==='1';const v=JSON.parse(localStorage.getItem('osforras.mix.vol')||'null');if(v)for(const k in vol)if(v[k]>=0&&v[k]<=5)vol[k]=v[k]}catch{}
 const lvlOf=n=>(n/5)**1.6;
 function setVol(k,n){vol[k]=clamp(n,0,5);try{localStorage.setItem('osforras.mix.vol',JSON.stringify(vol))}catch{}if(AC){fxG.gain.value=lvlOf(vol.fx)*1.5;musG.gain.value=lvlOf(vol.mus)*1.75}}
@@ -230,7 +230,7 @@ function audio(){
     const n=Math.floor(AC.sampleRate*2.1),ir=AC.createBuffer(2,n,AC.sampleRate);for(let c=0;c<2;c++){const a=ir.getChannelData(c);let l=0;for(let i=0;i<n;i++){const k=i/n;l+=((Math.random()*2-1)-l)*(.75-.6*k);a[i]=l*(1-k)**3.2}}
     verb=AC.createConvolver();verb.buffer=ir;const vg=AC.createGain();vg.gain.value=.55;verb.connect(vg);vg.connect(musG);
     const s=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
-    s.buffer=noiseBuf;s.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=1.6;g.gain.value=.045;
+    s.buffer=noiseBuf;s.loop=true;f.type='bandpass';f.frequency.value=420;f.Q.value=1.6;g.gain.value=.045;ambG=g;
     l.frequency.value=.13;lg.gain.value=220;l.connect(lg);lg.connect(f.frequency);
     s.connect(f);f.connect(g);g.connect(fxG);s.start();l.start();
   }catch{AC=null}
@@ -310,6 +310,12 @@ const sfx={
     nz(900,280,.3,.3,{q:1.2});nz(5200,2600,1.8,.06,{q:2,att:.3});[880,1320,1760,2640].forEach((q,i)=>osc(q,q*1.003,2.6,.028,{type:'sine',at:.3+i*.16,att:.35}))},
   relic:()=>[196,294,392,587,784].forEach((f,i)=>tone(f,f*1.005,1.4,.15,'triangle',i*.16)),
   check:()=>[392,587,784].forEach((f,i)=>osc(f,f,.5,.07,{type:'sine',at:i*.09})),boom:()=>{nz(700,90,.5,.6,{q:.5});thud(80,.5,.6)},
+  creak:()=>{osc(168*J(.04),258,.48,.11,{type:'sawtooth',lp:1300,vb:.07,vr:27,att:.07});osc(266,204,.36,.08,{type:'sawtooth',lp:1000,vb:.09,vr:33,at:.46,att:.04});nz(950,520,.8,.045,{q:3,att:.12});osc(82,52,.12,.1,{type:'sine',at:.84})},
+  step:(h=1)=>{nz(215*J(.15),105,.06,.2*h,{q:1.4});osc(104*J(.1),60,.07,.11*h,{type:'sine'})},
+  keyIn:()=>{nz(2600,1400,.07,.7,{q:2});osc(900,520,.06,.2,{type:'square',lp:2400});thud(160,.08,.25,.03)},keyTurn:()=>{thud(110,.2,.5);osc(420,180,.09,.12,{type:'square',lp:1500});nz(3000,1200,.07,.3,{q:2,at:.02});osc(62,60,2.700,.26,{type:'sawtooth',lp:300,att:.5,at:.2});osc(93,90,2.700,.12,{type:'sawtooth',lp:300,att:.6,at:.2});nz(110,190,2.900,.7,{q:2.500,att:.6,at:.3})},
+  lock:i=>{const k=J(.03);thud(72*k,.34,.75);osc(210*k,96,.13,.16,{type:'square',lp:1100});nz(2300,700,.1,.32,{q:1.600,at:.01});osc(196*(1+i*.122),196*(1+i*.122)*1.004,1.700,.07,{type:'sine',att:.03,at:.06});osc(98*(1+i*.122),98*(1+i*.122),1.200,.05,{type:'triangle',att:.03,at:.06})},
+  kawoosh:()=>{nz(220,2800,.36,.42,{q:.6});nz(2800,340,1.400,.3,{q:.7,at:.32,att:.03});nz(620,220,2.400,.34,{q:1.200,at:.5,att:.2});osc(86,34,1.200,.5,{type:'sine'});osc(172,60,.6,.22,{type:'triangle'});
+    [392,587,784].forEach((f,i)=>{osc(f,f*1.003,2.600,.045,{type:'sine',att:.5,at:.5+i*.08,vb:4,vr:5});osc(f*1.006,f,2.200,.03,{type:'sine',att:.7,at:.7})})},
   gate:()=>{nz(120,260,.9,.6);for(let i=0;i<6;i++)osc(150+i*9,110,.07,.12,{type:'square',lp:600,at:i*.13})},recall:()=>{nz(500,3200,.17,.6,{q:1.4});osc(240,900,.17,.1)},dash:()=>{nz(700,2400,.17,.4);nz(300,160,.12,.2,{at:.1})},
   bow:()=>{osc(190,340,.1,.16,{type:'sawtooth',lp:900});nz(2800,5200,.13,.26,{q:2})},throw:()=>{nz(500,200,.3,.5);thud(90,.2,.3)},roar:()=>{osc(120,320,.5,.26,{type:'sawtooth',lp:900,vb:30,vr:14})},
   move:()=>osc(520,560,.045,.045,{type:'sine'}),pick:()=>{osc(420,840,.09,.06);osc(840,850,.16,.03,{type:'sine',at:.05})},back:()=>osc(480,300,.09,.05),
@@ -406,10 +412,12 @@ function music(d){ // called every frame
   playSong(id);if(!song)return;
   let w=song.s.hot||0;if(state==='play'&&!live){if(runT-hitAt<3&&runT>=hitAt)w=1;else if(ents.some(e=>!e.dead&&Math.abs(e.x-P.x)<290&&Math.abs(e.y-P.y)<150))w=Math.max(w,.65)}
   heat+=(w-heat)*Math.min(1,d*(w>heat?2.4:.5));song.hot.gain.setTargetAtTime(heat,AC.currentTime,.08);
-  const low=state==='pause'||state==='lesson'||(!$('tree').hidden||!$('book').hidden);musLP.frequency.setTargetAtTime(low?900:18000,AC.currentTime,.12);
+  const still=!!(palace&&palace.calm&&inLevel&&state!=='title'&&state!=='map');song.out.gain.setTargetAtTime(still?0:1,AC.currentTime,.45);ambG?.gain.setTargetAtTime(still?0:.045,AC.currentTime,.45);
+  const low=state==='pause'||state==='lesson',menu=!$('tree').hidden||!$('book').hidden;musLP.frequency.setTargetAtTime(low?900:menu?3000:18000,AC.currentTime,.12);
   const q=60/song.s.bpm/4;if(song.at<AC.currentTime-.3){const m=Math.ceil((AC.currentTime+.05-song.at)/q);song.step+=m;song.at+=m*q} // after a stall, skip ahead in time
-  while(song.at<AC.currentTime+.22){beat(song,song.step,song.at,q);song.step++;song.at+=q}
+  while(song.at<AC.currentTime+1.100){beat(song,song.step,song.at,q);song.step++;song.at+=q}
 }
+setInterval(()=>{if(!AC||document.hidden)return;if(AC.state!=='running'){try{AC.resume?.()?.catch?.(()=>{})}catch{}}else if(started)music(0)},350);
 
 const SPEC={goblin:[24,30,2],crow:[30,18,2],bat:[24,18,1],skel:[24,44,4],spiky:[36,26,3],archer:[22,40,2]};
 /* ---------- progress: xp, levels and skills ---------- */
@@ -433,17 +441,17 @@ const SKILLS=[ // br: tab, req: all needed first (any:1 = one is enough), base: 
   {id:'f1',br:2,cost:2,req:['w0'],n:'Szélpenge',d:'Visszahívod a széllökést, és pengeként lövöd ki. Tele mana kell hozzá, mindet elviszi, és utána lassan tölt vissza.',i:()=>by('[s] gyorsan [h]','jobb egér, gyorsan L','B, gyorsan Y'),len:2.6,shot:1.08,fx:46,ev:[[.4,'s'],[.68,'h']],set:()=>{dummy('goblin',120,3);dummy('goblin',170,3)},mana:1},
   {id:'f4',br:2,cost:2,req:['f1'],n:'Viharpenge',d:'A szélpenge másfélszer olyan messzire repül.',i:()=>by('[s] gyorsan [h]','jobb egér, gyorsan L','B, gyorsan Y'),len:2.8,shot:1.12,fx:56,ev:[[.4,'s'],[.68,'h']],set:()=>{dummy('goblin',150,3);dummy('goblin',270,2)},mana:1},
   {id:'f2',br:2,cost:1,req:[],n:'Mély lélegzet',d:'A manád 40 százalékkal gyorsabban töltődik vissza, bármelyik elemet használod.',i:()=>'állandó hatás',len:3,shot:.75,ev:[[.5,'s'],[1.6,'s']],set:()=>{P.mana=60},mana:1}];
-const XPB={goblin:10,bat:10,skel:25,spiky:18,archer:18,crow:20,chief:90,boss:180},STYLE={up:.35,slam:.4,s3:.15,dash:.45,blade:.25,stomp:.1,gust:.5,crate:.8,reflect:.8};
-const PLACE=[ // where each circle sits on its tab, -1..1 from the middle
-  {c1:[-.42,0],c2:[.42,0],k2:[0,-.78],k1:[-.92,-.5],k5:[-.92,.5],k4:[-.42,.86],k3:[.42,.86]},
-  {j1:[-.42,0],j2:[-.94,0],d0:[.42,0],m1:[0,-.78],m2:[.72,-.72],m3:[.72,.72],m4:[.98,0]},
-  {w0:[-.42,0],f3:[-.92,-.5],f1:[-.92,.5],f4:[-.42,.86],f2:[.42,0]},{},{},{}]; // what a skill needs from another tab is written in its description
-const LATER={3:['Parázsszív','Hamubánya'],4:['Jégkönny','Fagyott katedrális'],5:['Égi szilánk','Viharcitadella']}; // elements that open on later levels: relic, place
+const XPB={goblin:10,bat:10,skel:25,spiky:18,archer:18,crow:20,chief:90,boss:180},STYLE={up:.35,slam:.4,s3:.15,dash:.45,blade:.25,stomp:.1,gust:.5,crate:.8,reflect:.8,storm:.7};
+const PLACE=[ // where each skill hangs on its tree: across -1..1 from the trunk, and 0..1 up from the first fork
+  {c1:[-.36,.2],c2:[.36,.2],k1:[-.88,.5],k2:[.02,.56],k3:[.72,.62],k5:[-.6,.92],k4:[-.14,1]},
+  {j1:[-.36,.2],d0:[.36,.2],j2:[-.84,.56],m1:[0,.56],m3:[.88,.5],m2:[.4,.72],m4:[.74,1]},
+  {w0:[-.3,.2],f2:[.42,.3],f3:[-.84,.52],f1:[-.36,.62],f4:[-.08,1]},{},{},{}]; // what a skill needs from another tab is written in its description
+const LATER={3:['Parázsszív','Hamubánya'],4:['Jégkönny','Fagyott katedrális'],5:['Égi szilánk','Vascitadella']}; // elements that open on later levels: relic, place
 const BRN=['Kard','Mozgás','Szél','Tűz','Jég','Villám'],SKN=Object.fromEntries(SKILLS.map(k=>[k.id,k]));
 let easy=false;try{easy=localStorage.getItem('osforras.mix.easy')==='1'}catch{}
 const ez=()=>easy&&!demo; // easy: foes are slower, warn longer and rest between attacks
 let demo=null,dev=false,runXP=0,slow=0,pops=[];
-const PK='osforras.mix.profile',PR={xp:0,sk:{},seen:[],t:0,rs:0,st:{intro:0,done:{},scroll:{},key:{}},bk:{}};
+const PK='osforras.mix.profile',PR={xp:0,sk:{},seen:[],t:0,rs:0,st:{intro:0,done:{},scroll:{},key:{},gate:{}},bk:{}};
 function need(n){return 60+35*(n-1)}
 function lvl(){let n=1,x=PR.xp;while(x>=need(n))x-=need(n++);return{n,x,of:need(n)}}
 const spent=()=>SKILLS.reduce((a,k)=>a+(PR.sk[k.id]?k.cost:0),0),points=()=>lvl().n-1-spent();
@@ -451,9 +459,9 @@ const has=id=>demo?demo.on.includes(id):dev||!!SKN[id].base||!!PR.sk[id];
 const open=k=>!k.req.length||k.req[k.any?'some':'every'](q=>has(q)),canBuy=k=>!dev&&k.cost>0&&!PR.sk[k.id]&&points()>=k.cost&&open(k);
 let started=false;
 function wipe(rs){ // everything back to the beginning; rs tells the other devices about it
-  Object.assign(PR,{xp:0,sk:{},seen:[],t:0,rs,st:{intro:0,done:{},scroll:{},key:{}},bk:{}});
+  Object.assign(PR,{xp:0,sk:{},seen:[],t:0,rs,st:{intro:0,done:{},scroll:{},key:{},gate:{}},bk:{}});
   if(!started)return;try{localStorage.removeItem(SK);localStorage.removeItem('osforras.mix.best');localStorage.removeItem('osforras.mix')}catch{}
-  bests={};runXP=0;inLevel=false;lvN=1;mapSel=1;walker.seen=false;walker.path=null;walker.i=0;bsel='goblin';csel='hero';btab=0;restart();$('tree').hidden=$('book').hidden=true;showTitle();
+  bests={};runXP=0;inLevel=false;lvN=1;mapSel=1;walker.seen=false;walker.path=null;walker.i=0;bsel='goblin';csel='hero';isel='horn';btab=0;restart();$('tree').hidden=$('book').hidden=true;showTitle();
 }
 function takeIn(d){ // merge a stored copy: more xp wins, then the newer one; collected sparks add up
   if(!d||typeof d!=='object')return;const rs=+d.rs||0;if(rs<PR.rs)return;if(rs>PR.rs)wipe(rs); // copies from before a reset no longer count
@@ -461,11 +469,11 @@ function takeIn(d){ // merge a stored copy: more xp wins, then the newer one; co
   if(!xp&&(Array.isArray(d.seen)&&d.seen.length||d.st?.done?.p1)){ // an older version could lose the xp at the boss: give back at least what the skills and finds were worth
     const c=SKILLS.reduce((a,k)=>a+(d.sk&&d.sk[k.id]?k.cost:0),0);let q=0;for(let n=1;n<=c;n++)q+=need(n);let kl=150;for(const k in d.bk||{})kl+=(XPB[k]||0)*(+d.bk[k]?.k||0);xp=Math.max(q,(d.seen||[]).length*5+kl)}
   if(xp>PR.xp||(xp===PR.xp&&t>PR.t)){PR.xp=xp;PR.t=t;PR.sk={};for(const k of SKILLS)if(d.sk&&d.sk[k.id])PR.sk[k.id]=1}
-  if(d.st){if(d.st.intro)PR.st.intro=1;for(const k in d.st.done||{})if(/^p\d+$/.test(k)&&d.st.done[k])PR.st.done[k]=1;for(const q of ['scroll','key'])if(d.st[q]?.wind)PR.st[q].wind=1}
+  if(d.st){if(d.st.intro)PR.st.intro=1;for(const k in d.st.done||{})if(/^p\d+$/.test(k)&&d.st.done[k])PR.st.done[k]=1;for(const q of ['scroll','key','gate'])if(d.st[q]?.wind)PR.st[q].wind=1}
   for(const k in d.bk||{})if(SPEC[k]||k==='boss'||k==='chief')PR.bk[k]={k:Math.max(PR.bk[k]?.k||0,Math.floor(+d.bk[k]?.k||0))};
   if(Array.isArray(d.seen))PR.seen=[...new Set([...PR.seen,...d.seen.filter(Number.isInteger)])].slice(0,500);
 }
-const packP=()=>({xp:PR.xp,sk:{...PR.sk},seen:PR.seen.slice().sort((a,b)=>a-b),t:PR.t,rs:PR.rs,st:{intro:PR.st.intro,done:{...PR.st.done},scroll:{...PR.st.scroll},key:{...PR.st.key}},bk:JSON.parse(JSON.stringify(PR.bk))});
+const packP=()=>({xp:PR.xp,sk:{...PR.sk},seen:PR.seen.slice().sort((a,b)=>a-b),t:PR.t,rs:PR.rs,st:{intro:PR.st.intro,done:{...PR.st.done},scroll:{...PR.st.scroll},key:{...PR.st.key},gate:{...PR.st.gate}},bk:JSON.parse(JSON.stringify(PR.bk))});
 const canon=v=>Array.isArray(v)?'['+v.map(canon)+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>k+':'+canon(v[k]))+'}':JSON.stringify(v);
 try{takeIn(JSON.parse(localStorage.getItem(PK)||'null'));dev=localStorage.getItem('osforras.mix.dev')==='1'}catch{}
 let cloud=null,cloudOK=false,cloudBusy=false,cloudLast='',cloudT=0;
@@ -528,7 +536,7 @@ function enemy(t,cx,row){const [w,h,hp0]=SPEC[t],lv=foeLv()+(demo?0:(cx>112?1:0)
 function motes(...l){for(const [x,y] of l){items.push({k:'mote',x:x*T+8,y:y*T+8,w:16,h:16});total++}}
 
 /* ---------- the four levels of the wind realm ---------- */
-let lvN=1,lifts=[],winds=[],bolts=[],crumbs=[],shrine=null,rooms=[],keySpot=null,npc=null;
+let lvN=1,lifts=[],winds=[],bolts=[],crumbs=[],shrine=null,rooms=[],keySpot=null,npc=null,palace=null,warp=null,vk=null,startAt=null;
 const LEVELS={1:level1,2:level2,3:level3,4:level4};
 const enemies=(...l)=>{for(const [t,x,r] of l)enemy(t,x,r)};
 const decos=(...l)=>{for(const [x,y,k] of l)decor.push({k,x,y})};
@@ -543,7 +551,7 @@ function arena(kind){
   g(199,LW-1,15);plat(203,12,3);plat(214,12,3);
   gates.push({id:'l',x:199*T,y:4*T,w:24,h:11*T,open:1,want:1},{id:'r',x:221*T,y:4*T,w:24,h:11*T,open:0,want:0});
   fill(199,199,0,3);fill(221,221,0,3);bossK=kind;resetBoss();
-  decos([201,15,'tall'],[206.5,15,'tall'],[212.5,15,'tall'],[218.5,15,'tall']);
+  if(kind==='chief')decos([201,15,'tall'],[206.5,15,'tall'],[212.5,15,'tall'],[218.5,15,'tall']);
 }
 let bossK='chief';
 const noBoss=()=>{bossK='none';boss={k:'none',dead:true,st:'dead',x:-999,y:0,w:1,h:1,fl:0,ph:0,daze:0,t:0,hp:0,max:1,lv:1}};
@@ -560,6 +568,7 @@ function level2(){ // the howling gorge: cross winds, crumbling planks
   fill(110,117,6,LH-1);decor.push({k:'tablet',x:114,y:6});
   // the hidden room lies in the foot of this rock
   shrine={x0:111,x1:117,y0:12,y1:14,zone:[118,122],row:15,open:false,t:0,ax:113};
+  if(PR.st.scroll.wind&&!demo){for(let x=shrine.x0;x<=shrine.x1;x++)for(let y=shrine.y0;y<=shrine.y1;y++)set(x,y,0);shrine.open=true;shrine.t=9} // found once, open for good
   g(118,131,15);enemies(['skel',127,15]);cps.push({x:124,y:15});
   wind(132,142,8,18,-90,4,1.6);cr(133,14,8);motes([134,12],[136,12],[138,12],[140,12]);
   g(142,150,13);cps.push({x:143,y:13});enemies(['goblin',146,13],['archer',149,13]);
@@ -575,7 +584,7 @@ function level2(){ // the howling gorge: cross winds, crumbling planks
     [2,10,()=>'Süvítő szurdok: itt a szél is ellenfél'],[25,33,()=>'A korhadt deszka leszakad alattad. Ne állj meg rajta'],
     [44,52,()=>'Széllöket: ugorj vele, és messzebbre visz'],[74,82,()=>'Szembeszél: várd ki, amíg elül'],
     [84,90,()=>'Viharvarjú: amikor rikolt, rögtön zuhan. Térj ki'],
-    [111,116.5,()=>P.y>8*T?'':PR.st.scroll.wind?'A kőtábla betűi elhalványultak':'Kőtábla: „A hegy lábánál a fű szembenéz a széllel.” '+by('[a] [a] [s]','bal egér, bal egér, jobb egér','X, X, B')],
+    [111,116.5,()=>P.y>8*T?'':'Kőtábla: „A hegy lábánál a fű szembenéz a széllel.” '+by('[a] [a] [s]','bal egér, bal egér, jobb egér','X, X, B')],
     [118,122.5,()=>shrine&&shrine.open&&!PR.st.scroll.wind?'A szikla megnyílt':'']];
 }
 function level3(){ // the roaring mills: moving platforms
@@ -610,22 +619,28 @@ function level4(){ // the storm gate: everything together, and whirlwinds bursti
   drafts.push({x:66*T,y:2.5*T,w:3*T,h:20*T});fill(70,74,5,LH-1);motes([67,8],[67,5]);
   g(75,88,14);cps.push({x:77,y:14});enemies(['skel',81,14],['skel',85,14]);bolt(14,80,84);
   raft(90,12,95,12,.95);raft(99.5,12,99.5,7,.95);wind(89,103,0,17,85,4.4,1.8);motes([92,10],[94,10],[100,5]);
-  g(104,118,8);cps.push({x:105,y:8});bolt(8,109,114);enemies(['goblin',109,8],['goblin',111,8],['archer',117,8]);
+  g(104,118,8);cps.push({x:105,y:8});bolt(8,109,114);fill(106,116,12,16,0);rooms.push({x0:106,x1:116,y0:12,y1:16});enemies(['goblin',109,8],['goblin',111,8],['archer',117,8]);
   g(119,132,14);enemies(['spiky',123,14],['spiky',126,14]);mills.push({x:128.5*T,y:12*T,r:26,spin:0,gate:0,on:false,row:14});
   gates.push({id:'a',x:131*T+6,y:8*T,w:20,h:6*T,open:0,want:0});fill(131,131,0,7);
-  g(133,150,14);cps.push({x:134,y:14});bolt(14,137,140,143,146,149);enemies(['crow',143,6],['goblin',147,14]);motes([138,12],[141,12],[144,12],[147,12]);
-  drafts.push({x:152*T,y:4*T,w:3*T,h:18*T},{x:162*T,y:3*T,w:3*T,h:19*T});cr(157,6,3);enemies(['crow',160,2]);motes([153,8],[158,4],[163,8]);
+  g(133,150,14);cps.push({x:134,y:14});fill(137,151,5,8);palace={x0:137,x1:152,row:5,out:140.5*T,in:107.5*T,floor:17,room:[106,116,12,16],open:!!PR.st.key.wind,t:9,med:0,arm:1,calm:false,pray:false,ins:false,k:0}; // the plateau of silence, high above the whirlwinds
+  bolt(14,137,140,143,146,149);enemies(['crow',143,12],['goblin',147,14]);motes([138,12],[141,12],[144,12],[147,12]);
+  drafts.push({x:152*T,y:4*T,w:3*T,h:18*T},{x:162*T,y:3*T,w:3*T,h:19*T});cr(157,6,3);enemies(['crow',165,2]);motes([153,8],[158,4],[163,8]);
   g(167,180,10);cps.push({x:168,y:10});enemies(['skel',172,10],['goblin',175,10],['archer',179,10]);bolt(10,174);
   plat(173,7,2);plat(177,5,2);items.push({k:'life',x:177.6*T,y:3.7*T,w:26,h:26});
   g(181,198,14);enemies(['spiky',185,14],['skel',190,14]);bolt(14,187,192);cps.push({x:195,y:14});
-  arena('boss');exitAt(230);keySpot={x:225.5,row:15};
-  if(PR.st.done.p4&&PR.st.scroll.wind&&!PR.st.key.wind&&!dev){noBoss();gateOf('r').want=gateOf('r').open=1} // he was beaten already: the way to the key is free
-  if((PR.st.scroll.wind&&!PR.st.key.wind)||dev)items.push({k:'key',x:225*T+2,y:12.1*T,w:28,h:36});
+  arena('boss');exitAt(230);items[items.length-1].vk=1;
+  fill(199,LW-1,0,3);fill(LW-1,LW-1,4,14);rooms.push({x0:199,x1:LW-2,y0:4,y1:14}); // the temple of wind: roof, back wall, pillars, windows
+  for(const x of [201.200,206.5,212.5,218.5,222.300])decor.push({k:'pillar',x,y:15,h:176});
+  for(const x of [204.5,209.5,215.5])decor.push({k:'win',x,y:12,h:58,to:15});
+  decor.push({k:'sigil',x:226,y:9.700},{k:'braz',x:227,y:15},{k:'braz',x:232.300,y:15},{k:'pillar',x:198.200,y:14,h:160});keySpot={x:111.5,row:17};
+  {const on=!!PR.st.gate.wind;vk={x:230*T+20,rock:228.4*T,on,st:on?'on':'off',t:9,hold:0,lit:on?5:0,warn:0,asked:0,ready:false,burst:9}}
+  if(PR.st.done.p4&&!dev){noBoss();for(const id of ['l','r']){const d=gateOf(id);d.want=d.open=1}startAt={x:217,y:15};npc={x:HOME[0],y:15*T,dir:-1,st:'post',t:0,gave:1,said:null,f:{x:HOME[1],dir:-1,give:0}}} // he does not come back before the Source is whole
+  if(!PR.st.key.wind||dev)items.push({k:'key',x:111*T+2,y:14.1*T,w:28,h:36});
   decos([5,16,'arch'],[25,15,'col2'],[35,15,'col'],[55,12,'arch'],[78,14,'arch'],[87,14,'col2'],[107,8,'col2'],[121,14,'col'],[135,14,'arch'],[150,14,'col'],[170,10,'arch'],[183,14,'col2'],[197,14,'col']);
-  hints=[[2,8,()=>'Viharkapu: ahol a por kavarogni kezd, ott forgószél tör fel'],[8,15,()=>'Várd ki a forgószelet, vagy guruld át'],
+  hints=[[2,8,()=>'Viharkapu: ahol a por kavarogni kezd, ott forgószél tör fel'],[8,15,()=>'Várd ki a forgószelet, vagy guruld át'],[40,50,()=>'A forgószél a szörnyeket is elhajítja. Lökd beléjük őket a széllel'],
     [121,131,()=>P.relic&&!mills[0].on?'A szélkerék nyitja a kaput':''],
-    [194,198,()=>'A kőtömböt vissza is fújhatod a gazdájának'],
-    [222.5,228,()=>PR.st.key.wind?'Nálad van a Szélkulcs':PR.st.scroll.wind?'':'Üres oltár. A szent tekercs nélkül a kulcs rejtve marad']];
+    [194,198,()=>boss.dead?'':'A kőtömböt vissza is fújhatod a gazdájának'],
+    [226,229.300,()=>vk&&vk.st==='off'&&boss.dead&&(PR.st.key.wind||dev)?'Tartsd nyomva: '+by('[j]','Szóköz','A'):'']];
 }
 const START={1:16,2:16,3:16,4:16};
 /* moving things: lifts, planks, wind, lightning, the hidden room */
@@ -638,10 +653,73 @@ function upWorld(dt){
   if(p.gr){const y=Math.floor((p.y+p.h+2)/T);for(let x=Math.floor(p.x/T);x<=Math.floor((p.x+p.w-.01)/T);x++)if(at(x,y)===5&&!crumbs.some(c=>c.x===x&&c.y===y)){crumbs.push({x,y,t:0});hiss(500,200,.15,.25)}}
   for(const c of crumbs){const a=c.t;c.t+=dt;if(a<.42&&c.t>=.42){set(c.x,c.y,0);puff(c.x*T+16,c.y*T+4,7,'#6f5539',110,.6,4)}if(c.t>3&&!over(p,{x:c.x*T,y:c.y*T,w:T,h:T})){set(c.x,c.y,5);c.off=1}}
   crumbs=crumbs.filter(c=>!c.off);
-  for(const b of bolts){const t=boltT(b),near=Math.abs(b.x-p.x)<620;if(t>=.9&&t-dt<.9&&near){nz(420,2600,.3,.55,{q:1.3});nz(1900,260,.6,.4,{q:.8,at:.14});tone(74,48,.55,.16);puff(b.x,b.y-3,14,'#d6f3ea',230,.5,2,-120);if(Math.abs(b.x-p.x)<260)bang(4)}
-    if(t>.9&&t<1.08&&over(p,{x:b.x-15,y:0,w:30,h:b.y}))hurtP(b.x)}
+  const hush=!!(palace&&palace.calm);
+  for(const b of bolts){const t=boltT(b),near=Math.abs(b.x-p.x)<620&&!hush,half=h=>8+Math.max(0,h)*.09,cyc=b.x*100+Math.floor((runT+b.ph)/3.200),top=b.top??=boltTop(b);
+    if(t>=.9&&t-dt<.9&&near){nz(190,640,.95,.5,{q:.6,att:.14});nz(1000,330,1,.26,{q:1.6,att:.22,at:.08});osc(66,50,1,.13,{type:'sine',att:.16});osc(540*J(.05),780,.8,.03,{type:'sine',vb:.05,vr:6,att:.22});puff(b.x,b.y-3,14,'#d6f3ea',230,.5,2,-120);if(Math.abs(b.x-p.x)<260)bang(2)}
+    const hot=t>.9&&t<1.080,live=t>.3&&t<1.250;
+    if(hot){const h=b.y-(p.y+p.h/2);if(h>-12&&p.y+p.h/2>top&&Math.abs(p.x+p.w/2-b.x)<half(h)+p.w/2-2)hurtP(b.x,0,{amt:.5,fling:1})}
+    for(const e of ents){if(e.dead||e.dummy||e.t==='bat'||e.t==='crow')continue;const ex=e.x+e.w/2,h=b.y-(e.y+e.h/2);
+      if(hot&&e.tw!==cyc&&h>-12&&e.y+e.h/2>top&&Math.abs(ex-b.x)<half(h)+e.w/2-2){e.tw=cyc;hurtE(e,3,ex<b.x?-1:1,{kb:230,lift:-470,tag:'storm'})} // caught: hurt and thrown
+      else if(live&&e.kb<=0&&e.gr&&Math.abs(e.y+e.h-b.y)<6){const z=11+e.w/2;if(Math.abs(ex-b.x)<z){e.x=b.x+(ex<b.x?-z:z)-e.w/2;e.vx=0}}}} // on their own they stop at its edge
+  if(palace&&!demo)upPalace(p,dt);if(vk&&!demo)upVk(dt);
   const s=shrine;if(s&&s.open&&s.t<1.6){const a=s.t;s.t+=dt;if(!calm&&!demo)shake=Math.max(shake,4);const col=i=>s.x1-i;for(let i=0;i<=s.x1-s.x0;i++){const q=.35+i*.13;if(a<q&&s.t>=q){for(let y=s.y0;y<=s.y1;y++){set(col(i),y,0);puff(col(i)*T+16,y*T+16,6,INK,150,.7,5)}sfx.stomp()}}
     if(a<1.5&&s.t>=1.5&&!PR.st.scroll.wind)items.push({k:'scroll',x:s.ax*T+3,y:(s.y1-.9)*T-14,w:26,h:26})}
+}
+const boltTop=b=>{const cx=Math.floor(b.x/T);for(let y=Math.floor(b.y/T)-1;y>=0;y--)if(at(cx,y)===1)return (y+1)*T;return -9999}; // where a whirlwind meets rock above it
+const KNEEL={t:[.1,-1,-4.400,-6.500,0,3.500,0,4,-8.500],a:Math.PI/2,hx:7,hy:-12.500,L:15,sp:.4,noSword:true};
+function upPalace(p,dt){ // silence on the plateau; with the scroll, three seconds of stillness call the palace, and its door leads to the key
+  const q=palace,feet=p.y+p.h,mx=p.x+p.w/2,top=mx>q.x0*T&&mx<q.x1*T&&feet<=q.row*T+2&&feet>q.row*T-230,ins=mx>q.room[0]*T&&mx<(q.room[1]+1)*T&&p.y>q.room[2]*T-20;
+  q.calm=top||ins;q.ins=ins;q.k+=((q.calm?1:0)-q.k)*Math.min(1,dt*2.500);if(q.open)q.t+=dt;
+  q.pray=top&&!q.open&&!!(PR.st.scroll.wind||dev)&&p.gr&&Math.abs(p.vx)<12&&!(K.l||K.r)&&p.atk<=0&&p.dash<=0&&p.stun<=0;
+  if(q.pray&&K.j){q.med+=dt;if(Math.random()<dt*16)parts.push({x:mx+rnd(-26,26),y:feet-rnd(0,8),vx:rnd(-6,6),vy:-rnd(20,60),t:rnd(.7,1.3),c:Math.random()<.3?'#f0c869':'#c9f7ee',s:2,g:-20});
+    if(q.med>=3){q.open=true;q.t=0;q.med=0;q.arm=0;sfx.gong();bang(3);puff(mx,feet-20,30,'#c9f7ee',200,1.2,3,-80)}}
+  else q.med=Math.max(0,q.med-dt*2.500);
+  if(q.med>.2){p.pose=KNEEL;p.knelt=1;p.vx=0}else if(p.knelt){p.pose=null;p.knelt=0}
+  if(!q.open||q.t<2.400||warp)return;
+  const dO=mx-q.out,dI=mx-q.in,atO=top&&p.gr&&Math.abs(dO)<10,atI=ins&&p.gr&&Math.abs(dI)<10;
+  if(!atO&&!atI){if((!top||Math.abs(dO)>30)&&(!ins||Math.abs(dI)>30))q.arm=1;return}
+  if(q.arm){q.arm=0;warp={t:0,x:(atO?q.in+34:q.out+30)-p.w/2,y:(atO?q.floor:q.row)*T-p.h,dir:1};sfx.gate()}
+}
+function upWarp(dt){ // through the palace door: the picture goes dark, and comes back on the other side
+  const w=warp,p=P;w.t+=dt;K.l=K.r=K.j=K.a=K.s=K.h=K.L1=K.R1=0;eJ=eA=eS=eH=eD=0;p.vx=0;
+  if(w.t>=.3&&!w.done){w.done=1;p.x=w.x;p.y=w.y;p.vx=p.vy=0;p.dir=w.dir;p.gr=true;for(const c of scarf){c.x=c.px=p.x+7;c.y=c.py=p.y+12}
+    cam.x=clamp(p.x+10-VW/2,0,LW*T-VW);cam.y=Math.min(p.y,16.500*T)+44-VH*(VW<VH?.8:.7)}
+  if(w.t>=.66)warp=null}
+const TURN={t:[.14,0,-7.600,-2.800,0,2.800,0,-3,-9],a:0,hx:8.500,hy:-10.500,L:15,sp:.5,noSword:true};
+function upVk(dt){ // the storm gate: shut without its key; with it, a long press at the keyhole wakes it
+  const v=vk,p=P,px=p.x+p.w/2;if(v.warn>0)v.warn-=dt;if(Math.abs(px-v.x)>120)v.asked=0;
+  if(v.st==='on'){v.t+=dt;return}
+  if(v.st==='turn'){const t0=v.t;v.t+=dt;K.l=K.r=K.j=K.a=K.s=K.h=K.L1=K.R1=0;eJ=eA=eS=eH=eD=0;p.vx=0;p.hold=p.wind=0;p.dir=1;p.pose={...TURN,hx:lerp(5,9.500,ease(clamp((v.t-.6)/.5,0,1)))};
+    const at=q=>t0<q&&v.t>=q;
+    if(at(1.100))sfx.keyIn();if(at(1.600))sfx.keyTurn();
+    for(let i=0;i<5;i++)if(at(2.300+i*.44)){v.lit=i+1;sfx.lock(i);bang(2)}
+    if(at(4.600)){sfx.kawoosh();bang(9,.08);puff(v.x-12,15*T-66,44,'#c9f7ee',360,1,3,-20);puff(v.x-12,15*T-66,20,'#ffffff',220,.7,2,-20)}
+    v.burst=v.t>=4.600?v.t-4.600:9;
+    if(v.t>=5.700){v.st='on';v.on=true;v.t=0;p.pose=null;if(!dev){PR.st.gate.wind=1;PR.t=Date.now();saveP()}}
+    return}
+  v.ready=boss.dead&&(!!PR.st.key.wind||dev)&&state==='play'&&p.gr&&Math.abs(px-(v.rock-30))<26&&Math.abs(p.vx)<12&&!(K.l||K.r)&&p.atk<=0&&p.dash<=0&&p.stun<=0;
+  if(v.ready&&K.j){v.hold+=dt;if(v.hold>=1){v.st='turn';v.t=0;v.hold=0;v.ready=false;p.x=v.rock-30-p.w/2;sfx.pick()}}else v.hold=Math.max(0,v.hold-dt*3);
+}
+const RUNE=i=>{const a=Math.PI+(i+.5)*Math.PI/5;return [Math.cos(a)*24.500,Math.sin(a)*24.500]};
+function drawVk(){ // the storm gate itself, and the rock with the keyhole before it
+  const v=vk,X=Math.round(v.x/2),by=240,cy=by-66,on=v.on&&state!=='win'&&!(cine&&cine.shut),key=PR.st.key.wind||dev,C=['#22383c','#35555a','#4f7f80'];
+  if(on||v.burst<2){const k=on?1:ease(clamp(v.burst/.45,0,1)),Rx=14*k,Ry=44*k,my=cy+27,sh=(q,j)=>{const w=Math.sin(q*.5+time*4+Math.sin(j*.2+time*3)*2)+Math.sin(j*.3-time*5);return w>.7?'#ffffff':w>-.2?PAL.c:PAL.C};
+    for(let j=-13;j<66;j++)for(let q=-13;q<14;q++){if(j<0?q*q+j*j>169:false)continue;if(k<1&&(q/Rx)**2+((cy+j-my)/Ry)**2>1)continue;rc(sh(q,j),X+q,cy+j)}
+    const b=on?v.t+1.100:v.burst;if(b<1.100){const z=Math.sin(clamp(b/1.100,0,1)*Math.PI)**.7,Lg=46*z;glowS('cy',X-Lg*.4,my,22+40*z,.9*z);
+      for(let q=0;q<Lg;q++){const u=q/Lg,hh=Math.round((1-u*u)*15*z+Math.sin(q*.9+time*14)*1.500);for(let j=-hh;j<=hh;j++)if(hash(q*7+j*13+Math.floor(time*20))>.12*u)rc(sh(q,j),X-13-q,my+j)}}}
+  for(const s of[-1,1]){rc('#0b151a',X+s*19-7,cy-1,14,67);rc(C[0],X+s*19-6,cy,12,66);rc(C[1],X+s*19-6,cy,3,66);rc(C[2],X+s*19+(s>0?4:-6),cy,2,66);for(let j=cy+9;j<by-3;j+=11)rc('#0b151a',X+s*19-6,j,12,1);rc('#0b151a',X+s*19-9,by-5,18,5);rc(C[1],X+s*19-8,by-4,16,4);rc(C[2],X+s*19-8,by-4,16,1)}
+  for(let q=13;q<26;q++)arcP(q===13||q===25?'#0b151a':q>21?C[2]:q>15?C[1]:C[0],X,cy,q,Math.PI,TAU,2);
+  for(let i=0;i<5;i++){const [dx,dy]=RUNE(i),lit=i<v.lit,x=X+dx,y=cy+dy;rc('#0b151a',x-3.500,y-3.500,7,7);rc(lit?'#c9f7ee':C[0],x-2.500,y-2.500,5,5);rc(lit?'#ffffff':C[1],x-1,y-1.500,2,3);if(lit)glowS('cy',x,y,8+Math.sin(time*4+i)*1,.7)}
+  // the rock
+  const rx=Math.round(v.rock/2);pg('#0b151a',rx-10,by,rx-11,by-7,rx-8,by-14,rx-2,by-17,rx+5,by-15,rx+10,by-9,rx+11,by);pg('#3a5458',rx-9,by,rx-10,by-7,rx-7,by-13,rx-2,by-16,rx+4,by-14,rx+9,by-9,rx+10,by);pg('#567a7c',rx-7,by-13,rx-2,by-16,rx+4,by-14,rx+1,by-11,rx-5,by-10);pg('#2a4145',rx+4,by-14,rx+9,by-9,rx+10,by,rx+5,by);
+  const kx=rx-5,ky=by-7;rc('#0b151a',kx-2,ky-2.500,4,5);rc('#b98f45',kx-1.500,ky-2,3,4);rc('#060d10',kx-.5,ky-1.500,1,1.500);rc('#060d10',kx-.5,ky-.5,1,2);
+  if(v.st==='off'&&key&&boss.dead)glowS('go',kx,ky,6+Math.sin(time*3)*1.500+v.hold*6,.5+v.hold*.4);
+  if(v.st==='on'||(v.st==='turn'&&v.t>=1.100)){const tw=v.st==='on'?1:ease(clamp((v.t-1.600)/.35,0,1));G.save();G.translate(kx-6,ky);G.rotate(-Math.PI/2);G.scale(.5*Math.max(.25,Math.abs(Math.cos(tw*Math.PI/2))),.5);keyPic(0,0);G.restore()}
+  if(v.warn>0&&v.st==='off'){G.globalAlpha=clamp(v.warn/.5,0,1);txt('A Viharkapu zárva.',X-2,cy+18,'#c9f7ee',9);G.globalAlpha=1}
+}
+function drawKeyHand(){ // the key comes out, and travels to the keyhole
+  const v=vk,t=v.t;if(t>=1.100||t<.25)return;const p=P,hx=(p.x+10)/2+HPZ[7]*0+ (p.pose?p.pose.hx:8),hy=(p.y+44)/2-10.500,kx=Math.round(v.rock/2)-10,ky=240-7,k=ease(clamp((t-.75)/.35,0,1));
+  G.save();G.translate(lerp(hx+3,kx,k),lerp(hy,ky,k));G.rotate(-Math.PI/2);G.scale(.5,.5);keyPic(0,0);G.restore();glowS('go',lerp(hx+3,kx,k),lerp(hy,ky,k),6,.5);
 }
 let moves=[]; // the last few moves, for places that answer to a combo
 function noteMove(k){
@@ -667,7 +745,7 @@ function upChief(dt){
   if(p.dash>0&&b.st!=='stun'&&over(p,b))perfect();
   if(p.dash>0||(p.atk>0&&p.mv==='slam'))return;
   if(p.vy>60&&p.y+p.h<b.y+24&&over(p,b)){p.vy=-430;p.cut=true;p.jumps=1;p.vx=(dx>0?1:-1)*150;sfx.stomp();if(b.daze<=0&&b.gr){b.daze=5;b.st='stun';b.t=.9;b.vx=0}hurtB(1,'stomp')}
-  else if(b.st!=='stun'&&over(p,{x:b.x+6,y:b.y+8,w:b.w-12,h:b.h-8}))hurtP(b.x+22);
+  else if(b.st!=='stun'&&!(p.thruT>0&&p.thru.has(b))&&over(p,{x:b.x+6,y:b.y+8,w:b.w-12,h:b.h-8}))hurtP(b.x+22);
 }
 function upCrow(e,dt,dx,dy,ad){
   const p=P;if(e.kb>0){e.x+=e.vx*dt;e.y+=e.vy*dt;if(e.gust&&solidAt(e.x,e.y,e.w,e.h))killE(e);return}e.gust=0;
@@ -690,8 +768,9 @@ function level1(){
   plat(70,13,3);plat(74,11,3);plat(78,13,3);motes([71,11],[75,9],[79,11]);
   g(82,112,15);enemy('bat',75,7);enemy('skel',88,15);
   // C: relic chamber
-  rooms.push({x0:97,x1:111,y0:8,y1:14});
-  fill(97,111,4,8);cps.push({x:94,y:15});
+  rooms.push({x0:97,x1:111,y0:9,y1:14});
+  fill(97,101,7,8);fill(104,111,7,8);cps.push({x:94,y:15}); // a ruined temple: the beam broke above the altar, and half the gable came down
+  decor.push({k:'ped',x:104.5,y:7,x0:97,x1:112,h:54,cut:101.300},{k:'pillar',x:97.5,y:15,h:96},{k:'pillar',x:100.800,y:15,h:96},{k:'pilb',x:105,y:15,h:50},{k:'pillar',x:109.200,y:15,h:96},{k:'shaft',x:103,y:15,top:7,w:2},{k:'rubble',x:99.200,y:15},{k:'rubble',x:95.400,y:15,s:1});
   items.push({k:'relic',x:102*T,y:12*T-6,w:32,h:32});decor.push({k:'altar',x:102.5,y:15});
   gates.push({id:'a',x:110*T+6,y:9*T,w:20,h:6*T,open:0,want:0});mills.push({x:107.5*T,y:13.1*T,r:26,spin:0,gate:0,on:false});
   // D: push
@@ -711,7 +790,7 @@ function level1(){
   enemy('spiky',184,13);enemy('archer',189,11);cps.push({x:194,y:14});
   // G: arena
   arena('chief');exitAt(228);
-  for(const [x,y,k] of [[6,16,'arch'],[19,16,'col'],[31,16,'col'],[35,16,'col2'],[46,15,'arch'],[57,15,'col'],[65,15,'col2'],[84,15,'col'],[91,15,'arch'],[98.5,15,'tall'],[106,15,'tall'],[115,15,'col2'],[129,15,'arch'],[141,15,'col'],[148.5,9,'col2'],[170,11,'arch'],[175,11,'col2'],[186,13,'col'],[196,14,'col'],[225,15,'arch'],[231,15,'col']])decor.push({k,x,y});
+  for(const [x,y,k] of [[6,16,'arch'],[19,16,'col'],[31,16,'col'],[35,16,'col2'],[46,15,'arch'],[57,15,'col'],[65,15,'col2'],[84,15,'col'],[91,15,'arch'],[115,15,'col2'],[129,15,'arch'],[141,15,'col'],[148.5,9,'col2'],[170,11,'arch'],[175,11,'col2'],[186,13,'col'],[196,14,'col'],[225,15,'arch'],[231,15,'col']])decor.push({k,x,y});
   const K=(a,b,c)=>()=>by(a,b,c);
   hints=[
     [2,11,K('Bal oldali kar: mozgás','A, D vagy nyilak: mozgás','Bal kar vagy iránygombok: mozgás')],[11,17,K('[j] ugrás','Szóköz: ugrás','A gomb: ugrás')],
@@ -735,15 +814,15 @@ function level1(){
 
 function build(){
   map=new Uint8Array(LW*LH);ents=[];crates=[];gates=[];mills=[];items=[];cps=[];shots=[];parts=[];rings=[];drafts=[];decor=[];hints=[];got=total=0;runT=0;gust=null;runXP=0;killT=0;pops=[];chain.m.clear();recent.length=0;
-  lifts=[];winds=[];bolts=[];crumbs=[];shrine=null;rooms=[];keySpot=null;moves=[];npc=null;LEVELS[lvN]();
+  lifts=[];winds=[];bolts=[];crumbs=[];shrine=null;rooms=[];keySpot=null;moves=[];npc=null;palace=null;warp=null;vk=null;startAt=null;LEVELS[lvN]();
 }
 function resetBoss(){const c=bossK==='chief',lv=foeLv()+(c?1:2),hp=Math.round((c?20:36)*(1+.12*(lv-1)));boss={k:bossK,lv,x:213*T,y:15*T-(c?58:88),w:c?44:58,h:c?58:88,vx:0,vy:0,hp,max:hp,dir:-1,st:'sleep',t:0,fl:0,last:'',daze:0,dead:false,ph:0}}
 function spawnP(x,y){
-  P={x:x*T,y:y*T-44,w:20,h:44,vx:0,vy:0,dir:1,gr:false,coy:0,buf:0,jumps:0,flip:0,run:0,atk:0,atkT:0,mv:'s1',wind:0,combo:0,comT:0,bA:0,bH:0,dash:0,dcd:0,adash:false,fired:false,hit:new Set(),hold:0,cast:0,inv:0,lives:has('m4')?4:3,mana:100,drain:false,dcut:false,relic:false,cp:null,land:0,stun:0,cut:false};
+  P={x:x*T,y:y*T-44,w:20,h:44,vx:0,vy:0,dir:1,gr:false,coy:0,buf:0,jumps:0,flip:0,run:0,atk:0,atkT:0,mv:'s1',wind:0,combo:0,comT:0,bA:0,bH:0,dash:0,dcd:0,adash:false,fired:false,hit:new Set(),thru:new Set(),thruT:0,hold:0,cast:0,inv:0,lives:has('m4')?4:3,medal:!!PR.st.done.p4,mana:100,drain:false,dcut:false,relic:false,cp:null,land:0,stun:0,cut:false};
   scarf=Array.from({length:9},()=>({x:P.x,y:P.y,px:P.x,py:P.y}));
 }
 function place(){
-  const p=P,c=p.cp||{x:3,y:START[lvN]};p.x=c.x*T;p.y=c.y*T-44;p.vx=p.vy=0;p.inv=1.5;p.flip=p.stun=p.atk=p.hold=p.wind=p.buf=p.dash=p.combo=0;gust=null;p.mana=100;p.drain=p.dcut=false;p.dir=1;
+  const p=P,c=p.cp||startAt||{x:3,y:START[lvN]};p.x=c.x*T;p.y=c.y*T-44;p.vx=p.vy=0;p.inv=1.5;p.flip=p.stun=p.atk=p.hold=p.wind=p.buf=p.dash=p.combo=0;gust=null;p.mana=100;p.drain=p.dcut=false;p.dir=1;
   for(const s of scarf)s.x=s.px=p.x,s.y=s.py=p.y;
   if(!boss.dead&&boss.st!=='sleep'){resetBoss();ents=ents.filter(e=>e.x<200*T);gateOf('l').want=1;$('boss').hidden=true;shots=[];rings=[]}
 }
@@ -758,7 +837,7 @@ function loadSave(){
     for(const m of mills)if(m.x<c.x*T){m.on=true;if(m.gate!=null)gates[m.gate].want=gates[m.gate].open=1;if(m.lift!=null)lifts[m.lift].on=true}
     place();P.inv=0;hud()}catch{}
 }
-function restart(keep){cine=null;if(!keep)try{localStorage.removeItem(SK)}catch{}build();spawnP(3,START[lvN]);if(lvN>1)P.relic=true;if(VW)makeLayers();cam.x=P.x-120;cam.y=P.y-220;hud()}
+function restart(keep){cine=null;if(!keep)try{localStorage.removeItem(SK)}catch{}build();spawnP(startAt?startAt.x:3,startAt?startAt.y:START[lvN]);if(lvN>1)P.relic=true;if(VW)makeLayers();cam.x=P.x-120;cam.y=P.y-220;hud()}
 
 /* ---------- physics ---------- */
 const box={x:0,y:0,w:T,h:T};
@@ -789,19 +868,19 @@ function puff(x,y,n,c,sp=120,life=.5,sz=3,gv=300){for(let i=0;i<n&&parts.length<
 const bang=(s,h=0)=>{if(!calm&&!demo)shake=Math.max(shake,s);stop=Math.max(stop,h)};
 
 /* ---------- combat ---------- */
-function hurtP(from,fall){
+function hurtP(from,fall,o){
   if(state!=='play'||(!fall&&(P.inv>0||P.dash>0)))return;
   if(fall&&!demo&&runT-(P.hitT??-9)<2.5){sfx.fall();place();persist();return}
-  P.lives-=ez()?.5:1;if(!fall)P.hitT=runT;chain.m.clear();chain.t=0;hud();fall?sfx.fall():sfx.hurt();rumble(220,.8);bang(9,.06);puff(P.x+10,P.y+20,16,'#d8402f',190);
+  P.lives-=o?.amt??(ez()?.5:1);if(!fall)P.hitT=runT;chain.m.clear();chain.t=0;hud();fall?sfx.fall():sfx.hurt();rumble(220,.8);bang(9,.06);puff(P.x+10,P.y+20,16,'#d8402f',190);
   P.hold=0;P.atk=0;
   if(P.lives<=0){try{localStorage.removeItem(SK)}catch{}if(demo)return;die(!!fall);return}
   if(fall){
     place();persist();
-  }else{P.inv=ez()?2.6:1.5;if(ez())for(const e of ents)if(Math.abs(e.x-P.x)<280)e.calm=1.8;P.vx=(P.x+10<from?-1:1)*(ez()?150:230);P.vy=ez()?-200:-240;P.stun=.22}
+  }else{P.inv=ez()?2.6:1.5;if(ez())for(const e of ents)if(Math.abs(e.x-P.x)<280)e.calm=1.8;P.vx=(P.x+10<from?-1:1)*(ez()?150:230);P.vy=ez()?-200:-240;P.stun=.22;if(o?.fling){P.vx=(P.x+10<from?-1:1)*250;P.vy=-470;P.cut=true;P.jumps=1;P.stun=.45;P.gr=false}}
 }
 function hurtE(e,d,dir,o={}){
   if(e.dead)return;
-  if(e.shield&&!o.heavy&&!o.stomp&&!o.big&&dir===-e.dir){sfx.block();puff(e.x+e.w/2-dir*14,e.y+18,6,'#f0c869',130,.25,2);e.kb=.12;e.vx=dir*70;P.vx=-dir*120;return}
+  if(e.shield&&!o.heavy&&!o.stomp&&!o.big&&!o.through&&dir===-e.dir){sfx.block();puff(e.x+e.w/2-dir*14,e.y+18,6,'#f0c869',130,.25,2);e.kb=.12;e.vx=dir*70;P.vx=-dir*120;return}
   if(e.shield&&o.heavy){e.shield=false;puff(e.x+12,e.y+20,12,'#6b8f88',220);sfx.crack()}
   if(o.tag)mark(e,o.tag);e.show=3;if(!demo&&o.tag&&isWeak(e.t,o.tag)){d*=1.5;if(met(e.t)&&killed(e.t))pop(e.x+e.w/2,e.y-20,'Gyenge pont!','#ff9a6c')}
   e.hp-=d;e.fl=.12;e.kb=o.lift?.85:o.kb>300?.4:.28;e.vx=dir*(o.kb||(o.heavy?240:120));if(e.t!=='bat'&&e.t!=='crow')e.vy=o.lift||(e.gr?-90:-190);else{e.vy=o.lift?-230:-110;e.kb=Math.max(e.kb,.45);if(e.t==='crow'&&!e.dummy){e.st='up';e.cd=ez()?2.4:1.5;e.tele=0}}hitS(e.t,o);bang(o.heavy?6:2,o.heavy?.07:.035);
@@ -817,21 +896,41 @@ function hurtB(d,tag){
 function bossFall(){boss.hp=0;boss.dead=true;if(!quiet())DIE[boss.k]?.();award(boss);boss.st='dead';boss.t=0;shots=[];rings=[];gateOf('l').want=gateOf('r').want=1;ents=ents.filter(e=>{if(e.x<200*T)return true;puff(e.x+12,e.y+15,12,INK,150);return false});sfx.boom();sfx.gate();bang(16,.12);$('boss').hidden=true;
   for(let i=0;i<5;i++)puff(boss.x+rnd(0,boss.w),boss.y+rnd(0,boss.h),14,i%2?'#ff7a3c':INK,260,1.1,6);
   if(boss.k==='boss'){for(let i=0;i<9;i++)puff(boss.x+rnd(0,boss.w),boss.y+rnd(0,boss.h),10,i%2?'#8fa39d':'#56706c',170,1.5,5,-40);
-    if(!demo&&!PR.st.done.p4){const gx=gateOf('l')?.x??P.x-320,x=Math.max(gx+10,P.x-320);npc={x:Math.abs(x-P.x)<60?P.x+320:x,y:boss.y+boss.h,dir:1,st:'wait',t:1.6}}}}
-const PRIEST=[['Szélpap','Vándor. Hát megtetted.'],['Szélpap','Hazudtam neked. Nem loptam el a kürtöt. Ő nyomta a kezembe, és azt mondta, fussak.'],['Szélpap','Én pedig futottam, és otthagytam. Ezt szégyelltem kimondani.'],['Vándor','Azt tetted, amit kért.'],['Szélpap','Lehel Szelemér vagyok, a szél utolsó papja. Visszajöttél, hát megkérdezem: téged hogy hívnak?'],['Vándor','Három ereklye még hátravan.'],['Lehel','Nem mondtad meg a neved.'],['Vándor','Tudom.'],['Lehel','Nem egyedül jöttem. Ő Bulcsú Zsarát, a tűz papja.'],['Bulcsú','Én is megpróbáltam elhozni az ereklyét az őrzőmtől. A Parázsszív kiégett a kezemből, és a Hamubánya mélyére zuhant.'],['Bulcsú','Vidd ezt a medált. Megremeg, ahol a Parázsszív járt, és ott a legerősebben, ahol most van.'],['Vándor','Megkeresem.'],['Lehel','Járj szerencsével, vándor.']];
-function upNpc(dt){ // he waits for the dust, walks up to the wanderer, speaks, and stays
-  const n=npc;if(!n||n.st==='stay')return;K.l=K.r=K.j=K.a=K.s=K.h=K.L1=K.R1=0;eJ=eA=eS=eH=eD=0;P.hold=P.wind=0;
-  if(n.st==='wait'){n.t-=dt;if(n.t<=0)n.st='come';return}
-  const d=P.x+P.w/2-n.x;n.dir=d>0?1:-1;if(Math.abs(d)>64)n.x+=n.dir*125*dt;else if(P.gr){P.dir=-n.dir;P.vx=0;n.st='stay';say(PRIEST,()=>{pop(P.x+10,P.y-26,'Megkaptad: Parázsmedál','#ff9a6c',true);sfx.pick()})}}
-const LAST=[['A Viharőr','A kürt… hát elhoztad. Nem lopta el tőlem senki. Én adtam a papnak, amíg még tudtam, ki vagyok.'],['A Viharőr','Vidd tovább. Ha a Forrás újra egy lesz, visszatérek.']];
+    if(!demo){const gx=gateOf('l')?.x??P.x-320,x0=Math.max(gx+10,P.x-320),x=Math.abs(x0-P.x)<60?P.x+320:x0;npc={x,y:15*T,dir:1,st:'wait',t:1.600,gave:0,said:null,f:{x:x-36,dir:1,give:0}};
+      if(!dev&&!PR.st.done.p4){PR.st.done.p4=1;PR.t=Date.now();saveP()}}}} // the guardian is gone for good, whatever happens next
+const PRIEST=[['Szélpap','Vándor, hát sikerült!'],['Szélpap','A Viharőr a mesterem volt. Mikor érezte, hogy túlárad a kürtben a Forrás, és hogy az elméje megtörik, a kezembe nyomta, hogy vigyem el,'],['Szélpap','keressek egy hőst, aki megszabadíthatja, és képes lehet visszaállítani a világ rendjét.'],
+  ['Szélpap','A nevem Lehel Szelemér, az utolsó szélpap. Most, hogy újra találkozunk, áruld el a neved.'],['Vándor','Három ereklye még hátravan.'],['Lehel','Rendben. Akkor maradsz Vándor. Ő itt Bulcsú Zsarát, a tűz papja.'],
+  ['Bulcsú','Köszöntelek, Vándor! Az én birodalmamnak is nagy szüksége van rád.'],['Bulcsú','Én is megpróbáltam elhozni az ereklyét az őrzőmtől, de a Parázsszív megégetett. Elejtettem, és a Hamubánya mélyére zuhant.'],['Bulcsú','Fogd ezt a Parázsmedált. Megremeg, ahol a Parázsszív járt. Kövesd vele a nyomait.'],{act:'give'}];
+const keyAt=()=>PR.st.key.wind?'key':PR.st.scroll.wind?'scroll':'none'; // how far the hunt for the gate's key has come
+const lehelSays=()=>['Lehel',{key:'Látom, sikerrel megszerezted a Viharkapu kulcsát is. Menj hát, Vándor, és egyesítsd az Ősforrást.',scroll:'A Viharkapu, mely a Tűz Birodalmába vezet, zárva. A kulcsát az ősök a Csendre bízták. A Szél szent tekercse már nálad van, az elvezet majd a kulcshoz.',none:'A Viharkapu, mely a Tűz Birodalmába vezet, zárva. A kulcsát az ősök a Csendre bízták. Keresd a kőtáblát és a Szél szent tekercsét, az elvezet majd a kulcshoz.'}[keyAt()]];
+const HOME=[223.6*T,225*T]; // where the two priests wait by the gate
+function upNpc(dt){ // they wait for the dust, walk up to the wanderer, speak, then keep watch by the gate
+  const n=npc,f=n.f,px=P.x+P.w/2;n.walk=f.walk=false;
+  if(n.st==='wait'||n.st==='come'){K.l=K.r=K.j=K.a=K.s=K.h=K.L1=K.R1=0;eJ=eA=eS=eH=eD=0;P.hold=P.wind=0;
+    if(n.st==='wait'){n.t-=dt;if(n.t<=0)n.st='come';return}
+    const d=px-n.x;n.dir=f.dir=d>0?1:-1;
+    if(Math.abs(d)>64){n.x+=n.dir*125*dt;f.x=n.x-n.dir*36;n.walk=f.walk=true}
+    else if(P.gr){P.dir=-n.dir;P.vx=0;n.st='home';n.said=keyAt();say(PRIEST.concat([lehelSays()]),()=>{if(!n.gave){n.gave=1;P.medal=true}f.give=0;f.x=n.x-n.dir*36;pop(P.x+10,P.y-26,'Megkaptad: Parázsmedál','#ff9a6c',true);sfx.pick()})}
+    return}
+  if(n.st==='home'){let go=0;for(const [o,hx] of [[n,HOME[0]],[f,HOME[1]]]){const d=hx-o.x;if(Math.abs(d)>3){o.x+=Math.sign(d)*Math.min(Math.abs(d),110*dt);o.dir=d>0?1:-1;o.walk=true;go=1}}if(!go)n.st='post';return}
+  n.dir=px<n.x?-1:1;f.dir=px<f.x?-1:1; // on their post they turn after him, and Lehel has a word when things have changed
+  if(vk&&!vk.on&&vk.st==='off'&&n.said!==keyAt()&&P.gr&&Math.abs(px-n.x)<58&&Math.abs(P.y+P.h-n.y)<8&&state==='play'){n.said=keyAt();P.vx=0;P.dir=px<n.x?1:-1;say([lehelSays()])}
+}
+function upGive(d){ // between two lines the fire priest steps up and hangs the medal on the wanderer's neck
+  const n=npc,f=n.f,a=talk.act,px=P.x+P.w/2;time+=d;a.t+=d;f.walk=false;
+  if(a.ph===0){const tx=px+(f.x<px?-30:30),dd=tx-f.x;f.dir=dd>0?1:-1;if(Math.abs(dd)>2){f.x+=Math.sign(dd)*Math.min(Math.abs(dd),80*d);f.walk=true}else{a.ph=1;a.t=0;f.dir=f.x<px?1:-1;P.dir=-f.dir}}
+  else if(a.ph===1){f.give=clamp(a.t/.35,0,1);if(a.t>.75&&!n.gave){n.gave=1;P.medal=true;sfx.pick();osc(660,990,.5,.07,{type:'sine',at:.08})}if(a.t>1.500){a.ph=2;f.give=0}}
+  else{const tx=n.x-n.dir*36,dd=tx-f.x;f.dir=dd>0?1:-1;if(Math.abs(dd)>2){f.x+=Math.sign(dd)*Math.min(Math.abs(dd),80*d);f.walk=true}else{f.dir=n.dir;talk.act=null;talk.i++;talk.ch=0;if(talk.i>=talk.L.length)talkEnd();else{$('dlg').hidden=false;talkShow()}}}
+}
+const LAST=[['A Viharőr','A kürt, hát elhoztad… Úgy látszik, Lehel megtalálta a megfelelő embert.'],['A Viharőr','Menj, Vándor, egyesítsd újra a Forrást, és akkor visszatérhetek!']];
 let talk=null;
 function say(L,done){ // a few lines over the frozen scene
   P.atk=P.dash=P.wind=P.hold=0;gust=null;$('boss').hidden=true;$('hud').hidden=true;$('prog').hidden=true;
   state='talk';release();root.classList.remove('play');$('hint').classList.remove('on');talk={L,i:0,ch:0,done};$('dlg').hidden=false;$('dlg').className='top';$('dgo').hidden=true;talkShow()}
 function talkShow(){const q=talk.L[talk.i];$('dwho').textContent=q[0];$('dwho').hidden=false;$('dtx').textContent=q[1].slice(0,Math.floor(talk.ch));$('dmore').hidden=talk.ch<q[1].length}
-function talkNext(){if(!talk)return;const q=talk.L[talk.i];if(talk.ch<q[1].length){talk.ch=q[1].length;talkShow();return}talk.i++;talk.ch=0;if(talk.i>=talk.L.length)talkEnd();else talkShow()}
+function talkNext(){if(!talk||talk.act)return;const q=talk.L[talk.i];if(talk.ch<q[1].length){talk.ch=q[1].length;talkShow();return}talk.i++;talk.ch=0;if(talk.i>=talk.L.length)talkEnd();else if(talk.L[talk.i].act){talk.act={k:talk.L[talk.i].act,t:0,ph:0};$('dlg').hidden=true}else talkShow()}
 function talkEnd(){if(!talk)return;const d=talk.done;talk=null;$('dlg').hidden=true;$('dlg').className='';play();d&&d()}
-function upTalk(d){if(!talk)return;const q=talk.L[talk.i];if(talk.ch<q[1].length){const a=Math.floor(talk.ch);talk.ch=Math.min(q[1].length,talk.ch+d*34);if(Math.floor(talk.ch)!==a){talkShow();if(Math.floor(talk.ch)%3===0&&!quiet())osc(150*J(.06),120,.05,.07,{type:'square',lp:700})}}}
+function upTalk(d){if(!talk)return;if(talk.act){upGive(d);return}const q=talk.L[talk.i];if(talk.ch<q[1].length){const a=Math.floor(talk.ch);talk.ch=Math.min(q[1].length,talk.ch+d*34);if(Math.floor(talk.ch)!==a){talkShow();if(Math.floor(talk.ch)%3===0&&!quiet())osc(150*J(.06),120,.05,.07,{type:'square',lp:700})}}}
 let aimX=null; // screen side the mouse points at, null for other inputs
 function face(){if(aimX!==null){const d=aimX+cam.x-P.x-10;if(Math.abs(d)>6)P.dir=d>0?1:-1}
   else if(!demo&&!K.l&&!K.r){let b=0,bd=150;const see=(x,y)=>{const dx=x-P.x-10;if(Math.abs(y-P.y-22)<92&&Math.abs(dx)<bd){bd=Math.abs(dx);b=dx}};for(const e of ents)if(!e.dead)see(e.x+e.w/2,e.y+e.h/2);if(!boss.dead&&boss.st!=='sleep')see(boss.x+boss.w/2,boss.y+boss.h/2);if(Math.abs(b)>4)P.dir=b>0?1:-1}}
@@ -907,7 +1006,7 @@ const K={l:0,r:0,j:0,a:0,s:0};let eJ=0,eA=0,eS=0,eH=0,eD=0;const ghost=[];
 function step(dt){
   time+=dt;
   if(stop>0){stop-=dt;return}
-  if(npc)upNpc(dt);
+  if(npc&&!demo)upNpc(dt);if(warp)upWarp(dt);
   runT+=dt;shake=Math.max(0,shake-30*dt);
   const p=P;
   upWorld(dt);if(state!=='play')return;
@@ -916,7 +1015,7 @@ function step(dt){
   if(ax&&p.atk<=0)p.dir=ax;
   const sp=p.hold>.28&&p.gr?95:190,acc=p.gr?1900:1250;
   if(p.stun<=0){const tv=ax*sp+(p.wv||0);p.vx+=clamp(tv-p.vx,-acc*dt,acc*dt)}
-  if(eJ){p.buf=.13;eJ=0}p.buf-=dt;p.coy-=dt;
+  if(eJ){if(!(palace&&palace.pray)&&!(vk&&vk.ready))p.buf=.13;eJ=0}p.buf-=dt;p.coy-=dt;
   if(p.buf>0&&p.coy>0){p.vy=-525;p.buf=p.coy=0;p.jumps=1;p.cut=false;sfx.jump();puff(p.x+10,p.y+44,5,'#8fb5ab',70,.3,2)}
   else if(p.buf>0&&!p.gr&&p.jumps<2&&has('j2')){if(p.mv==='slam')p.atk=0;p.vy=-480;p.buf=0;p.jumps=2;p.flip=.46;p.cut=true;sfx.flip();puff(p.x+10,p.y+40,9,'#d6f3ea',110,.35,2)}
   if(!K.j&&p.vy<-180&&!p.cut){p.vy*=.5;p.cut=true}
@@ -924,7 +1023,7 @@ function step(dt){
   if(eA&&p.dash>0&&!p.dcut&&has('m2')){eA=0;p.dcut=true;p.dash=.21;p.hit.clear();sfx.rush()}
   if(eA){eA=0;p.bA=.2}if(eH){eH=0;if(has('c2'))p.bH=.24;else pop(p.x+10,p.y-12,'Még zárolva','#a9cfc4')}
   p.bA-=dt;p.bH-=dt;p.dcd-=dt;if(!K.a)p.comT-=dt;if(p.comT<=0)p.combo=0;
-  if(eD){const d=eD;eD=0;if(p.dcd<=0&&p.stun<=0&&!(p.atk>0&&p.mv==='slam')&&(p.gr||p.coy>0||(has('m1')&&!p.adash))){p.dcut=false;p.dash=.26;p.dcd=.5;p.dir=d;p.atk=p.wind=p.hold=p.flip=0;if(!p.gr)p.adash=true;ghost.length=0;sfx.dash();puff(p.x+10,p.y+42,6,'#8fb5ab',90,.35,2)}}
+  if(eD){const d=eD;eD=0;if(p.dcd<=0&&p.stun<=0&&!(p.atk>0&&p.mv==='slam')&&(p.gr||p.coy>0||(has('m1')&&!p.adash))){p.dcut=false;p.dash=.26;p.dcd=.5;p.dir=d;p.thru.clear();p.thruT=0;p.thruArm=0;p.atk=p.wind=p.hold=p.flip=0;if(!p.gr)p.adash=true;ghost.length=0;sfx.dash();puff(p.x+10,p.y+42,6,'#8fb5ab',90,.35,2)}}
   const free=p.atk<=.04&&p.dash<=0&&p.stun<=0&&!(p.wind>0)&&!(gust&&gust.st==='back');
   if(p.bH>0&&free){p.bH=p.bA=0;if(inWin()&&!blade()){pop(p.x+10,p.y-12,'Tele mana kell','#c9f7ee');if(!demo){const m=$('mana');m.classList.remove('no');void m.offsetWidth;m.classList.add('no')}}if((!p.gr&&p.coy<=0&&has('k3'))||(p.combo===2&&has('k2'))||blade())heavy();else p.wind=.28}
   else if(p.bA>0&&free){p.bA=0;p.combo=p.combo>=(has('k1')?3:2)?1:p.combo+1;p.comT=.62;swing('s'+p.combo)}
@@ -951,8 +1050,10 @@ function step(dt){
   p.vy=Math.min(620,p.vy+1500*dt);p.lift=false;
   for(const d of drafts)if(over(p,d)){p.lift=true;p.vy+=(-250-p.vy)*Math.min(1,11*dt);p.jumps=1}
   if(p.dash>0){p.dash-=dt;p.vx=p.dir*(p.dash>0?410:200);p.vy=p.gr?p.vy:0;if(ghost.length<4&&(!ghost.length||Math.abs(ghost[0].x-p.x)>20))ghost.unshift({x:p.x,y:p.y,t:.22})}
-  if(p.dash<=0)p.dcut=false;
-  if(p.dcut){const z={x:p.x-12,y:p.y-2,w:44,h:48};for(const e of ents)if(!e.dead&&!p.hit.has(e)&&over(e,z)){p.hit.add(e);hurtE(e,dmg(e,2),p.dir,{kb:60,tag:'dash'})}if(!boss.dead&&boss.st!=='sleep'&&!p.hit.has(boss)&&over(boss,z)){p.hit.add(boss);hurtB(2*(has('k5')?1.5:1),'dash')}}
+  if(p.dash>0||p.thruArm||p.thruT>.3){for(const e of ents)if(!e.dead&&over(p,e))p.thru.add(e);if(!boss.dead&&over(p,boss))p.thru.add(boss)}
+  if(p.dash>0){p.thruArm=1;p.thruD=p.dir}else{if(p.thruArm){p.thruArm=0;p.thruT=.4}p.dcut=false}
+  if(p.thruT>0){p.thruT-=dt;if(p.stun<=0){let o=false;for(const e of p.thru)if(!e.dead&&over(p,e)){o=true;break}if(o)p.vx=p.thruD*230}if(p.thruT<=0)p.thru.clear()} // still inside someone: he slides on and out
+  if(p.dcut){const z={x:p.x-12,y:p.y-2,w:44,h:48};for(const e of ents)if(!e.dead&&!p.hit.has(e)&&over(e,z)){p.hit.add(e);hurtE(e,dmg(e,2),-p.dir,{kb:90,tag:'dash',through:1})}if(!boss.dead&&boss.st!=='sleep'&&!p.hit.has(boss)&&over(boss,z)){p.hit.add(boss);hurtB(2*(has('k5')?1.5:1),'dash')}}
   slow-=dt;const ed=slow>0?dt*.25:dt; // perfect dodge: the world slows, the hero does not
   for(const q of pops)q.a+=dt;pops=pops.filter(q=>q.a<1.3);
   for(const q of ghost)q.t-=dt;
@@ -1000,7 +1101,9 @@ function step(dt){
     else if(i.k==='life'){if(p.lives<5){i.off=1;p.lives=Math.min(5,p.lives+1);sfx.life();puff(i.x+13,i.y+13,20,'#ff8a5c',140,.8,3,-40);hud()}}
     else if(i.k==='relic'){i.off=1;p.relic=true;sfx.relic();puff(i.x+16,i.y+16,40,'#d6f3ea',240,1.1,3,-60);state='relic';panel('relic');hud();persist()}
     else if(i.k==='scroll'||i.k==='key'){i.off=1;if(!dev)PR.st[i.k].wind=1;PR.t=Date.now();saveP();sfx.relic();puff(i.x+14,i.y+14,40,'#f0c869',240,1.1,3,-60);state='relic';panel(i.k)}
-    else if(i.k==='exit'&&boss.dead){gateFilm(i);return}
+    else if(i.k==='exit'&&boss.dead){
+      if(i.vk&&!vk.on){if(vk.st==='off'){if(vk.warn<=0){vk.warn=2.600;thud(90,.3,.5)}if(!PR.st.scroll.wind&&!PR.st.key.wind&&!vk.asked&&!dev){vk.asked=1;state='relic';panel('shut');return}}}
+      else{gateFilm(i);return}}
   }
   for(const c of cps)if(!c.on&&Math.abs(p.x+10-c.x*T-16)<30&&p.y+44-c.y*T<20&&p.y+44-c.y*T>-240){c.on=true;if(!p.cp||c.x>p.cp.x)p.cp=c;persist();sfx.check();puff(c.x*T+16,c.y*T-46,16,'#9ff0e0',110,.8,3,-60)}
   for(const q of parts){q.t-=dt;q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt}
@@ -1009,6 +1112,7 @@ function step(dt){
 function perfect(){if(!has('m3')||slow>-1.2)return;slow=.9;P.mana=Math.min(100,P.mana+12);sfx.recall();pop(P.x+10,P.y-14,'Tökéletes!','#c9f7ee',1)}
 function touchP(e,spike){
   const p=P;if(e.dummy)return;if(p.dash>0&&over(p,e))perfect();if(p.dash>0||(p.atk>0&&p.mv==='slam')||!over(p,e))return;
+  if(p.thruT>0&&(p.thru.has(e)||(p.thruT>.3&&(p.thru.add(e),true))))return; // slipped through, or brushed in the instant the dash ended
   if(p.vy>60&&p.y+p.h<e.y+Math.max(14,e.h*.45)&&!spike){p.vy=K.j?-470:-360;p.cut=true;p.jumps=1;sfx.stomp();puff(p.x+10,p.y+44,8,'#d6f3ea',120,.3,2);return true}
   if(e.kb>0&&!spike)return;
   hurtP(e.x+e.w/2);
@@ -1062,7 +1166,7 @@ function upBoss(dt){
   if(p.dash>0&&b.st!=='stun'&&over(p,b))perfect();
   if(p.dash>0||(p.atk>0&&p.mv==='slam'))return;
   if(p.vy>60&&p.y+p.h<b.y+26&&over(p,b)){p.vy=-430;p.cut=true;p.jumps=1;p.vx=(dx>0?1:-1)*150;sfx.stomp();if(b.daze<=0){b.daze=5;b.st='stun';b.t=1;b.vx=0}hurtB(1,'stomp')}
-  else if(b.st!=='stun'&&over(p,{x:b.x+7,y:b.y+8,w:b.w-14,h:b.h-8}))hurtP(b.x+29);
+  else if(b.st!=='stun'&&!(p.thruT>0&&p.thru.has(b))&&over(p,{x:b.x+7,y:b.y+8,w:b.w-14,h:b.h-8}))hurtP(b.x+29);
 }
 
 /* ---------- fine pixel art: drawn in half units, so 1 screen pixel = 1 world unit ---------- */
@@ -1338,6 +1442,7 @@ function drawHero(){
   if(!p.pose?.noSword)sword(hx,hy,a,L);
   const ex=(sx+hx)/2-1.500*Math.sign(hx||1),ey=(sy+hy)/2+2;bone(PAL.b,sx+1,sy+1.500,ex+1,ey,2.5);bone('#3f7396',ex+1,ey,hx,hy,2);rc('#6f5539',hx-1.500,hy-1.500,3,3);rc(PAL.s,hx-1,hy-1,2,2);
   if(p.mv==='slam'&&at_)bone(PAL.B,sx-1,sy+1.500,hx-1,hy+1,2);
+  if(p.medal){const mx=Math.round((sx+1+(qx-sx)*.3)*2)/2,my=Math.round((sy+3.500+(qy-sy)*.12)*2)/2;pl('#8d7440',sx+.5,sy+1.500,mx+.5,my,.5);rc('#060d10',mx-1,my-1,3,3);rc('#f0c869',mx-.5,my-.5,2,2);rc('#ff7a3c',mx,my,1,1)}
   if(p.fade>0){G.setTransform(1,0,0,1,0,0);G.globalCompositeOperation='destination-out';for(let j=0;j<144;j+=2)for(let i=0;i<152;i+=2)if(NT[(j*37+i*11)&4095]*.45+(116-j)/92*.55<p.fade*1.080)G.fillRect(i,j,2,2);G.globalCompositeOperation='source-over'}
   G.setTransform(2,0,0,2,0,0);const s=HS.getContext('2d');s.globalCompositeOperation='source-over';s.clearRect(0,0,76,72);s.drawImage(HO,0,0,76,72);s.globalCompositeOperation='source-in';s.fillStyle=RIM;s.fillRect(0,0,76,72);G=main;
   if(p.dash>0)for(const q of ghost)if(q.t>0){G.globalAlpha=q.t*1.800;put(HS,sn((q.x+10)/2)-HX,sn((q.y+44)/2)-HY);G.globalAlpha=1}
@@ -1434,7 +1539,7 @@ function drawBoss(){
   if(st)for(let i=0;i<3;i++){const a=time*5+i*TAU/3;rc(PAL.y,bx+55+d*7+Math.cos(a)*12,by+30+Math.sin(a)*3,2,2)}
 }
 /* ---------- drawing for the wind realm ---------- */
-const PRglow=()=>PR.st.scroll.wind?'#4a6a6a':'#c9f7ee';
+const PRglow=()=>'#c9f7ee';
 function drawCrow(e,x,y,d){
   const f=e.st==='dive'?-.2:Math.sin(e.ph*(e.st==='tele'?26:9)),C=e.fl>0?'#fff4d6':'#1b2433',D=e.fl>0?'#ffffff':'#3c4f69',q=(c,...p)=>pg(c,...p.map((v,i)=>i%2?y-6+v:x+d*v));
   q('#060d10',-11,-1,-4,-4,5,-4.500,9,-2,5,3,-4,3);q('#060d10',-3,-2,-9,-3-f*10,3,-2.500);q('#060d10',-1,-1,-6,-1-f*13,6,-2);
@@ -1465,25 +1570,39 @@ function drawChief(){
   s.fillStyle=RIM;s.fillRect(0,0,110,90);put(BS,bx+.5,by-.5);put(BO,bx,by);
   if(!sl)glowS(st?'cy':'re',bx+55+d*(hx+4),by+84+hy-1,7,.7);if(st)for(let i=0;i<3;i++){const u=time*5+i*TAU/3;rc(PAL.y,bx+55+d*hx+Math.cos(u)*10,by+84+hy-13+Math.sin(u)*3,2,2)}
 }
+function drawPalace(){ // it stands behind the plateau once it was called, and its lit door is the way in
+  const q=palace,a=clamp(q.t/2.500,0,1),y=q.row*16,x0=q.x0*16+8,x1=(q.x1-1)*16-8,dx=q.out/2,W=x1-x0,C=['#1d3136','#2f4d52','#4a7778'],up=Math.round((1-ease(a))*26);
+  G.globalAlpha=a*.95;G.save();G.translate(0,up);
+  for(const [u,w,h] of [[.1,24,62],[.9,24,62],[.56,36,80]]){const cx=sn(x0+W*u);rc('#0b151a',cx-w/2-1,y-h-1,w+2,h+1);rc(C[0],cx-w/2,y-h,w,h);rc(C[1],cx-w/2,y-h,2,h);pg('#0b151a',cx-w/2-5,y-h,cx,y-h-w*1.050-2,cx+w/2+5,y-h);pg(C[1],cx-w/2-3,y-h,cx,y-h-w*1.050,cx+w/2+3,y-h);pg(C[2],cx-w/2-3,y-h,cx,y-h-w*1.050,cx-w/2+3,y-h);
+    for(let i=0;i<Math.floor((h-46)/16)+1;i++){const wy=y-h+7+i*16;rc('#0b151a',cx-3,wy-1,6,9);rc(Math.sin(time*1.300+i*2+u*9)>-.7?'#f0c869':'#b98f45',cx-2,wy,4,7)}}
+  rc('#0b151a',x0-1,y-45,W+2,45);rc(C[0],x0,y-44,W,44);rc(C[1],x0,y-44,W,2);rc(C[2],x0,y-44,W,.5);for(let i=0;i<=(W-6)/12;i++){rc('#0b151a',x0+i*12-1,y-51,8,7);rc(C[1],x0+i*12,y-50,6,6)}
+  for(let i=0;i<Math.floor(W/30);i++){const cx=x0+18+i*30;if(Math.abs(cx-dx)<20)continue;rc('#0b151a',cx-3,y-33,6,16);rc('#f0c869',cx-2,y-32,4,14);rc('#b98f45',cx-.5,y-32,1,14)}
+  rc('#0b151a',dx-10,y-28,20,28);pg('#0b151a',dx-10,y-28,dx,y-38,dx+10,y-28);rc('#f3d68a',dx-8,y-27,16,27);pg('#f3d68a',dx-8,y-27,dx,y-35,dx+8,y-27);rc('#fff3c4',dx-4,y-24,8,24);
+  G.restore();G.globalAlpha=1;if(a>.6)glowS('go',dx,y-15,22+Math.sin(time*2)*2,(a-.6)*1.800);
+  // the same door from the inside, and two hanging lamps
+  const ix=q.in/2,iy=q.floor*16;rc('#0b151a',ix-10,iy-28,20,28);pg('#0b151a',ix-10,iy-28,ix,iy-38,ix+10,iy-28);rc('#c9f7ee',ix-8,iy-27,16,27);pg('#c9f7ee',ix-8,iy-27,ix,iy-35,ix+8,iy-27);rc('#ffffff',ix-4,iy-24,8,24);glowS('cy',ix,iy-14,20,.6);
+  for(const u of [.36,.74]){const cx=sn((q.room[0]+(q.room[1]-q.room[0]+1)*u)*16),cy=q.room[2]*16;rc('#0b151a',cx-.5,cy,1,12);rc('#0b151a',cx-3,cy+11,6,7);rc('#f0c869',cx-2,cy+12,4,5);glowS('go',cx,cy+15,15+Math.sin(time*5+u*9)*1.500,.7)}
+}
 function drawWorldBack(vis){ // rooms, rails and wheels behind the ground
   for(const r of rooms)if(vis(r.x0*T,400))for(let y=r.y0;y<=r.y1;y++)for(let x=r.x0;x<=r.x1;x++)ctx.drawImage(TI['ch'+((x*3+y)&3)],0,8,32,32,x*16,y*16,16,16);
   const s=shrine;if(s&&s.open&&s.t>1.2){const x=s.ax*16+8,y=(s.y1+1)*16;drawDecor({k:'altar',x:s.ax+.5,y:s.y1+1});glowS('go',x,y-26,30+Math.sin(time*3)*3,.6);for(const q of [-26,26]){rc('#5e4030',x+q-.5,y-14,1.500,14);rc(Math.sin(time*13+q)>0?'#ffd97a':'#ffb45a',x+q-1,y-18,2.500,4);glowS('go',x+q,y-16,12,.6)}}
+  if(palace&&palace.open&&(vis(palace.out,500)||vis(palace.in,500)))drawPalace();
   if(keySpot&&vis(keySpot.x*T)){drawDecor({k:'altar',x:keySpot.x,y:keySpot.row});if(!items.some(i=>i.k==='key'&&!i.off)&&!PR.st.key.wind){G.globalAlpha=.25+Math.sin(time*2)*.08;keyPic(keySpot.x*16,keySpot.row*16-44,'#8fa9a3','#5a706c');G.globalAlpha=1}}
   for(const l of lifts)if(vis(l.x)||vis(l.x0)){const a=(l.x0+l.w/2)/2,b=l.y0/2+3,c=(l.x1+l.w/2)/2,e=l.y1/2+3;G.globalAlpha=.55;pl('#0a171c',a,b,c,e,1.500);for(const [i,j] of [[a,b],[c,e]]){disc('#0a171c',i,j,3);disc('#64807d',i,j,1.800)}G.globalAlpha=1}
 }
 function drawWorldFront(vis){
   for(const l of lifts)if(vis(l.x)){const x=sn(l.x/2),y=sn(l.y/2),w=l.w/2;rc('#060d10',x-1,y-1,w+2,8);rc('#6f5539',x,y,w,6);rc('#b5855a',x,y,w,1);for(let i=0;i<w;i+=12)rc('#33271f',x+i+11,y+1,1,5);for(const i of [0,w-4]){rc('#64807d',x+i,y,4,6);rc('#bccab9',x+i,y,4,1)}rc(l.on?'#c9f7ee':'#4a5a5c',x+w/2-1.500,y+2,3,2);if(l.on)glowS('cy',x+w/2,y+3,8,.5)}
-  for(const b of bolts)if(vis(b.x)){const t=boltT(b),x=b.x/2,y=b.y/2,top=cam.y/2-12,H=y-top;
+  for(const b of bolts)if(vis(b.x)){const t=boltT(b),x=b.x/2,y=b.y/2,top=Math.max(cam.y/2-12,(b.top??=boltTop(b))/2),H=y-top;
     rc('#0a171c',x-7,y-.5,14,1.500);rc('#5f7f7a',x-6,y-.5,12,.5);
     if(t<.9){const k=t/.9; // dust begins to circle, wider and quicker
       for(let i=0;i<9;i++){const a=time*(5+k*11)+i*.7,q=2+k*6.500*(.45+hash(i+b.x)*.55),h=hash(i*3+b.x)*k*12;rc(i%3?'#bccab9':'#ffffff',x+Math.cos(a)*q,y-1.500-h+Math.sin(a)*1.200,1,.5)}
       glowS('cy',x,y,5+k*15,.2+k*.5);G.globalAlpha=k*.22;rc('#c9f7ee',x-.5,top,1,H);G.globalAlpha=1}
-    else if(t<1.500){const k=clamp((t-1.140)/.36,0,1),wd=7*(1-k*.65),n=Math.ceil(H/2); // the funnel: whole while it hurts, then it thins and lets go
-      for(let i=0;i<n;i++){const yy=y-2-i*2,f=i/n,ph=time*30-i*.42,o=Math.sin(ph)*(1.500+f*2.500),w=wd*(.8+.2*Math.sin(ph*.6+i))+f*2.500;
-        G.globalAlpha=(1-k)*.42;rc('#5fb0a8',x+o-w,yy,w*2,2);G.globalAlpha=(1-k)*.9;rc('#c9f7ee',x+o-w,yy,1,2);rc('#d6f3ea',x+o+w-1,yy,1,2);
-        const u=((time*3.400+i*.137)%1);rc(i%5?'#c9f7ee':'#ffffff',x+o-w+u*w*2,yy+(i%2),Math.min(3,w),.5)}
-      G.globalAlpha=1-k;for(let i=0;i<10;i++){const a=time*13+i*1.900,h=(time*150+i*37)%H;rc(i%3?'#bccab9':'#6f5539',x+Math.cos(a)*(wd+3+h/H*3),y-h,1,1)}
-      G.globalAlpha=1;if(t<1.140){glowS('cy',x,y,24,.7);for(let i=0;i<5;i++)rc('#d6f3ea',x-9+hash(i+Math.floor(time*30))*18,y-1-hash(i*7+Math.floor(time*30))*3,1.500,.5)}}}
+    else if(t<1.500){const k=clamp((t-1.140)/.36,0,1),sh=1-k*.65,n=Math.ceil(H/2),wA=i=>(4+.18*i)*sh; // the funnel: whole while it hurts, then it thins and lets go
+      for(let i=0;i<n;i++){const yy=y-2-i*2,f=i/n,ph=time*30-i*.42,o=Math.sin(ph)*(.6+f*5),w=wA(i)*(.86+.14*Math.sin(ph*.6+i));
+        G.globalAlpha=(1-k)*(.5-f*.2);rc('#5fb0a8',x+o-w,yy,w*2,2);G.globalAlpha=(1-k)*.9;rc('#c9f7ee',x+o-w,yy,1,2);rc('#d6f3ea',x+o+w-1,yy,1,2);
+        const u=((time*3.400+i*.137)%1);rc(i%5?'#c9f7ee':'#ffffff',x+o-w+u*w*2,yy+(i%2),Math.min(3+f*5,w),.5);if(i%3===0){const u2=((time*2.600+i*.31)%1);rc('#e9fbf6',x+o-w+u2*w*2,yy+1,Math.min(2+f*4,w),.5)}}
+      G.globalAlpha=1-k;for(let i=0;i<12;i++){const a=time*13+i*1.900,h=(time*150+i*37)%H;rc(i%3?'#bccab9':'#6f5539',x+Math.cos(a)*(wA(h/2)+2),y-h,1,1)}
+      G.globalAlpha=1;if(t<1.140){glowS('cy',x,y,20,.7);for(let i=0;i<5;i++)rc('#d6f3ea',x-7+hash(i+Math.floor(time*30))*14,y-1-hash(i*7+Math.floor(time*30))*3,1.500,.5)}}}
   for(const w of winds)if(vis(w.x+w.w/2,w.w/4+200)){const on=windOn(w),n=windNear(w);if(!on&&!n)continue;const d=Math.sign(w.f),N=Math.round(w.w*w.h/9000);for(let i=0;i<N;i++){const u=(hash(i*3.300+w.x)+time*(on?.75+hash(i)*.5:.22))%1,x=(w.x+(d>0?u:1-u)*w.w)/2,y=(w.y+hash(i*7.100+w.x)*w.h)/2+Math.sin(u*9+i)*2,L=on?9+hash(i*5)*14:3;G.globalAlpha=(on?.75:.4)*Math.min(1,u*6,(1-u)*6);rc(i%3?'#dff2ea':'#ffffff',x,y,L,.5);if(on&&i%4===0){rc('#ffffff',x+(d>0?L:-1),y-1,1,.5);rc('#ffffff',x+(d>0?L-1:0),y-1.500,1,.5)}}G.globalAlpha=1}
 }
 function drawTileX(v,X,Y,x,y){ // planks that give way
@@ -1493,13 +1612,28 @@ function keyPic(x,y,a='#f0c869',b='#b98f45'){for(const [c,o] of [['#060d10',1],[
 function scrollPic(x,y){rc('#060d10',x-9,y-6,18,12);rc('#e6d6a0',x-7,y-4.500,14,9);rc('#cdb97c',x-7,y+3,14,1.500);for(const q of [-9,7]){rc('#060d10',x+q-1,y-8,4,16);rc('#b98f45',x+q-.5,y-7,3,14);rc('#f0c869',x+q-.5,y-7,1,14)}for(let i=0;i<3;i++)rc('#5a4a30',x-5,y-3+i*2.300,8-i*2,.5);arcP('#2f7f86',x+3.500,y,2,0,5,.5);rc('#8a2430',x-1,y+4,2.500,3)}
 const bigPic=f=>{const o=off(84,72),m=G;G=o.getContext('2d');G.setTransform(3,0,0,3,0,0);f(14,12);G=m;return o};
 const SKYS={1:[[0,'#0f2a33'],[.32,'#2f6a6e'],[.62,'#8fb39a'],[.8,'#e6d6a0'],[1,'#c9b585']],2:[[0,'#14233f'],[.32,'#3b5f86'],[.62,'#94b4b8'],[.8,'#e9d3c0'],[1,'#c6a596']],3:[[0,'#2b2340'],[.32,'#7a4f63'],[.62,'#d08f6c'],[.8,'#f3cf8a'],[1,'#d8a869']],4:[[0,'#0a101f'],[.32,'#1c2b45'],[.62,'#3e5a6b'],[.8,'#7f9592'],[1,'#6d7d78']]};
-function drawStorm(W,H,cx){ // rain and long streaks of wind over the storm gate
-  if(calm)return;for(let i=0;i<11;i++){const sp=480+hash(i)*330,L=34+hash(i*4.100)*60,y=8+hash(i*5.300)*H*.72,x=((hash(i*9.100)*W*1.600-time*sp*.5-cx*.9)%(W+200)+W+200)%(W+200)-100;ctx.globalAlpha=.07+.09*hash(i*2.300);rc('#dfeaf0',x,y,L,.5);rc('#dfeaf0',x+L*.3,y+1.500,L*.5,.5)}ctx.globalAlpha=.5;for(let i=0;i<70;i++){const s=280+hash(i)*160,y=(hash(i*3.100)*H+time*s)%(H+20)-10,x=((hash(i*7.700)*W*1.300-time*70-cx*.9)%(W+20)+W+20)%(W+20)-10;rc(i%4?'#9fb8c8':'#dfeaf0',x,y,.5,6);rc('#7f9aac',x-1,y+6,.5,3)}ctx.globalAlpha=1}
+function drawStorm(W,H,cx,A=1){ // rain and long streaks of wind over the storm gate
+  if(calm)return;for(let i=0;i<11;i++){const sp=480+hash(i)*330,L=34+hash(i*4.100)*60,y=8+hash(i*5.300)*H*.72,x=((hash(i*9.100)*W*1.600-time*sp*.5-cx*.9)%(W+200)+W+200)%(W+200)-100;ctx.globalAlpha=(.07+.09*hash(i*2.300))*A;rc('#dfeaf0',x,y,L,.5);rc('#dfeaf0',x+L*.3,y+1.500,L*.5,.5)}ctx.globalAlpha=.5*A;for(let i=0;i<70;i++){const s=280+hash(i)*160,y=(hash(i*3.100)*H+time*s)%(H+20)-10,x=((hash(i*7.700)*W*1.300-time*70-cx*.9)%(W+20)+W+20)%(W+20)-10;rc(i%4?'#9fb8c8':'#dfeaf0',x,y,.5,6);rc('#7f9aac',x-1,y+6,.5,3)}ctx.globalAlpha=1}
 function drawDecor(d){
   const x=Math.round(d.x*16),y=d.y*16+(d.rise?Math.round(80*(1-ease(clamp(d.rise.t/1.300,0,1)))):0),A='#1c4042',Hh='#447370',Dd='#12292b';
   const col=(x,h,br)=>{rc(A,x-5,y-h,10,h);rc(Hh,x+2,y-h,2,h);rc(Dd,x-5,y-h,2,h);for(let j=y-h+8;j<y-4;j+=10)rc(Dd,x-5,j,10,1);rc(A,x-7,y-4,14,4);rc(Hh,x-7,y-4,14,1);
     if(br){rc(A,x-5,y-h-3,3,3);rc(A,x,y-h-5,3,5);rc(Hh,x+1,y-h-5,2,1)}else{rc(A,x-8,y-h-4,16,4);rc(Hh,x-8,y-h-4,16,1)}rc('#2f6148',x-5,y-h,3,5);rc('#2f6148',x-4,y-h+5,1,4)};
   if(d.k==='col')col(x,42,1);if(d.k==='col2')col(x,23,1);if(d.k==='tall')col(x,93,0);
+  const pil=(x,h,br)=>{rc('#0b151a',x-8,y-h,16,h);rc(A,x-7,y-h,14,h);rc(Hh,x+3,y-h,3,h);rc(Dd,x-7,y-h,3,h);rc(Dd,x-2,y-h+6,1,h-12);rc(Dd,x+1,y-h+6,1,h-12);for(let j=y-h+16;j<y-8;j+=20)rc(Dd,x-7,j,14,1);rc('#0b151a',x-11,y-6,22,6);rc(A,x-10,y-5,20,5);rc(Hh,x-10,y-5,20,1);
+    if(br){pg('#0b151a',x-8,y-h,x-8,y-h-4,x-4,y-h-2,x-1,y-h-7,x+3,y-h-3,x+8,y-h-5,x+8,y-h);pg(A,x-7,y-h,x-7,y-h-3,x-4,y-h-1,x-1,y-h-6,x+3,y-h-2,x+7,y-h-4,x+7,y-h);rc(Hh,x+3,y-h-2,3,2)}else{rc('#0b151a',x-11,y-h-1,22,7);rc(A,x-10,y-h,20,5);rc(Hh,x-10,y-h,20,1)}rc('#2f6148',x-7,y-h+5,3,6);rc('#2f6148',x-6,y-h+11,1,5)};
+  if(d.k==='pillar')pil(x,d.h||176,0);if(d.k==='pilb')pil(x,d.h||54,1);
+  if(d.k==='win'){const h=d.h||58,w=9,to=(d.to||15)*16;rc('#0b151a',x-w-2,y-h,2*w+4,h+2);disc('#0b151a',x,y-h,w+2);rc('#1f444d',x-w,y-h,2*w,h);disc('#1f444d',x,y-h,w);rc('#2f6470',x-w+2,y-h,2*w-4,h-3);disc('#2f6470',x,y-h,w-2);rc('#4b8a91',x-w+5,y-h-2,2*w-10,h-10);
+    rc('#0b151a',x-.5,y-h-w,1,h+w);for(let j=y-12;j>y-h;j-=15)rc('#0b151a',x-w,j,2*w,1);rc(Hh,x-w-3,y,2*w+6,2);rc('#0b151a',x-w-3,y+2,2*w+6,1);glowS('cy',x,y-h/2,30,.22);
+    G.globalAlpha=.055+Math.sin(time*.7+x)*.012;pg('#c9f7ee',x-w,y-h,x+w,y-h,x+w+(to-y+h)*.42,to,x-w+(to-y)*.42,to);G.globalAlpha=1}
+  if(d.k==='sigil'){for(const [c,o] of [['#0b151a',1],[Hh,0]]){arcP(c,x,y,15,0,TAU,2+o*1.500);arcP(c,x,y,9,.4,5.200,1.500+o*1.500);arcP(c,x+2.500,y-1,4,2.600,7.400,1.500+o*1.500)}for(let i=0;i<8;i++){const a=i*TAU/8;rc(A,x+Math.cos(a)*19-1,y+Math.sin(a)*19-1,2,2)}}
+  if(d.k==='braz'){rc('#0b151a',x-2,y-17,4,17);rc('#54402f',x-1,y-16,2,16);rc('#0b151a',x-6,y-21,12,5);rc('#7a6436',x-5,y-20,10,3);rc('#f0c869',x-5,y-20,10,1);rc('#0b151a',x-5,y-2,10,2);
+    for(let i=0;i<5;i++){const k=(time*1.600+i/5+x*.1)%1;G.globalAlpha=1-k;rc(i%2?'#c9f7ee':'#ffffff',x-2+Math.round(Math.sin(time*6+i*2)*2*k),y-22-k*11,2+(k<.4?1:0),2+(k<.4?1:0))}G.globalAlpha=1;glowS('cy',x,y-24,15+Math.sin(time*7+x)*1.500,.8)}
+  if(d.k==='rubble'){const q=d.s?-1:1,B=(a,b,w,h,t)=>{G.save();G.translate(x+a*q,y+b);G.rotate(t*q);rc('#0b151a',-w/2-1,-h-1,w+2,h+2);rc(PAL.t,-w/2,-h,w,h);rc(PAL.L,-w/2,-h,w,1);rc(PAL.T,-w/2,-2,w,2);G.restore()};B(-7,0,13,8,.08);B(7,0,10,6,-.22);B(0,-7,11,7,.42);rc('#2f6148',x-12,y-2,5,2);rc(PAL.t,x+13*q,y-2,3,2)}
+  if(d.k==='shaft'){const t=d.top*16,w=(d.w||2)*8;G.globalAlpha=.1+Math.sin(time*.8)*.02;pg('#e8f6e4',x-w,t,x+w,t,x+w+14,y,x-w-14,y);G.globalAlpha=.07;pg('#ffffff',x-w+4,t,x+w-4,t,x+w+2,y,x-w-2,y);G.globalAlpha=1;for(let i=0;i<7;i++){const k=(time*.12+hash(i*5.3))%1;G.globalAlpha=.5*Math.sin(k*Math.PI);rc('#f3f0d8',x-w+hash(i)*(2*w)+Math.sin(time+i)*3,t+k*(y-t),1,1)}G.globalAlpha=1}
+  if(d.k==='ped'){const xl=d.x0*16,xr=d.x1*16,xm=(xl+xr)/2,h=d.h,c=d.cut*16;G.save();G.beginPath();G.moveTo(c,y+1);G.lineTo(c+5,y-9);G.lineTo(c-3,y-16);G.lineTo(c+6,y-24);G.lineTo(c+1,y-33);G.lineTo(c+9,y-h-9);G.lineTo(xr+8,y-h-9);G.lineTo(xr+8,y+1);G.closePath();G.clip();
+    pg('#0b151a',xl-5,y,xm,y-h-4,xr+5,y);pg(PAL.t,xl-3,y,xm,y-h-2,xr+3,y);pg(PAL.L,xl-3,y,xm,y-h-2,xm+5,y-h+1,xl+8,y);pg(PAL.L,xm,y-h-2,xr+3,y,xr-8,y,xm-5,y-h+1);pg(PAL.T,xl+18,y-3,xm,y-h+9,xr-18,y-3);pg('#152a2e',xl+26,y-3,xm,y-h+15,xr-26,y-3);
+    rc(PAL.L,xl-3,y-2,xr-xl+6,2);rc('#0b151a',xl-3,y-3,xr-xl+6,1);for(const [cc,o] of [['#0b151a',1],[PAL.L,0]]){arcP(cc,xm,y-h*.4,7,0,TAU,1.500+o);arcP(cc,xm+1,y-h*.4,3.500,2.600,7.400,1+o)}
+    pl('#0b151a',xm+22,y-4,xm+27,y-13,.5);pl('#0b151a',xm+27,y-13,xm+24,y-19,.5);rc('#2f6148',xr-30,y-6,9,3);rc('#2f6148',xr-27,y-3,3,3);G.restore()}
   if(d.k==='arch'){for(let i=0;i<8;i++)arcP(i<1?Hh:i>6?Dd:A,x,y-51,26-i,Math.PI,TAU-.6,2);col(x-22,48,0);col(x+22,48,0)}
   if(d.k==='bmill'){pg('#12292b',x-13,y,x-8,y-62,x+8,y-62,x+13,y);pg(A,x-12,y,x-7,y-61,x+7,y-61,x+12,y);pg(Hh,x+5,y-61,x+7,y-61,x+12,y,x+9,y);pg(Dd,x-10,y-60,x,y-74,x+10,y-60);rc('#ffd97a',x-1.500,y-34,3,5);rc(Dd,x-3,y-12,6,12);const a0=Math.floor((time*.7+d.x)/(TAU/64))*(TAU/64);for(let i=0;i<4;i++){const a=a0+i*TAU/4,c=Math.cos(a),q=Math.sin(a),X=x,Y=y-62;pl(Dd,X,Y,X+c*40,Y+q*40,1.500);pg(Hh,X+c*8,Y+q*8,X+c*39,Y+q*39,X+c*37-q*8,Y+q*37+c*8,X+c*9-q*6,Y+q*9+c*6);for(let k=12;k<38;k+=6)pl(A,X+c*k,Y+q*k,X+c*k-q*7,Y+q*k+c*7,.5)}rc(PAL.k,x-2,y-64,4,4)}
   if(d.k==='tablet'){rc(PAL.k,x-10,y-25,20,25);rc(PAL.t,x-9,y-24,18,24);rc(PAL.L,x-9,y-24,18,1);rc(PAL.L,x+8,y-24,1,24);rc(PAL.T,x-9,y-24,2,24);for(let i=0;i<4;i++)rc(PRglow(),x-6,y-20+i*4,[11,8,10,6][i],1);glowS('cy',x,y-14,12+Math.sin(time*3)*2,.45)}
@@ -1517,8 +1651,10 @@ function drawActors(vis){
   for(const e of ents)if(vis(e.x)){drawE(e);if(e.fl<=0)eyes(e);foeBar(e)}
   if(vis(boss.x))drawBoss();
   drawGust();
-  if(npc&&vis(npc.x)){const q=talk&&talk.L[talk.i],sp=q&&talk.ch<q[1].length?q[0]:'',wk=npc.st==='come';person((npc.x-npc.dir*36)/2,npc.y/2,npc.dir,{k:'fire',walk:wk,talk:sp==='Bulcsú'});person(npc.x/2,npc.y/2,npc.dir,{k:'priest',walk:wk,talk:sp==='Szélpap'||sp==='Lehel'})}
-  drawHero();if(cine&&!demo)cineDraw();
+  if(npc&&(vis(npc.x)||vis(npc.f.x))){const q=talk&&!talk.act&&talk.L[talk.i],sp=q&&talk.ch<q[1].length?q[0]:'',n=npc,f=n.f,g=f.give||0;
+    person(f.x/2,n.y/2,f.dir,{k:'fire',walk:f.walk,talk:sp==='Bulcsú',empty:n.gave,give:g});person(n.x/2,n.y/2,n.dir,{k:'priest',walk:n.walk,talk:sp==='Szélpap'||sp==='Lehel'});
+    if(g&&!n.gave){const k=ease(clamp((talk&&talk.act?talk.act.t:0)/.75,0,1)),hx=f.x/2+f.dir*9,hy=n.y/2-20,tx=(P.x+10)/2,ty=(P.y+18)/2,x=lerp(hx,tx,k),y=lerp(hy,ty,k)-Math.sin(k*Math.PI)*4;glowS('re',x,y,7,.8);disc('#060d10',x,y,2.300);disc('#b98f45',x,y,1.700);rc('#ff9a5c',x-.5,y-.5,1,1)}}
+  drawHero();if(vk&&vk.st==='turn'&&!demo)drawKeyHand();if(cine&&!demo)cineDraw();
   for(const s of shots){const x=s.x/2,y=s.y/2;if(s.blade){drawBlade(s);continue}if(s.rock){glowS(s.mine?'cy':'re',x,y,12);spr('rock',x,y+5,Math.floor(s.t*8)%2?1:-1)}else{const L=Math.hypot(s.vx,s.vy)||1,a=s.vx/L,b=s.vy/L;pl(PAL.k,x-a*7,y-b*7,x+a*4,y+b*4,3);pl(PAL.l,x-a*7,y-b*7,x+a*3,y+b*3);rc(s.mine?PAL.c:PAL.e,x+a*4-1,y+b*4-1,3,3)}}
   for(const r of rings){const x=r.x/2,y=r.y/2;
     if(r.k==='slam'){const k=r.t/.45,R=8+k*42;G.globalAlpha=1-k;for(const q of[-1,1])for(let i=0;i<4;i++){const h=(11-i*2)*(1-k*.6);pg(i%2?'#c9f7ee':'#f3f0d8',x+q*(R-i*6)-2,y,x+q*(R-i*6)+q*2,y-h,x+q*(R-i*6)+3,y)}arcP('#c9f7ee',x,y,R*.8,Math.PI,TAU,1);G.globalAlpha=1}
@@ -1547,7 +1683,7 @@ function draw(){
     if(i.k==='relic'){glowS('go',x,y,17+Math.sin(time*3)*1.5);put(HORN,sn(x)-10,sn(y)-8);for(let i=0;i<3;i++){const a=time*1.6+i*TAU/3;arcP('#c9f7ee',x,y+1,14+i,a,a+.7,.5)}}
     if(i.k==='scroll'){glowS('go',x,y,20+Math.sin(time*3)*2);scrollPic(x,y)}
     if(i.k==='key'){glowS('go',x,y,18+Math.sin(time*3)*2);keyPic(x,y-3)}
-    if(i.k==='exit'){const by=240,X=Math.round(x);for(const s of[-1,1]){rc(PAL.k,X+s*15-5,by-54,10,54);rc(PAL.t,X+s*15-4,by-53,8,53);rc(PAL.L,X+s*15+1,by-53,2,53);for(let j=by-46;j<by;j+=9)rc(PAL.T,X+s*15-4,j,8,1)}for(let r=11;r<20;r++)arcP(r===11||r===19?PAL.k:r>16?PAL.L:PAL.t,X-1,by-53,r,Math.PI,TAU,2);
+    if(i.k==='exit'&&i.vk)drawVk();else if(i.k==='exit'){const by=240,X=Math.round(x);for(const s of[-1,1]){rc(PAL.k,X+s*15-5,by-54,10,54);rc(PAL.t,X+s*15-4,by-53,8,53);rc(PAL.L,X+s*15+1,by-53,2,53);for(let j=by-46;j<by;j+=9)rc(PAL.T,X+s*15-4,j,8,1)}for(let r=11;r<20;r++)arcP(r===11||r===19?PAL.k:r>16?PAL.L:PAL.t,X-1,by-53,r,Math.PI,TAU,2);
       if(boss.dead&&state!=='win'&&!(cine&&cine.shut))for(let j=0;j<62;j++)for(let k=0;k<20;k++){const v=Math.sin(k*.5+time*4+Math.sin(j*.2+time*3)*2)+Math.sin(j*.3-time*5);if(j>8||Math.abs(k-10)<j+2)rc(v>.7?'#ffffff':v>-.2?PAL.c:PAL.C,X-10+k,by-62+j)}}
   }
   for(let y=Math.max(0,y0);y<=y1;y++)for(let x=x0;x<=x1;x++){
@@ -1564,9 +1700,13 @@ function draw(){
   drawActors(vis);
   if(slow>0){ctx.setTransform(2,0,0,2,0,0);ctx.globalAlpha=Math.min(.22,slow*.5);ctx.fillStyle='#5fb0a8';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
   ctx.setTransform(2,0,0,2,0,0);
-  if(!calm)for(let i=0;i<14;i++){const sp=30+hash(i)*45,m=W+20,x=m-((time*sp+hash(i+9)*m*1.5+cx*1.15)%m+m)%m-10,y=(hash(i+3)*H+Math.sin(time*1.7+i)*9+H)%H,f=Math.floor(time*6+i)%2;rc(i%3?'#5d9468':PAL.o,x,y,f?3:2,f?1:2)}
-  if(lvN===4)drawStorm(W,H,cx);
+  const tk=lvN===4&&!demo?clamp((P.x-198*T)/(2.500*T),0,1):0,hk=Math.max(palace?palace.k:0,tk); // no rain or leaves in the silence, nor under the temple roof
+  if(!calm&&hk<.5)for(let i=0;i<14;i++){const sp=30+hash(i)*45,m=W+20,x=m-((time*sp+hash(i+9)*m*1.5+cx*1.15)%m+m)%m-10,y=(hash(i+3)*H+Math.sin(time*1.7+i)*9+H)%H,f=Math.floor(time*6+i)%2;rc(i%3?'#5d9468':PAL.o,x,y,f?3:2,f?1:2)}
+  if(lvN===4&&hk<.98)drawStorm(W,H,cx,1-hk);
   if(cine)cineOver(W,H);
+  if(palace&&palace.med>0&&state==='play'){ctx.globalAlpha=Math.min(.5,palace.med/3*.5);ctx.fillStyle='#060d10';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;const k=palace.med/3,px=(P.x+10)/2-cx,py=(P.y+22)/2-cy;ctx.translate(0,0);glowS('cy',px,py,18+k*40,.25+k*.5)}
+  if(palace&&palace.ins){const q=palace,a=(q.room[0]-1)*16-cx,b=(q.room[1]+2)*16-cx,c=(q.room[2]-1)*16-cy,d=(q.floor+1)*16-cy;ctx.fillStyle='#060d10';ctx.fillRect(0,0,W,c);ctx.fillRect(0,d,W,H-d);ctx.fillRect(0,c,a,d-c);ctx.fillRect(b,c,W-b,d-c)}
+  if(warp){ctx.globalAlpha=warp.t<.3?warp.t/.3:1-(warp.t-.3)/.36;ctx.fillStyle='#060d10';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
   if(P.lives<=1&&state==='play'&&Math.floor(time*2.5)%2){for(const [a,b,w,h] of [[0,0,W,2],[0,H-2,W,2],[0,0,2,H],[W-2,0,2,H]])rc(PAL.r,a,b,w,h)}
 }
 const pic=k=>{const o=SPR[k].n;return `<img alt="" src="${o.toDataURL()}" width="${o.width}" height="${o.height}">`};
@@ -1582,30 +1722,31 @@ function hud(){
 }
 const mmss=s=>`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;
 const FIND={relic:1,scroll:1,key:1};
-const LINFO={1:'Ide rejtette a szélpap a Viharkürtöt. A goblinok is azt keresik.',2:'Széllökések és korhadt deszkák. Figyeld a füvet.',3:'Mozgó deszkák, forgó kerekek, éhes denevérek.',4:'Forgószelek földje. A végén a Viharőr áll.'};
+const LINFO={1:'Ide rejtette a szélpap a Viharkürtöt. A goblinok is azt keresik.',2:'Széllökések és korhadt deszkák. Figyeld a füvet.',3:'Mozgó deszkák, forgó kerekek, éhes denevérek.',4:'Forgószelek földje. A végén a Szél temploma áll, benne a Viharkapu.'};
 const winText=()=>lvN===1?['A romok csendesek','A goblinvezér rátalált a rejtekhelyre, de te voltál a gyorsabb. A Viharkürt a tiéd. A térképen megnyílt a Süvítő szurdok.']:lvN===2?['Túl a szurdokon',PR.st.scroll.wind?'A szent tekercs nálad van. Az út a malmok felé vezet.':'Az út a malmok felé vezet. De a szurdok még őriz egy titkot.']:lvN===3?['Elcsendesült malmok','Előtted a Viharkapu. Odafent már tombol a szél.']:
-  ['A szél szabad',PR.st.key.wind?'A Viharőr porrá omlott, a szél elcsendesült. Nálad van a Szélkulcs, megnyílt a Tűzbirodalom kapuja.':PR.st.scroll.wind?'A Viharőr porrá omlott, a szél elcsendesült. De a kulcs még az oltáron vár.':'A Viharőr porrá omlott, de a birodalom kapuja zárva. A kulcs csak annak látszik, akinél ott a szent tekercs. A Süvítő szurdokban keresd.'];
+  ['A szél szabad','A Viharőr porrá omlott, a szél elcsendesült. A Viharkapu nyitva áll, előtted a Tűz Birodalma.'];
 function panel(k){
   release();root.classList.remove('play');
   const o={
     relic:['Viharkürt','A szél őre valaha ezzel hívta a vihart. Most neked engedelmeskedik.',by('[s]','Jobb egérgomb vagy K','B gomb')+': erőlökés. Ellenfelet, ládát, lövedéket is ellök. A manád magától visszatölt.','Tovább'],
     over:['Elestél','Elfogyott minden életed. A pálya elölről indul, de az XP megmarad.',`Ebben a körben szerzett XP: ${runXP}.`,'Újra'],
     pause:['Szünet','',keysText(),'Folytatás'],
-    scroll:['A Szél szent tekercse','A régi papok írása. Aki ezt olvassa, az meglátja, amit a Viharkapunál elrejtettek.','A Szélkulcs mostantól látható a 4. pálya végén.','Tovább'],
-    key:['A Szélkulcs','Hideg, könnyű, és halkan zúg a kezedben. A Szélbirodalom kapuja ezzel nyílik.','A térképen megnyílt az út a Tűzbirodalom felé.','Tovább'],
+    scroll:['A Szél szent tekercse','A régi papok írása: „A kulcs megtalálásához meditálj a csend fennsíkján.”','Tartsd nyomva 3 másodpercig: '+by('[j]','Szóköz','A'),'Tovább'],
+    key:['A Viharkapu kulcsa','Hideg, könnyű, és halkan zúg a kezedben. Az ősök a Csendre bízták.','A Viharkapunál, a kulcslyukas sziklánál használd.','Tovább'],
+    shut:['A Viharkapu zárva','A kulcsát az ősök a Csendre bízták. Keresd a kőtáblát és a Szél szent tekercsét, az elvezet majd a kulcshoz.','A tekercs a Süvítő szurdokban van.','Térkép'],
     win:[...winText(),bests[lvN]?`Legjobb időd: ${mmss(bests[lvN].t)}.`:'','Tovább a térképre']
   }[k],c=$('ovc');
   const men=k==='pause',n=FIND[k]?0:points(),tl='Képességfa'+(n>0&&!dev?` (${n} pont)`:'');
   look(men?'m':'c');
   c.innerHTML='<h1></h1><p></p>'+(k==='win'?`<div class="sts"><span>Idő<b>${mmss(runT)}</b></span><span>Szikrák<b>${got}/${total}</b></span><span>Életek<b>${String(P.lives).replace('.',',')}</b></span><span>XP<b>+${runXP}</b></span></div>`:'')+'<p class="k"></p>'+
     (men?`<div class="two"><div class="ml">${mi('go',o[3],{go:1})+mi('pmap','Térkép')+mi('ptree',tl)+mi('pbook','Lexikon')+mi('pset','Beállítások')+mi('re','Pálya elölről')}</div><dl>${moveList()}</dl></div>`:
-    `<div class="row"><button class="go" id="go" data-pb="A">${o[3]}</button>${FIND[k]?'':`<button class="alt" id="ptree">${tl}</button><button class="alt" id="pbook">Lexikon</button>`}${k==='over'?'<button class="alt" id="pmap">Térkép</button>':''}</div>`);
+    `<div class="row"><button class="go" id="go" data-pb="A">${o[3]}</button>${k==='shut'?'<button class="alt" id="stay">Maradok</button>':FIND[k]?'':`<button class="alt" id="ptree">${tl}</button><button class="alt" id="pbook">Lexikon</button>`}${k==='over'?'<button class="alt" id="pmap">Térkép</button>':''}</div>`);
   c.children[0].textContent=o[0];c.children[1].textContent=o[1];c.querySelector('.k').innerHTML=men?'':ico(o[2]);
   if(FIND[k]){const pc=k==='relic'?HORNL:bigPic(k==='key'?keyPic:scrollPic),im=new Image(pc.width,pc.height);im.src=pc.toDataURL();im.alt='';im.className='rel';c.prepend(im)}
   $('ov').hidden=false;$('hint').classList.remove('on');
   const ready=men?0:performance.now()+450;
-  $('go').onclick=()=>{if(performance.now()<ready)return;if(k==='win'){restart();openMap();return}if(k==='over'){restart();$('boss').hidden=true;cam.x=P.x-VW/2;cam.y=P.y-VH*.6}play()};
-  if(!FIND[k]){$('pbook').onclick=openBook;$('ptree').onclick=()=>openTree()}
+  $('go').onclick=()=>{if(performance.now()<ready)return;if(k==='shut'){restart();inLevel=false;openMap();return}if(k==='win'){restart();openMap();return}if(k==='over'){restart();$('boss').hidden=true;cam.x=P.x-VW/2;cam.y=P.y-VH*.6}play()};
+  if(k==='shut')$('stay').onclick=()=>play();else if(!FIND[k]){$('pbook').onclick=openBook;$('ptree').onclick=()=>openTree()}
   if($('pmap'))$('pmap').onclick=()=>{if(k==='over'){restart();inLevel=false}openMap()};
   if(men){$('pset').onclick=()=>settings('pause');$('re').onclick=()=>{restart();$('boss').hidden=true;play()}}
   $('go').focus({preventScroll:true});
@@ -1658,18 +1799,32 @@ function drawTree(){
   $('tpts').innerHTML=dev?'fejlesztői mód':`<span>${lvl().n}. szint · </span>${n} pont`;$('treset').hidden=dev||!spent();
   $('ttabs').innerHTML=BRN.map((b,i)=>`<button role="tab" aria-selected="${i===tab}" class="${SKILLS.some(k=>k.br===i&&canBuy(k))?'new':''}">${b}</button>`).join('');
   [...$('ttabs').children].forEach((b,i)=>b.onclick=()=>goTab(i));
-  const ox=cx,oy=cy,hub=40*q,later=LATER[tab],Rx=cx-(big?80:tall?36:52),Ry=cy-(big?64:tall?50:38),
-    at=(u,v)=>tall?[ox+v*Rx,oy+u*Ry]:[ox+u*Rx,oy+v*Ry]; // tall screens turn the layout on its side
-  const P=PLACE[tab],xy=id=>P[id]?at(...P[id]):null,mine=SKILLS.filter(k=>k.br===tab),lines=[];
-  for(const k of mine){const own=has(k.id);if(!k.req.length)lines.push([[ox,oy],xy(k.id),own?2:canBuy(k)?1:0]);
-    for(const z of k.req)if(xy(z))lines.push([xy(z),xy(k.id),own&&has(z)?2:canBuy(k)?1:0])}
-  lines.sort((a,b)=>a[2]-b[2]);
-  const F=v=>v.toFixed(1),ic=TABI[tab],o=SPR[ic].n,iz=hub*(ic==='i_j'?.85:1.15)/Math.max(o.width,o.height);
-  let h=`<svg aria-hidden="true">`+
-    lines.map(([a,b,c])=>`<path d="M${F(a[0])} ${F(a[1])}L${F(b[0])} ${F(b[1])}" stroke="${['#48686a','#f0c869','#c9f7ee'][c]}" stroke-width="${c?3:2}"/>`).join('')+
-    `<circle cx="${cx}" cy="${cy}" r="${hub}" fill="${later?'#1a2a30':HUBC[tab]}" stroke="${later?'#5a7276':'#f3f0d8'}" stroke-width="3"/></svg>`+
-    `<span class="hubi" style="left:${cx}px;top:${cy}px;${later?'opacity:.75':''}">${pic(ic).replace(/width="\d+" height="\d+"/,`style="width:${F(o.width*iz)}px;height:${F(o.height*iz)}px"`)}</span>`;
-  if(later)h+=`<p class="later" style="top:${F(cy+hub+16)}px">Az ereklyével nyílik meg: <b>${later[0]}</b><br>${later[1]}</p>`;
+  const hub=(tall||H>330?30:25)*q,later=LATER[tab],gy=H-6,ry=gy-hub-4,fy=ry-hub-(tall?34:16)*q,top=N/2+8,Rx=Math.min(cx-(big?90:tall?34:60),(tall?1:1.9)*(fy-top)+60),lab=big||tall||H>300,
+    at=(u,v)=>[cx+u*Rx,fy-v*(fy-top-(lab?10:0))]; // the trunk stands in the middle, the crown fills the rest
+  const P=PLACE[tab],xy=id=>P[id]?at(...P[id]):null,mine=SKILLS.filter(k=>k.br===tab),F=v=>v.toFixed(1),hh=n=>{const x=Math.sin(n*127.1+tab*31.7)*43758.5453;return x-Math.floor(x)};
+  const dep=k=>{const p=k.req.map(z=>SKN[z]).filter(z=>z.br===tab&&P[z.id]);return p.length?1+Math.max(...p.map(dep)):1};
+  const WOOD=['#3b4d49','#7a6436','#3f7a6c'],CORE=['','#f0c869','#c9f7ee'],limbs=[];
+  for(const k of mine){const own=has(k.id),b=xy(k.id),d=dep(k),ps=k.req.filter(z=>xy(z));
+    if(!ps.length)limbs.push([[cx,fy],b,own?2:canBuy(k)?1:0,d]);
+    for(const z of ps)limbs.push([xy(z),b,own&&has(z)?2:canBuy(k)?1:0,d])}
+  limbs.sort((a,b)=>a[2]-b[2]);
+  const live=!later&&mine.some(k=>has(k.id)),tw=(live?15:11)*q,
+    bend=([a,b])=>{const dy=a[1]-b[1],dx=b[0]-a[0];return `M${F(a[0])} ${F(a[1])}C${F(a[0]+dx*.08)} ${F(a[1]-dy*.55)} ${F(b[0]-dx*.3)} ${F(b[1]+dy*.4)} ${F(b[0])} ${F(b[1])}`},
+    width=d=>Math.max(3.5,(11.5-d*3)*q);
+  let sv=`<path d="M0 ${F(gy)}H${W}" stroke="#0a1114" stroke-width="12"/><path d="M0 ${F(gy-6)}H${W}" stroke="#ffffff14" stroke-width="2"/>`;
+  for(const [dx,dy] of [[-58,5],[-30,9],[34,8],[62,4]])sv+=`<path d="M${F(cx)} ${F(ry+hub*.5)}C${F(cx+dx*.3*q)} ${F(ry+hub*.9)} ${F(cx+dx*.7*q)} ${F(gy-dy*q)} ${F(cx+dx*q)} ${F(gy-2)}" stroke="${WOOD[live?2:0]}" stroke-width="${F(5*q)}" fill="none" stroke-linecap="round"/>`;
+  sv+=`<path d="M${F(cx)} ${F(ry)}C${F(cx-5*q)} ${F(ry-(ry-fy)*.4)} ${F(cx+4*q)} ${F(ry-(ry-fy)*.7)} ${F(cx)} ${F(fy)}" stroke="#0a1114" stroke-width="${F(tw+4)}" fill="none" stroke-linecap="round"/><path d="M${F(cx)} ${F(ry)}C${F(cx-5*q)} ${F(ry-(ry-fy)*.4)} ${F(cx+4*q)} ${F(ry-(ry-fy)*.7)} ${F(cx)} ${F(fy)}" stroke="${WOOD[live?2:0]}" stroke-width="${F(tw)}" fill="none" stroke-linecap="round"/>`;
+  if(later){for(const [u,v] of [[-.16,.3],[.2,.42],[-.06,.62]]){const b=at(u*.9,v*.5);sv+=`<path d="${bend([[cx,fy],b])}" stroke="${WOOD[0]}" stroke-width="${F(5*q)}" fill="none" stroke-linecap="round"/>`}}
+  sv+=limbs.map(l=>`<path d="${bend(l)}" stroke="#0a1114" stroke-width="${F(width(l[3])+4)}" fill="none" stroke-linecap="round"/>`).join('');
+  limbs.forEach((l,i)=>{const [a,b,c,d]=l,w=width(d);sv+=`<path d="${bend(l)}" stroke="${WOOD[c]}" stroke-width="${F(w)}" fill="none" stroke-linecap="round"/>`;
+    if(c)sv+=`<path d="${bend(l)}" stroke="${CORE[c]}" stroke-width="${F(Math.max(1.5,w*.28))}" fill="none" stroke-linecap="round"${c===1?' stroke-dasharray="5 6"':''} opacity="${c===1?.95:.8}"/>`;
+    // a twig or two on the way, so it reads as wood and not as wire
+    for(let t=0;t<2;t++){const u=.38+t*.3+hh(i*7+t)*.1,x=a[0]+(b[0]-a[0])*u,y=a[1]+(b[1]-a[1])*u-(a[1]-b[1])*.08,sd=hh(i*3+t)>.5?1:-1,L=(9+hh(i+t*5)*8)*q;sv+=`<path d="M${F(x)} ${F(y)}l${F(sd*L*.8)} ${F(-L*.75)}" stroke="${WOOD[c]}" stroke-width="${F(Math.max(2,w*.4))}" fill="none" stroke-linecap="round"/>`+(c===2?`<ellipse cx="${F(x+sd*L*.95)}" cy="${F(y-L*.9)}" rx="${F(4.5*q)}" ry="${F(2.4*q)}" fill="#5fb0a8" transform="rotate(${sd*-38} ${F(x+sd*L*.95)} ${F(y-L*.9)})"/>`:'')}});
+  for(const k of mine)if(has(k.id)){const [x,y]=xy(k.id);for(let i=0;i<5;i++){const a=-2.6+i*.55+hh(i+k.id.charCodeAt(1))*.3,R=N*.5+5*q,lx=x+Math.cos(a)*R,ly=y+Math.sin(a)*R;sv+=`<ellipse cx="${F(lx)}" cy="${F(ly)}" rx="${F(6*q)}" ry="${F(3*q)}" fill="${i%2?'#5fb0a8':'#3f8f7f'}" transform="rotate(${F(a*57.3)} ${F(lx)} ${F(ly)})"/>`}}
+  const ic=TABI[tab],o=SPR[ic].n,iz=hub*(ic==='i_j'?.85:1.15)/Math.max(o.width,o.height);
+  let h=`<svg aria-hidden="true">`+sv+`<circle cx="${cx}" cy="${F(ry)}" r="${F(hub)}" fill="${later?'#1a2a30':HUBC[tab]}" stroke="${later?'#5a7276':'#f3f0d8'}" stroke-width="3"/></svg>`+
+    `<span class="hubi" style="left:${cx}px;top:${F(ry)}px;${later?'opacity:.75':''}">${pic(ic).replace(/width="\d+" height="\d+"/,`style="width:${F(o.width*iz)}px;height:${F(o.height*iz)}px"`)}</span>`;
+  if(later)h+=`<p class="later" style="top:${F(Math.max(20,fy-(fy-top)*.62))}px">Az ereklyével nyílik meg: <b>${later[0]}</b><br>${later[1]}</p>`;
   pos={};const node=(k,[x,y])=>{const own=has(k.id),z=N;pos[k.id]=[x,y];
     return `<button data-k="${k.id}" class="${(own?'own':canBuy(k)?'can':'')+(k.id===sel&&mode!=='touch'?' sel':'')}" style="left:${F(x-z/2)}px;top:${F(y-z/2)}px;width:${F(z)}px;height:${F(z)}px" aria-label="${k.n}, ${own?'megvan':canBuy(k)?'feloldható':'zárolt'}"><img alt="" src="${thumbs[k.id]}"></button>`+(big||tall||H>300?`<i style="left:${F(x)}px;top:${F(y+z/2+4)}px">${k.n}</i>`:'')};
   for(const k of mine)h+=node(k,xy(k.id));
@@ -1705,11 +1860,11 @@ const NODES=[{x:104,y:452,r:-1,n:'Törött Korsó fogadó'},
   ...[['Szélfútta romok',188,404],['Süvítő szurdok',256,330],['Zúgó malmok',178,254],['Viharkapu',286,204]].map(a=>[0,...a]),
   ...[['Hamubánya',384,158],['Izzó tárnák',452,98],['Lávafolyó',536,136],['Olvasztókohó',622,92]].map(a=>[1,...a]),
   ...[['Fagyos fenyves',706,156],['Jégtükör',782,222],['Fagyott katedrális',736,304],['Gleccser trónja',790,386]].map(a=>[2,...a]),
-  ...[['Viharmező',706,462],['Mennydörgő híd',612,512],['Viharcitadella',520,462],['Égi torony',426,520]].map(a=>[3,...a]),
+  ...[['Ménkűmező',706,462],['Mennydörgő híd',612,512],['Vascitadella',520,462],['Égi torony',426,520]].map(a=>[3,...a]),
   [4,'Ősforrás temploma',404,392],[4,'Az Árnyék trónja',482,300]].map(a=>Array.isArray(a)?{r:a[0],n:a[1],x:a[2],y:a[3]}:a);
 const BUILT=4; // levels that can be played so far
 const isDone=i=>i>0&&!!PR.st.done['p'+i];
-const nodeSt=i=>i===0?'home':isDone(i)?'done':dev&&i<=BUILT||i===1||isDone(i-1)&&(i!==5||PR.st.key.wind)?(i<=BUILT?'open':'soon'):'locked';
+const nodeSt=i=>i===0?'home':isDone(i)?'done':dev&&i<=BUILT||i===1||isDone(i-1)&&(i!==5||PR.st.gate.wind)?(i<=BUILT?'open':'soon'):'locked';
 
 /* ---------- small films: the hero's death and the gate ---------- */
 let cine=null;
@@ -1793,7 +1948,7 @@ const FOES=[ // weak: [skill, hit tag]: these hits do half as much again
   {id:'archer',n:'Csuklyás íjász',k:'Rablóhorda',spr:'a0',home:2,weak:[['w0','reflect'],['m2','dash']],d:'Magas helyről lő, és türelmesen megvárja, amíg megállsz.',f:['Lövés előtt felizzik a nyila hegye. Ez a jel, hogy mozdulj.','A saját nyila is végez vele, ha a szél visszafordítja.']},
   {id:'crow',n:'Viharvarjú',k:'Vadállat',home:2,weak:[['w0','gust'],['k2','up']],d:'Magasan köröz, és rikolt, mielőtt lecsap. Aki hallja, annak fél pillanata van kitérni.',f:['A zuhanás után sokáig kapaszkodik vissza. Akkor a legkönnyebb elkapni.','Fényes tárgyakat gyűjt. A fészkében régi pénzek és egy fél pár szemüveg is volt.']},
   {id:'chief',n:'A goblinvezér',k:'Rablóhorda',home:1,weak:[['c2','hv'],['k2','up']],d:'A legnagyobb goblin a romok között, ezért ő a főnök. A Viharőr küldte a kürt után, de hogy mit kezdene vele, azt maga sem tudja. A sisakját egy lovagtól lopta, a szarvakat ő tette rá.',f:['Ha rohan, a széllökés feldönti, és hosszan szédül.','Amikor bajban van, a kölyköket hívja. A gyávaságot vezetésnek nevezi.']},
-  {id:'boss',n:'A Viharőr',k:'Ereklyeőrző',home:4,weak:[['w0','reflect'],['k3','slam']],d:'A szél őre. Kőtestét maga az Ősforrás teremtette. Ezer évig mérte ki a vihart a kürtjével, amíg a széttört Forrás egész ereje rá nem zúdult.',after:'A kürtöt nem lopták el tőle. Az utolsó tiszta pillanatában maga adta a szélpap kezébe.',f:['A mellkasán izzó repedéseket a hatalmas erő okozta. Kő ennyit nem bír el.','Roham közben nem tud megállni, és a fal megszédíti. A saját kőtömbje is megárt neki.']}];
+  {id:'boss',n:'A Viharőr',k:'Ereklyeőrző',home:4,weak:[['w0','reflect'],['k3','slam']],d:'A szél őre. Kőtestét maga az Ősforrás teremtette. Ezer évig mérte ki a vihart a kürtjével, amíg a széttört Forrás egész ereje rá nem zúdult.',after:'A kürtöt az utolsó tiszta pillanatában maga adta Lehel kezébe, hogy keressen egy hőst, aki megszabadíthatja.',f:['A mellkasán izzó repedéseket a hatalmas erő okozta. Kő ennyit nem bír el.','Roham közben nem tud megállni, és a fal megszédíti. A saját kőtömbje is megárt neki.']}];
 const FOE=Object.fromEntries(FOES.map(f=>[f.id,f])),isWeak=(t,tag)=>FOE[t]?.weak.some(w=>w[1]===tag);
 const met=id=>dev||!!PR.bk[id],killed=id=>PR.bk[id]?.k||0;
 function meet(id){if(demo||dev||PR.bk[id])return;PR.bk[id]={k:0};saveP();pop(P.x+10,P.y-22,'Új lény a lexikonban','#c9f7ee')}
@@ -1814,26 +1969,50 @@ const lehel=()=>killed('boss')>0,who=n=>n==='Szélpap'&&lehel()?'Lehel':n; // th
 const CHARS=[
   {id:'hero',n:()=>'A Vándor',k:()=>'Kardforgató, a neve ismeretlen',
     d:()=>'Egy esős éjszakán ült a Törött Korsó sarkában, amikor a szélpap berontott az ajtón. Egyedül ő állt fel.',
-    f:()=>['A nevét senkinek nem árulta el. Azt mondja, ráér megkérdezni, aki kíváncsi rá.','Egy kardja van, meg egy vörös sálja, amitől nem válik meg.'].concat(PR.st.done.p1?['A Viharkürt óta a szél is hallgat rá. Nem tartja magában az erejét: ahogy jön, úgy engedi tovább.']:[],lehel()?['A nyakában a Parázsmedál lóg, Bulcsú Zsarát adta neki a Viharkapunál.']:[]),
+    f:()=>[lehel()?'A nevét senkinek nem árulta el. Lehel azt mondta, akkor marad Vándor.':'A nevét senkinek nem árulta el, a szélpapnak sem.','Egy kardja van, meg egy vörös sálja, amitől nem válik meg.'].concat(PR.st.done.p1?['A Viharkürt óta a szél is hallgat rá. Nem tartja magában az erejét: ahogy jön, úgy engedi tovább.']:[],lehel()?['A nyakában a Parázsmedál lóg, Bulcsú Zsarát adta neki a Viharkapunál.']:[]),
     dl:()=>[['Szint',lvl().n],['Ereklyék',(PR.st.done.p1?1:0)+' a 4-ből']]},
   {id:'priest',n:()=>lehel()?'Lehel Szelemér':'A szélpap',k:()=>lehel()?'A szél utolsó papja':'A szél papja',
-    d:()=>lehel()?'A Viharőrt szolgálta, amíg az Ősforrás szét nem tört. Ő vitte el a Viharkürtöt, és a Szélfútta romok templomában rejtette el, hogy legyen, aki szembeszállhat a megromlott őrzővel.':'Ő rontott be a Törött Korsóba azon az esős éjszakán. Elmondta, hogy az Árnymágus széttörte az Ősforrást, és hogy hová rejtette az első ereklyét.',
-    f:()=>lehel()?['A kürtöt nem lopta. A Viharőr az utolsó tiszta pillanatában maga nyomta a kezébe, és azt mondta, fusson.','Szégyenből mondta lopásnak, mert otthagyta a mesterét.','A nevét a Viharkapunál mondta meg, a Viharőr bukása után.']:['Azt mondja, ő lopta el a Viharkürtöt a Viharőrtől.','A nevét nem mondta meg. Igaz, a vándor sem a magáét.'],
+    d:()=>lehel()?'A Viharőr tanítványa volt, amíg az Ősforrás szét nem tört. A mestere bízta rá a Viharkürtöt, ő pedig a Szélfútta romok templomában rejtette el.':'Ő rontott be a Törött Korsóba azon az esős éjszakán. Elmondta, hogy az Árnymágus széttörte az Ősforrást, és hogy hová rejtette az első ereklyét.',
+    f:()=>lehel()?['Amikor a Viharőr érezte, hogy az elméje megtörik, a kezébe nyomta a kürtöt, hogy keressen egy hőst.','A nevét a Viharkapunál mondta meg, a Viharőr bukása után.','Bulcsúval együtt a Viharkapunál vár.']:['A Viharkürtöt túl veszélyesnek tartotta magánál hordani, ezért elrejtette.','A nevét nem mondta meg. Igaz, a vándor sem a magáét.'],
     dl:()=>[['Itt láttad utoljára',lehel()?'Viharkapu':'Törött Korsó fogadó']]},
   {id:'inn',n:()=>'A fogadós',k:()=>'A Törött Korsó gazdája',
     d:()=>'Az út menti fogadó gazdája. Sok vándort látott már elindulni, és jól tudja, mi jár odakint éjszaka.',
-    f:()=>['Szerinte józan ember ilyen éjjel ki sem dugja az orrát.','A pultja mögül még senki nem látta kijönni.'],
+    f:()=>['Szerinte józan ember éjjel ki sem dugja az orrát.','A pultja mögül még senki nem látta kijönni.'],
     dl:()=>[['Itt láttad utoljára','Törött Korsó fogadó']]},
   {id:'fire',n:()=>'Bulcsú Zsarát',k:()=>'A tűz papja',
-    d:()=>'Lehel hozta magával a Viharkapuhoz. Ő is megpróbálta elhozni az ereklyét a saját őrzőjétől, de a Parázsszív kiégett a kezéből, és a Hamubánya mélyére zuhant.',
-    f:()=>['A keze azóta be van kötve, a füstölője kialudt.','Tőle kaptad a Parázsmedált. Megremeg, ahol a Parázsszív járt, és ott a legerősebben, ahol most van.'],
+    d:()=>'Lehel hozta magával a Viharkapuhoz. Ő is megpróbálta elhozni az ereklyét a saját őrzőjétől, de a Parázsszív megégette. Elejtette, és a Hamubánya mélyére zuhant.',
+    f:()=>['A keze azóta be van kötve.','Tőle kaptad a Parázsmedált. Megremeg, ahol a Parázsszív járt.'],
     dl:()=>[['Itt láttad utoljára','Viharkapu']]},
   {id:'mage',n:()=>'Az Árnymágus',k:()=>'Esküszegő',
     d:()=>'Megszegte az esküjét, és négy darabra törte az Ősforrást. Az erejét négy ereklyébe zárta: szél, tűz, jég és villám.',
     f:()=>['Hogy miért tette, arról a pap nem beszélt.','Senki nem látta, aki le tudná írni.'],
     dl:()=>[['Itt láttad utoljára','Még soha']]}];
 const CH=Object.fromEntries(CHARS.map(c=>[c.id,c])),knows=id=>dev||id==='hero'||(id==='fire'?lehel():!!PR.st.intro);
-let btab=0,csel='hero',cfaces=null,csc=null;
+let btab=0,csel='hero',isel='horn',cfaces=null,ifaces=null,csc=null;
+const medalPic=(x,y)=>{pl('#060d10',x-6,y-13,x,y-5,1.500);pl('#060d10',x+6,y-13,x,y-5,1.500);pl('#8d7440',x-6,y-13,x,y-5,.5);pl('#8d7440',x+6,y-13,x,y-5,.5);disc('#060d10',x,y+2,8.500);disc('#b98f45',x,y+2,7.500);disc('#5a3a1c',x,y+2,5.500);disc('#ff9a5c',x,y+2,3.800);disc('#ffd9a0',x-.5,y+1.500,1.800);arcP('#f0c869',x,y+2,6.500,3.600,5.200,.5)};
+const ITEMS=[
+  {id:'horn',n:'Viharkürt',k:'A szél ereklyéje',has:()=>P.relic||!!PR.st.done.p1,
+    d:()=>lehel()?'A Viharőr eszköze volt, ezzel hívta a vihart. Amikor az Ősforrás összetört, a szél ereje ebbe zárult. A Viharőr maga bízta Lehelre, amíg még tudta, ki ő.':'A szél őre valaha ezzel hívta a vihart. A szélpap hozta el tőle, és a Szélfútta romok közé rejtette.',
+    f:()=>[by('[s]','Jobb egérgomb vagy K','B gomb')+': erőlökés. Ellenfelet, ládát, lövedéket is ellök.','A manád magától visszatölt. Az erőt nem tartod magadban, csak átengeded.'],dl:[['Itt találtad','Szélfútta romok']]},
+  {id:'scroll',n:'A Szél szent tekercse',k:'A régi papok írása',has:()=>!!PR.st.scroll.wind,
+    d:()=>'A Süvítő szurdok rejtett szentélyében hevert. Ez áll rajta: „A kulcs megtalálásához meditálj a csend fennsíkján.”',
+    f:()=>['Tartsd nyomva 3 másodpercig: '+by('[j]','Szóköz','A')],dl:[['Itt találtad','Süvítő szurdok']]},
+  {id:'key',n:'A Viharkapu kulcsa',k:'A Tűz Birodalmába vezető kapu kulcsa',has:()=>!!PR.st.key.wind,
+    d:()=>'Hideg, könnyű, és halkan zúg a kezedben. Az ősök a Csendre bízták.',
+    f:()=>['A Viharkapunál, a kulcslyukas sziklánál használd.'],dl:[['Itt találtad','Viharkapu, a csend fennsíkja']]},
+  {id:'medal',n:'Parázsmedál',k:'A tűzpap ajándéka',has:()=>lehel(),
+    d:()=>'Bulcsú Zsarát adta a Viharkapunál, azóta a nyakadban lóg.',
+    f:()=>['Megremeg, ahol a Parázsszív járt. Kövesd vele a nyomait.','A Hamubányában veszed majd hasznát.'],dl:[['Tőle kaptad','Bulcsú Zsarát']]}],IT=Object.fromEntries(ITEMS.map(q=>[q.id,q])),owns=id=>dev||IT[id].has();
+function itemPic(id,t,c,W,H,Z,bg){ // a thing on its own, slowly bobbing
+  const main=G,tm=time;G=c;time=t;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;
+  if(bg){const g=c.createRadialGradient(W/2,H/2,10,W/2,H/2,W*.6);g.addColorStop(0,'#24484c');g.addColorStop(1,'#0b151a');c.fillStyle=g;c.fillRect(0,0,W,H)}else c.clearRect(0,0,W,H);
+  if(bg&&!owns(id)){sil??=off(380,280);const q=sil.getContext('2d');q.setTransform(1,0,0,1,0,0);q.clearRect(0,0,380,280);itemPic(id,t,q,W,H,Z,false);q.setTransform(1,0,0,1,0,0);q.globalCompositeOperation='source-in';q.fillStyle='#060d10';q.fillRect(0,0,W,H);q.globalCompositeOperation='source-over';G=c;c.setTransform(1,0,0,1,0,0);c.drawImage(sil,0,0);G=main;time=tm;return}
+  const y=bg?Math.sin(t*1.600)*1.500:0;c.setTransform(Z,0,0,Z,W/2,H/2);
+  if(bg)glowS(id==='horn'||id==='scroll'||id==='key'?'go':'re',0,y,20+Math.sin(t*3)*1.500,.75);
+  if(id==='horn'){c.setTransform(1,0,0,1,0,0);const k=Z/3.400,w=HORNL.width*k,h=HORNL.height*k;c.drawImage(HORNL,Math.round(W/2-w/2),Math.round(H/2-h/2+y*Z),w,h)}
+  else if(id==='scroll')scrollPic(0,y);else if(id==='key')keyPic(0,y+2);else medalPic(0,y+2);
+  G=main;time=tm;
+}
 function charPic(id,t,c,W,H,Z,bg){ // the same frame as the beasts get
   const main=G,tm=time;G=c;time=t;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;
   if(bg){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c4a50');g.addColorStop(.8,'#8fb39a');c.fillStyle=g;c.fillRect(0,0,W,H);c.setTransform(2,0,0,2,0,0);if(layers){put(layers[2].o,-250,-94);put(layers[3].o,-150+Math.sin(t*.1)*8,-112)}c.setTransform(1,0,0,1,0,0);c.fillStyle='#0b151a';c.fillRect(0,H-22,W,22);c.fillStyle='#5d9468';c.fillRect(0,H-24,W,4)}else c.clearRect(0,0,W,H);
@@ -1843,7 +2022,7 @@ function charPic(id,t,c,W,H,Z,bg){ // the same frame as the beasts get
     if(!csc||!bg){csc=Array.from({length:9},(_,i)=>({x:h.x+7-i*3.500,y:h.y+12+i*3.500,px:h.x+7-i*3.500,py:h.y+12+i*3.500}))}
     P=h;scarf=csc;if(bg)scarfStep(1/60,.25);drawHero();P=Pk;scarf=sk}
   else if(id==='priest')person(0,0,-1,{k:'priest'});
-  else if(id==='inn')person(0,0,1,{k:'inn'});
+  else if(id==='inn'){person(0,-5,1,{k:'inn'});rc('#0a0a0c',-25,-13.500,50,13.500);rc('#5e4030',-24,-12.500,48,12.500);for(let i=0;i<6;i++)rc('#4a3024',-24+i*9,-10,.5,10);rc('#9a6e46',-26,-14,52,2.500);rc('#0a0a0c',12,-19.500,5,5.500);rc('#b98f45',12.500,-19,4,4.500);rc('#f3f0d8',12.500,-20,4,1)}
   else if(id==='fire')person(0,0,-1,{k:'fire'});
   else{const b=Math.sin(t*1.300)*.5,w=Math.sin(t*2.300),w2=Math.sin(t*3.100+1),K=bg?'#0d0b16':'#3d3660',R=bg?'#3a3358':'#6a629a',Y=-b;
     pg(K,5,Y-25,15+w,Y-17,12.500+w,Y-13.500,19+w2*1.500,Y-7,13+w2,Y-7.500,16+w2,-1,11,-3,8,0,5,0); // the cape, torn and blowing
@@ -1858,7 +2037,15 @@ function charPic(id,t,c,W,H,Z,bg){ // the same frame as the beasts get
   G=main;time=tm;
 }
 function drawBook(){
-  $('bt0').classList.toggle('sel',!btab);$('bt1').classList.toggle('sel',!!btab);
+  $('bt0').classList.toggle('sel',!btab);$('bt1').classList.toggle('sel',btab===1);$('bt2').classList.toggle('sel',btab===2);$('bcv').style.objectPosition=btab===2?'50% 50%':'';
+  if(btab===2){
+    if(!ifaces){ifaces={};for(const q of ITEMS){const o=off(96,96);itemPic(q.id,.1,o.getContext('2d'),96,96,q.id==='horn'?3.400:3.600,false);ifaces[q.id]=o.toDataURL()}}
+    const q=IT[isel],m=owns(q.id);
+    $('blist').innerHTML=ITEMS.map(c=>`<button data-i="${c.id}" class="${c.id===isel?'sel':''}${owns(c.id)?'':' un'}" aria-label="${owns(c.id)?c.n:'Ismeretlen tárgy'}"><img alt="" src="${ifaces[c.id]}"><span>${owns(c.id)?c.n:'???'}</span></button>`).join('');
+    for(const b of $('blist').children)b.onclick=()=>{isel=b.dataset.i;drawBook()};
+    $('btx').innerHTML=!m?'<h3>Ismeretlen tárgy</h3><p>Még nincs nálad.</p>':
+      `<em>${q.k}</em><h3>${q.n}</h3><p>${q.d()}</p><h4>Amit tudni érdemes</h4><ul>${q.f().map(t=>`<li>${ico(t)}</li>`).join('')}</ul><dl>${q.dl.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+    return}
   if(!btab){
     if(!cfaces){cfaces={};for(const q of CHARS){const o=off(96,96);charPic(q.id,.1,o.getContext('2d'),96,96,q.id==='hero'?3.400:2.600,false);cfaces[q.id]=o.toDataURL()}}
     const q=CH[csel],m=knows(q.id);
@@ -1877,11 +2064,11 @@ function drawBook(){
     (known?`<div class="wk">${f.weak.map(([s])=>`<span><img alt="" src="${thumbs[s]}">${SKN[s].n}</span>`).join('')}</div><p class="k">Ezek a találatok másfélszer akkorát sebeznek rajta.</p>`:'<p class="k">Győzd le egyszer, és kiderül a gyengéje.</p>')+
     `<dl><div><dt>Fő lakhelye</dt><dd>${NODES[f.home].n}</dd></div><div><dt>Legyőzve</dt><dd>${k}</dd></div></dl>`;
 }
-function bookTab(t){btab=t?1:0;$('bpage').scrollTop=0;$('blist').scrollTop=0;drawBook()}
-function openBook(t){if(t===0||t===1)btab=t;$('book').hidden=false;$('bbd').scrollTop=0;drawBook()}
+function bookTab(t){btab=((t|0)%3+3)%3;$('bpage').scrollTop=0;$('blist').scrollTop=0;drawBook()}
+function openBook(t){if(t===0||t===1||t===2)btab=t;$('book').hidden=false;$('bbd').scrollTop=0;drawBook()}
 function closeBook(){$('book').hidden=true;if(!$('ov').hidden)($('pbook')||$('tbook'))?.focus({preventScroll:true})}
-function walkBook(d){if(btab){const i=FOES.findIndex(f=>f.id===bsel);bsel=FOES[(i+d+FOES.length)%FOES.length].id}else{const i=CHARS.findIndex(c=>c.id===csel);csel=CHARS[(i+d+CHARS.length)%CHARS.length].id}$('bpage').scrollTop=0;drawBook();$('blist').querySelector('.sel')?.scrollIntoView({block:'nearest',inline:'nearest'})}
-$('bt0').onclick=()=>{sfx.move();bookTab(0)};$('bt1').onclick=()=>{sfx.move();bookTab(1)};
+function walkBook(d){if(btab===2){const i=ITEMS.findIndex(c=>c.id===isel);isel=ITEMS[(i+d+ITEMS.length)%ITEMS.length].id}else if(btab){const i=FOES.findIndex(f=>f.id===bsel);bsel=FOES[(i+d+FOES.length)%FOES.length].id}else{const i=CHARS.findIndex(c=>c.id===csel);csel=CHARS[(i+d+CHARS.length)%CHARS.length].id}$('bpage').scrollTop=0;drawBook();$('blist').querySelector('.sel')?.scrollIntoView({block:'nearest',inline:'nearest'})}
+$('bt0').onclick=()=>{sfx.move();bookTab(0)};$('bt1').onclick=()=>{sfx.move();bookTab(1)};$('bt2').onclick=()=>{sfx.move();bookTab(2)};
 $('bx').onclick=closeBook;
 
 /* ---------- world map ---------- */
@@ -1950,7 +2137,7 @@ function mapInfo(){
   const n=NODES[mapSel],s=nodeSt(mapSel),R=n.r>=0?REALM[n.r]:null,cont=mapSel===lvN&&!!(inLevel||P.cp);
   $('mrealm').textContent=R?R.n:'Szélbirodalom';$('mrealm').style.color=R?R.c:'#c9f7ee';$('mname').textContent=n.n;
   const prev=NODES[mapSel-1];
-  $('minfo').textContent=s==='home'?'Innen indult az utad.':s==='soon'?'Az út már nyitva áll, de ez a pálya még készül.':s==='locked'&&mapSel===5&&isDone(4)?(PR.st.scroll.wind?'Zárva. A Szélkulcs a Viharkapu végén, az oltáron vár.':'Zárva. Nincs meg a Szél szent tekercse, nélküle a kulcs láthatatlan. A Süvítő szurdokban keresd.'):s==='locked'?(n.r>0&&NODES[mapSel-1].r!==n.r?`Lezárva. Előbb a ${REALM[prev.r].n==='Az Ősforrás szíve'?'korábbi birodalmat':REALM[prev.r].n.toLowerCase().replace('birodalom','birodalmat')} kell bejárnod.`:`Lezárva. Előbb ezt teljesítsd: ${prev.n}.`):
+  $('minfo').textContent=s==='home'?'Innen indult az utad.':s==='soon'?'Az út már nyitva áll, de ez a pálya még készül.':s==='locked'&&mapSel===5&&isDone(4)?(PR.st.key.wind?'Zárva. A Viharkapu kulcsa már nálad van, a kapunál használd.':PR.st.scroll.wind?'Zárva. A Viharkapu kulcsát a tekercs szerint kell megkeresni.':'Zárva. Nincs meg a Szél szent tekercse, nélküle a kulcs nem található meg. A Süvítő szurdokban keresd.'):s==='locked'?(n.r>0&&NODES[mapSel-1].r!==n.r?`Lezárva. Előbb a ${REALM[prev.r].n==='Az Ősforrás szíve'?'korábbi birodalmat':REALM[prev.r].n.toLowerCase().replace('birodalom','birodalmat')} kell bejárnod.`:`Lezárva. Előbb ezt teljesítsd: ${prev.n}.`):
     (s==='done'?'Teljesítve. ':'')+(bests[mapSel]&&mapSel<=BUILT?`Legjobb idő: ${mmss(bests[mapSel].t)}. `:'')+(cont?'':LINFO[mapSel]||'');
   $('mrel').innerHTML=mapSel<=5?[['Kürt',PR.st.done.p1],['Tekercs',PR.st.scroll.wind],['Kulcs',PR.st.key.wind]].map(([t,h])=>`<span class="${h?'has':''}">${h?'◆':'◇'} ${t}</span>`).join(''):'';
   $('mgo').hidden=!(s==='open'||s==='done');$('mgo').textContent=cont?'Folytatás':s==='done'?'Újrajátszás':'Indulás';$('mnew').hidden=!cont||$('mgo').hidden;
@@ -2023,17 +2210,17 @@ const SAY=[
   {act:'enter',t:1.900},
   ['Szélpap','Emberek! Hallgassatok meg! Nincs sok időnk.'],
   ['Szélpap','Az Árnymágus megszegte az esküjét, és négy darabra törte az Ősforrást. Szél, tűz, jég és villám: az erejét négy ereklyébe zárta.'],
-  ['Szélpap','Ennyi erőt egyetlen őrző sem bír el, mind megromlottak. Ha senki nem gyűjti össze az ereklyéket, örökre felborul a világ rendje.'],
-  ['Fogadós','Szörnyek járnak odakint, atyám. Józan ember ma éjjel ki sem dugja az orrát.'],
+  ['Szélpap','Ennyi erőt egyetlen őrző sem bír el, az ereklyék mindet megrontották. Ha senki nem gyűjti össze az ereklyéket, örökre felborul a világ rendje.'],
+  ['Fogadós','Mindenféle rémség jár kint, atyám. Józan ember ki sem dugja az orrát éjjel.'],
   ['Szélpap','Hát nincs itt egyetlen harcos vagy vándor, aki vállalná ezt a bátor feladatot?'],
   {act:'hush',t:1.300},
   {act:'rise',t:2.400},
   ['Vándor','Én vállalom.'],
-  ['Szélpap','Te? Még a nevedet sem tudom.'],
-  ['Vándor','Ráérsz megkérdezni, ha visszajöttem. Merre induljak?'],
-  ['Szélpap','Az első ereklye a Viharkürt. Én loptam el a Viharőrtől, de magamnál tartani nem mertem.'],
-  ['Szélpap','A Szélfútta romok között, innen északkeletre találsz egy romos templomot. Ott rejtettem el. De siess, mert a goblinvezér pribékjei már keresik!'],
-  ['Szélpap','De vigyázz! A birodalom kapuját maga a Viharőr állja el, és vissza akarja kapni, ami az övé. A Süvítő szurdokban pedig figyeld a füvet: ahol szembenéz a széllel, ott a régiek elrejtettek valamit.'],
+  ['Szélpap','Mondd hát meg a nevedet, vándor, hadd foglaljam imába.'],
+  ['Vándor','Nem imára van itt szükség, atyám, hanem útmutatásra. Merre induljak?'],
+  ['Szélpap','A Szél Birodalmának ereklyéje a Viharkürt. Magamnál tartani túl veszélyes lenne, ezért elrejtettem.'],
+  ['Szélpap','A Szélfútta romok között, innen északkeletre találsz egy romos templomot. Ott találod. De siess, mert a goblinvezér pribékjei már keresik!'],
+  ['Szélpap','Vigyázz! A birodalom kapuját maga a Viharőr állja el, és vissza akarja kapni, ami az övé. A Süvítő szurdoknál keresd a kőtáblát, ott a régiek elrejtettek valamit.'],
   {go:1},
   {act:'leave',t:2.600}];
 function startIntro(){
@@ -2047,7 +2234,7 @@ function nextLine(force){
   if(!force){if(!s||s.act)return;if(s.go)return;if(intro.ch<s[1].length){intro.ch=s[1].length;showLine();return}}
   intro.i++;intro.t=0;intro.ch=0;intro.k=0;const n=line();if(!n){endIntro();return}
   $('dgo').hidden=!n.go;$('dlg').classList.toggle('quiet',!!n.act);$('dmore').hidden=true;
-  if(n.act==='door'){sfx.boom();sfx.gate();intro.flash=1}if(n.act==='leave')sfx.gate();
+  if(n.act==='door'){sfx.creak();intro.flash=1}
   if(n.go){$('dwho').textContent=who('Szélpap');$('dtx').textContent='Járj szerencsével, vándor.';$('dgo').focus({preventScroll:true})}else if(!n.act)showLine();
 }
 function showLine(){const s=line();$('dwho').textContent=who(s[0]);$('dwho').hidden=!s[0];$('dtx').textContent=s[1].slice(0,Math.floor(intro.ch));$('dmore').hidden=intro.ch<s[1].length}
@@ -2056,7 +2243,11 @@ $('dgo').onclick=()=>nextLine(true);$('dskip').onclick=()=>talk?talkEnd():endInt
 function upIntro(d){
   const I=intro,s=line();if(!s)return;I.t+=d;I.flash=Math.max(0,I.flash-d*2.200);
   if(Array.isArray(s)){if(I.ch<s[1].length){const a=Math.floor(I.ch);I.ch=Math.min(s[1].length,I.ch+d*42);if(Math.floor(I.ch/3)!==Math.floor(a/3)&&s[0])sfx.blip(s[0]);showLine()}}
-  else if(s.act){I.k=clamp(I.t/s.t,0,1);if(I.t>=s.t)nextLine(true)}
+  else if(s.act){const k0=I.k||0;I.k=clamp(I.t/s.t,0,1);
+    const a=s.act,walks=a==='enter'?I.k<.97:a==='rise'?I.k>.36&&I.k<.99:a==='leave'&&I.k<.87; // someone is crossing the floorboards
+    if(walks){I.sp=(I.sp||0)-d;if(I.sp<=0){sfx.step(a==='enter'?1.2:1);I.sp=a==='enter'?.39:.3}}else I.sp=0;
+    if(a==='leave'&&k0<.72&&I.k>=.72)sfx.creak();
+    if(I.t>=s.t)nextLine(true)}
 }
 function person(x,y,d,o){ // the priests and the innkeeper share one simple figure
   const b=o.walk?Math.abs(Math.sin(time*8))*.8:Math.sin(time*2+x)*.3,Y=y-b;G.save();G.translate(sn(x),0);G.scale(d,1);
@@ -2065,9 +2256,9 @@ function person(x,y,d,o){ // the priests and the innkeeper share one simple figu
     rc(c[3],-4,Y-11.500,9,1.500);pg(c[3],1,Y-11,3,Y-11,3.500,Y-2,1.500,Y-2);
     disc('#0a171c',.5,Y-24,5.500);disc(c[4],0,Y-24,4.800);pg(c[4],-5,Y-22,-7,Y-27,0,Y-29);rc('#d9a880',1,Y-26,4,4);rc('#0a171c',3,Y-25,1,1);
     if(F){rc(c[5],1,Y-23,4.500,2);rc(c[5],1.500,Y-21,3,1);
-      const up=o.talk?Math.sin(time*5)*1.200:0,sw=Math.sin(time*1.700)*1.200;pl('#0a171c',3,Y-17,8,Y-15+up,3.500);pl('#4d4947',3,Y-17,8,Y-15+up,2.500);rc('#e6dcc4',6.500,Y-16.500+up,3,3);rc('#b9ad90',6.500,Y-15.500+up,3,.5);
-      pl('#2b2422',8,Y-13.500+up,8+sw,Y-7+up,.5);rc('#0a171c',5.500+sw,Y-7.500+up,5,4.500);rc('#6b5236',6+sw,Y-7+up,4,3.500);rc('#8f7146',6+sw,Y-7+up,4,1);rc('#1a1412',7+sw,Y-5.500+up,2,1);
-      for(let i=0;i<3;i++){const k=(time*.35+i/3)%1;G.globalAlpha=(1-k)*.5;rc('#aab3af',8+sw+Math.sin(time*2+i*2)*1.500*k,Y-9+up-k*9,1,1)}G.globalAlpha=1}
+      const up=o.give?-4*o.give:o.talk?Math.sin(time*5)*1.200:0,sw=Math.sin(time*1.700)*1.200;pl('#0a171c',3,Y-17,8,Y-15+up,3.500);pl('#4d4947',3,Y-17,8,Y-15+up,2.500);rc('#e6dcc4',6.500,Y-16.500+up,3,3);rc('#b9ad90',6.500,Y-15.500+up,3,.5);
+      if(!o.empty&&!o.give){pl('#2b2422',8,Y-13.500+up,8+sw,Y-7+up,.5);rc('#0a171c',5.500+sw,Y-7.500+up,5,4.500);rc('#6b5236',6+sw,Y-7+up,4,3.500);rc('#8f7146',6+sw,Y-7+up,4,1);rc('#1a1412',7+sw,Y-5.500+up,2,1);
+      for(let i=0;i<3;i++){const k=(time*.35+i/3)%1;G.globalAlpha=(1-k)*.5;rc('#aab3af',8+sw+Math.sin(time*2+i*2)*1.500*k,Y-9+up-k*9,1,1)}G.globalAlpha=1}}
     else{pg(c[5],.5,Y-22.500,5.500,Y-22.500,4.500,Y-15,2,Y-14);
       const up=o.talk?Math.sin(time*5)*1.500:0;pl('#0a171c',9,y,9,Y-31+up,2.500);pl('#8a6a44',9,y,9,Y-30+up,1.500);arcP('#e0cd92',9,Y-33+up,3,.6,5.600,1);rc('#c9f7ee',8,Y-34+up,2,2);pl('#8fa9a3',3,Y-17,8.500,Y-17+up,2.500);rc('#d9a880',8,Y-18+up,2,2)}
   }else{
@@ -2182,7 +2373,7 @@ function menuKey(k){
     if(dir){walkTree(dx,dy);sfx.move()}else if(k==='L1'||k==='R1'){goTab(tab+(k==='R1'?1:-1));sfx.move()}else if(k==='ok'){sfx.pick();openPop()}else if(k==='y'){if(!$('treset').hidden)$('treset').click()}else if(k==='back'||k==='vw'||k==='st'){sfx.back();closeTree()}
   }else if(!$('book').hidden){
     const port=root.classList.contains('port')&&!turned,go=port?dx:dy,sc=port?dy:dx;
-    if(go){walkBook(go);sfx.move()}else if(sc)bookScroll(sc*90);else if(k==='L1'||k==='R1'){bookTab(k==='R1'?1:0);sfx.move()}else if(k==='back'||k==='st'||k==='y'){sfx.back();closeBook()}
+    if(go){walkBook(go);sfx.move()}else if(sc)bookScroll(sc*90);else if(k==='L1'||k==='R1'){bookTab(btab+(k==='R1'?1:2));sfx.move()}else if(k==='back'||k==='st'||k==='y'){sfx.back();closeBook()}
   }else if(state==='dying'||state==='gate'){if(k==='ok'||k==='st')skipFilm()
   }else if(state==='talk'){if(k==='ok')talkNext();else if(k==='st')talkEnd()
   }else if(state==='intro'){if(k==='ok'){if(line()?.go)nextLine(true);else nextLine()}else if(k==='st')endIntro()
@@ -2297,7 +2488,7 @@ function frame(now){
   if(state==='play'){acc+=d;while(acc>=DT&&state==='play'){acc-=DT;step(DT)}}else time+=d;
   if(show){if(show.t>show.k.len)show=newDemo(show.k);runDemo(show,d)}
   if(!$('tree').hidden)return;
-  if(!$('book').hidden){bt+=d;if(btab)foePic(bsel,bt,bctx,380,280,bsel==='boss'?4:bsel==='chief'?6:8,true);else charPic(csel,bt,bctx,380,280,5,true);return}
+  if(!$('book').hidden){bt+=d;if(btab===2)itemPic(isel,bt,bctx,380,280,isel==='horn'?5.500:isel==='key'?6:7,true);else if(btab)foePic(bsel,bt,bctx,380,280,bsel==='boss'?4:bsel==='chief'?6:8,true);else charPic(csel,bt,bctx,380,280,5,true);return}
   if(state==='map'){drawMap(d);return}
   if(state==='intro'){upIntro(d);if(intro)drawIntro();return}
   if(state==='dying'||state==='gate')upCine(d);
@@ -2316,7 +2507,7 @@ requestAnimationFrame(frame);openCloud();
 let bouncing=false;
 async function bounce(sec,f){const kp=[AC,master,fxG,musG,musLP,verb,noiseBuf,song,songId],W=window.AudioContext,oc=new OfflineAudioContext(2,44100*sec,44100);let b;try{window.AudioContext=function(){return oc};AC=null;song=null;audio();bouncing=true;f(oc);b=oc.startRendering()}finally{window.AudioContext=W;bouncing=false;[AC,master,fxG,musG,musLP,verb,noiseBuf,song,songId]=kp}return (await b)}
 const bounceSong=(id,sec,h)=>bounce(sec,()=>{songId='';playSong(id);song.hot.gain.value=h;const q=60/song.s.bpm/4;for(let i=0;.05+i*q<sec;i++)beat(song,i,.05+i*q,q)});
-window.__game={get easy(){return easy},set easy(v){easy=v},mapWays,get intro(){return intro},drawIntro,bounce,bounceSong,chordOf,beat,SONGS,DIE,BODY,hitS,sfx,setVol,menuKey,mapStep,settings,get song(){return song&&[songId,song.step,heat]},get AC(){return AC},get mode(){return mode},setLv(n,x){lvN=n;restart();inLevel=true;if(x!=null){P.x=x*T}},get lvN(){return lvN},get lifts(){return lifts},get mills(){return mills},get shrine(){return shrine},get bolts(){return bolts},get cps(){return cps},grab,give,step1:()=>step(DT),mapa:()=>map,die,gateFilm,win,openMap,openBook,startIntro,nextLine,pickNode,showTitle,mapState:()=>[walker.i,mapSel,nodeSt(1),nodeSt(2)],get cine(){return cine},get introI(){return intro&&intro.i},items_:()=>items,film(id,ts){const o=newDemo(SKN[id]),out=[];let t=0;for(const q of ts){runDemo(o,q-t);t=q;out.push([tcv.toDataURL(),o.w.ents.map(e=>+e.hp.toFixed(1)),o.w.P.lives,Math.round(o.w.P.mana)])}return out},PR,has,lvl,points,addXP,openTree,setDev(v){dev=v},SKILLS,get pops(){return pops},get runXP(){return runXP},K,down,step:(n=1)=>{for(let i=0;i<n&&state==='play';i++)step(DT)},get P(){return P},get boss(){return boss},get ents(){return ents},get crates(){return crates},get gust(){return gust},get shots(){return shots},get gates(){return gates},get items(){return items},get state(){return state},freeze(){state='frozen'},thaw(){state='play'},cam:()=>{for(let i=0;i<200;i++)camera(.05)}};
+window.__game={get palace(){return palace},get vk(){return vk},get npc(){return npc},get talk(){return talk},get warp(){return warp},get hush(){return [song?+song.out.gain.value.toFixed(3):null,ambG?+ambG.gain.value.toFixed(4):null]},get easy(){return easy},set easy(v){easy=v},mapWays,get intro(){return intro},drawIntro,bounce,bounceSong,chordOf,beat,SONGS,DIE,BODY,hitS,sfx,setVol,menuKey,mapStep,settings,get song(){return song&&[songId,song.step,heat]},get AC(){return AC},get mode(){return mode},setLv(n,x){lvN=n;restart();inLevel=true;if(x!=null){P.x=x*T}},get lvN(){return lvN},get lifts(){return lifts},get mills(){return mills},get shrine(){return shrine},get bolts(){return bolts},get cps(){return cps},grab,give,step1:()=>step(DT),mapa:()=>map,die,gateFilm,win,openMap,openBook,startIntro,nextLine,pickNode,showTitle,mapState:()=>[walker.i,mapSel,nodeSt(1),nodeSt(2)],get cine(){return cine},get introI(){return intro&&intro.i},items_:()=>items,film(id,ts){const o=newDemo(SKN[id]),out=[];let t=0;for(const q of ts){runDemo(o,q-t);t=q;out.push([tcv.toDataURL(),o.w.ents.map(e=>+e.hp.toFixed(1)),o.w.P.lives,Math.round(o.w.P.mana)])}return out},PR,has,lvl,points,addXP,openTree,setDev(v){dev=v},SKILLS,get pops(){return pops},get runXP(){return runXP},K,down,step:(n=1)=>{for(let i=0;i<n&&state==='play';i++)step(DT)},get P(){return P},get boss(){return boss},get ents(){return ents},get crates(){return crates},get gust(){return gust},get shots(){return shots},get gates(){return gates},get items(){return items},get state(){return state},freeze(){state='frozen'},thaw(){state='play'},cam:()=>{for(let i=0;i<200;i++)camera(.05)}};
 }
 </script>
 </body>
