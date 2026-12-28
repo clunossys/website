@@ -1242,7 +1242,12 @@ function upScare(dt){ // he walks up, cuts with the scythe, sends crows, and whe
   if(p.vy>60&&p.y+p.h<b.y+22&&over(p,b)&&b.daze<=0&&b.gr&&!(p.dash>0)){b.daze=5;b.st='stun';b.t=.9;b.vx=0}
   bossTouch(b,p,b.st==='stun');
 }
-function bossParts(parts,X,Y,d,fl){for(const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1]])for(const q of parts)pg('#060d10',...q.slice(1).map((v,i)=>i%2?Y+v+oy:X+d*v+ox));for(const q of parts)pg(fl?'#fff4d6':q[0],...q.slice(1).map((v,i)=>i%2?Y+v:X+d*v))}
+let BPO=null,BPS=null;
+function bossParts(parts,X,Y,d,fl){ // painted once into a small canvas; the dark outline is that picture's own shape, set off by a pixel to each side
+  BPO??=off2(160,112);BPS??=off2(160,112);const main=G;G=BPO.getContext('2d');G.clearRect(0,0,160,112);
+  for(const q of parts)pg(fl?'#fff4d6':q[0],...q.slice(1).map((v,i)=>i%2?92+v:80+d*v));
+  const s=BPS.getContext('2d');s.globalCompositeOperation='source-over';s.clearRect(0,0,160,112);s.drawImage(BPO,0,0,160,112);s.globalCompositeOperation='source-in';s.fillStyle='#060d10';s.fillRect(0,0,160,112);
+  G=main;for(const [ox,oy] of [[1,0],[-1,0],[0,1],[0,-1]])put(BPS,X-80+ox,Y-92+oy);put(BPO,X-80,Y-92)}
 function bossStars(X,Y){for(let i=0;i<3;i++){const u=time*5+i*TAU/3;rc(PAL.y,X+Math.cos(u)*10,Y+Math.sin(u)*3,2,2)}}
 function drawHarpy(){
   const b=boss;if(b.dead)return;const X=Math.round((b.x+b.w/2)/2),Y=Math.round((b.y+b.h)/2),d=b.dir,st=b.st==='stun',sl=b.st==='sleep',dive=b.st==='dive'&&b.act,tele=((b.st==='dive'||b.st==='quill')&&!b.act)||(b.st==='cry'&&b.act<2),
@@ -1318,6 +1323,10 @@ function off2(w,h){const c=off(w*2,h*2);c.lw=w;c.lh=h;c.getContext('2d').scale(2
 const put=(o,x,y)=>G.drawImage(o,x,y,o.lw,o.lh);
 const rc=(c,x,y,w=1,h=1)=>{G.fillStyle=c;G.fillRect(sn(x),sn(y),w,h)};
 function pl(c,x0,y0,x1,y1,w=1){const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2));G.fillStyle=c;for(let i=0;i<=n;i++)G.fillRect(sn(x0+(x1-x0)*i/n-(w-1)/2),sn(y0+(y1-y0)*i/n-(w-1)/2),w,w)}
+function grassBlade(c,x0,y0,x1,y1){ // a thin line like pl(…,.5), but each column of it goes down as one stroke
+  const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2));G.fillStyle=c;let cx=null,a=0,b=0;
+  for(let i=0;i<=n;i++){const x=sn(x0+(x1-x0)*i/n+.25),y=sn(y0+(y1-y0)*i/n+.25);if(x===cx){a=Math.min(a,y);b=Math.max(b,y)}else{if(cx!==null)G.fillRect(cx,a,.5,b-a+.5);cx=x;a=b=y}}
+  G.fillRect(cx,a,.5,b-a+.5)}
 function pg(c,...p){ // scanline polygon, no smoothing
   G.fillStyle=c;let a=1e9,b=-1e9;for(let i=1;i<p.length;i+=2){a=Math.min(a,p[i]);b=Math.max(b,p[i])}
   for(let y=Math.floor(a*2)/2;y<b;y+=.5){const xs=[],yy=y+.25;for(let i=0;i<p.length;i+=2){const j=(i+2)%p.length,y0=p[i+1],y1=p[j+1];if((y0<=yy)!==(y1<=yy))xs.push(p[i]+(yy-y0)/(y1-y0)*(p[j]-p[i]))}
@@ -1759,7 +1768,13 @@ const bigPic=f=>{const o=off(84,72),m=G;G=o.getContext('2d');G.setTransform(3,0,
 const SKYS={1:[[0,'#0f2a33'],[.32,'#2f6a6e'],[.62,'#8fb39a'],[.8,'#e6d6a0'],[1,'#c9b585']],2:[[0,'#14233f'],[.32,'#3b5f86'],[.62,'#94b4b8'],[.8,'#e9d3c0'],[1,'#c6a596']],3:[[0,'#2b2340'],[.32,'#7a4f63'],[.62,'#d08f6c'],[.8,'#f3cf8a'],[1,'#d8a869']],4:[[0,'#0a101f'],[.32,'#1c2b45'],[.62,'#3e5a6b'],[.8,'#7f9592'],[1,'#6d7d78']]};
 function drawStorm(W,H,cx,A=1){ // rain and long streaks of wind over the storm gate
   if(calm)return;for(let i=0;i<11;i++){const sp=480+hash(i)*330,L=34+hash(i*4.100)*60,y=8+hash(i*5.300)*H*.72,x=((hash(i*9.100)*W*1.600-time*sp*.5-cx*.9)%(W+200)+W+200)%(W+200)-100;ctx.globalAlpha=(.07+.09*hash(i*2.300))*A;rc('#dfeaf0',x,y,L,.5);rc('#dfeaf0',x+L*.3,y+1.500,L*.5,.5)}ctx.globalAlpha=.5*A;for(let i=0;i<70;i++){const s=280+hash(i)*160,y=(hash(i*3.100)*H+time*s)%(H+20)-10,x=((hash(i*7.700)*W*1.300-time*70-cx*.9)%(W+20)+W+20)%(W+20)-10;rc(i%4?'#9fb8c8':'#dfeaf0',x,y,.5,6);rc('#7f9aac',x-1,y+6,.5,3)}ctx.globalAlpha=1}
+const DKEEP={arch:[80,96,40,90],col:[24,60,12,56],col2:[24,40,12,36],tall:[24,110,12,104],bmill:[100,120,50,112]},DPIC={}; // scenery that never changes is painted once and kept; a mill keeps one picture for each turn of its sails
 function drawDecor(d){
+  const z=DKEEP[d.k];if(!z)return drawDecor0(d);
+  const fr=d.k==='bmill'?(Math.floor((time*.7+d.x)/(TAU/64))%16+16)%16:0;let o=DPIC[d.k+fr];
+  if(!o){o=DPIC[d.k+fr]=off2(z[0],z[1]);const m=G;G=o.getContext('2d');drawDecor0({k:d.k,x:z[2]/16,y:z[3]/16,a0:fr*TAU/64});G=m}
+  put(o,Math.round(d.x*16)-z[2],d.y*16+(d.rise?Math.round(80*(1-ease(clamp(d.rise.t/1.300,0,1)))):0)-z[3])}
+function drawDecor0(d){
   const x=Math.round(d.x*16),y=d.y*16+(d.rise?Math.round(80*(1-ease(clamp(d.rise.t/1.300,0,1)))):0),A='#1c4042',Hh='#447370',Dd='#12292b';
   const col=(x,h,br)=>{rc(A,x-5,y-h,10,h);rc(Hh,x+2,y-h,2,h);rc(Dd,x-5,y-h,2,h);for(let j=y-h+8;j<y-4;j+=10)rc(Dd,x-5,j,10,1);rc(A,x-7,y-4,14,4);rc(Hh,x-7,y-4,14,1);
     if(br){rc(A,x-5,y-h-3,3,3);rc(A,x,y-h-5,3,5);rc(Hh,x+1,y-h-5,2,1)}else{rc(A,x-8,y-h-4,16,4);rc(Hh,x-8,y-h-4,16,1)}rc('#2f6148',x-5,y-h,3,5);rc('#2f6148',x-4,y-h+5,1,4)};
@@ -1780,7 +1795,7 @@ function drawDecor(d){
     rc(PAL.L,xl-3,y-2,xr-xl+6,2);rc('#0b151a',xl-3,y-3,xr-xl+6,1);for(const [cc,o] of [['#0b151a',1],[PAL.L,0]]){arcP(cc,xm,y-h*.4,7,0,TAU,1.500+o);arcP(cc,xm+1,y-h*.4,3.500,2.600,7.400,1+o)}
     pl('#0b151a',xm+22,y-4,xm+27,y-13,.5);pl('#0b151a',xm+27,y-13,xm+24,y-19,.5);rc('#2f6148',xr-30,y-6,9,3);rc('#2f6148',xr-27,y-3,3,3);G.restore()}
   if(d.k==='arch'){for(let i=0;i<8;i++)arcP(i<1?Hh:i>6?Dd:A,x,y-51,26-i,Math.PI,TAU-.6,2);col(x-22,48,0);col(x+22,48,0)}
-  if(d.k==='bmill'){pg('#12292b',x-13,y,x-8,y-62,x+8,y-62,x+13,y);pg(A,x-12,y,x-7,y-61,x+7,y-61,x+12,y);pg(Hh,x+5,y-61,x+7,y-61,x+12,y,x+9,y);pg(Dd,x-10,y-60,x,y-74,x+10,y-60);rc('#ffd97a',x-1.500,y-34,3,5);rc(Dd,x-3,y-12,6,12);const a0=Math.floor((time*.7+d.x)/(TAU/64))*(TAU/64);for(let i=0;i<4;i++){const a=a0+i*TAU/4,c=Math.cos(a),q=Math.sin(a),X=x,Y=y-62;pl(Dd,X,Y,X+c*40,Y+q*40,1.500);pg(Hh,X+c*8,Y+q*8,X+c*39,Y+q*39,X+c*37-q*8,Y+q*37+c*8,X+c*9-q*6,Y+q*9+c*6);for(let k=12;k<38;k+=6)pl(A,X+c*k,Y+q*k,X+c*k-q*7,Y+q*k+c*7,.5)}rc(PAL.k,x-2,y-64,4,4)}
+  if(d.k==='bmill'){pg('#12292b',x-13,y,x-8,y-62,x+8,y-62,x+13,y);pg(A,x-12,y,x-7,y-61,x+7,y-61,x+12,y);pg(Hh,x+5,y-61,x+7,y-61,x+12,y,x+9,y);pg(Dd,x-10,y-60,x,y-74,x+10,y-60);rc('#ffd97a',x-1.500,y-34,3,5);rc(Dd,x-3,y-12,6,12);const a0=d.a0??Math.floor((time*.7+d.x)/(TAU/64))*(TAU/64);for(let i=0;i<4;i++){const a=a0+i*TAU/4,c=Math.cos(a),q=Math.sin(a),X=x,Y=y-62;pl(Dd,X,Y,X+c*40,Y+q*40,1.500);pg(Hh,X+c*8,Y+q*8,X+c*39,Y+q*39,X+c*37-q*8,Y+q*37+c*8,X+c*9-q*6,Y+q*9+c*6);for(let k=12;k<38;k+=6)pl(A,X+c*k,Y+q*k,X+c*k-q*7,Y+q*k+c*7,.5)}rc(PAL.k,x-2,y-64,4,4)}
   if(d.k==='tablet'){rc(PAL.k,x-10,y-25,20,25);rc(PAL.t,x-9,y-24,18,24);rc(PAL.L,x-9,y-24,18,1);rc(PAL.L,x+8,y-24,1,24);rc(PAL.T,x-9,y-24,2,24);for(let i=0;i<4;i++)rc(PRglow(),x-6,y-20+i*4,[11,8,10,6][i],1);glowS('cy',x,y-14,12+Math.sin(time*3)*2,.45)}
   if(d.k==='altar'){rc(PAL.k,x-18,y-9,36,9);rc(PAL.k,x-9,y-29,18,22);rc(PAL.t,x-17,y-8,34,8);rc(PAL.L,x-17,y-8,34,1);rc(PAL.t,x-8,y-28,16,20);rc(PAL.T,x-8,y-28,4,20);rc(PAL.L,x-8,y-28,16,2);rc(PAL.y,x-2,y-20,4,4);rc(PAL.o,x-1,y-19,2,2)}
 }
@@ -1792,6 +1807,8 @@ function foeBar(e){ // a thin arch over the head that empties from the right
   for(let i=1;i<n;i++){const a=a0+2*A*i/n;G.fillStyle=i/n<=q&&q>0?(q>.5?'#8ed67a':q>.25?'#f0c869':'#ff5a3c'):'#4a2226';G.fillRect(sn(x+Math.cos(a)*R),sn(y+Math.sin(a)*R),1.500,1.500)}
   if(!demo)txt(e.lv,x-R*Math.sin(A)-4,y-R*Math.cos(A)+2.500,d>2?'#ff7a5c':d>0?'#f0c869':'#f3f0d8');
 }
+let EXPIC=null;
+function exitPic(){const o=off2(60,84),m=G,X=30,by=80;G=o.getContext('2d');for(const s of[-1,1]){rc(PAL.k,X+s*15-5,by-54,10,54);rc(PAL.t,X+s*15-4,by-53,8,53);rc(PAL.L,X+s*15+1,by-53,2,53);for(let j=by-46;j<by;j+=9)rc(PAL.T,X+s*15-4,j,8,1)}for(let r=11;r<20;r++)arcP(r===11||r===19?PAL.k:r>16?PAL.L:PAL.t,X-1,by-53,r,Math.PI,TAU,2);G=m;return o} // the plain gate at a level's end, painted once
 function drawActors(vis){
   for(const e of ents)if(vis(e.x)){drawE(e);if(e.fl<=0)eyes(e);foeBar(e)}
   if(vis(boss.x))drawBoss();
@@ -1829,13 +1846,13 @@ function draw(){
     if(i.k==='relic'){glowS('go',x,y,17+Math.sin(time*3)*1.5);put(HORN,sn(x)-10,sn(y)-8);for(let i=0;i<3;i++){const a=time*1.6+i*TAU/3;arcP('#c9f7ee',x,y+1,14+i,a,a+.7,.5)}}
     if(i.k==='scroll'){glowS('go',x,y,20+Math.sin(time*3)*2);scrollPic(x,y)}
     if(i.k==='key'){glowS('go',x,y,18+Math.sin(time*3)*2);keyPic(x,y-3)}
-    if(i.k==='exit'&&i.vk)drawVk();else if(i.k==='exit'){const by=240,X=Math.round(x);for(const s of[-1,1]){rc(PAL.k,X+s*15-5,by-54,10,54);rc(PAL.t,X+s*15-4,by-53,8,53);rc(PAL.L,X+s*15+1,by-53,2,53);for(let j=by-46;j<by;j+=9)rc(PAL.T,X+s*15-4,j,8,1)}for(let r=11;r<20;r++)arcP(r===11||r===19?PAL.k:r>16?PAL.L:PAL.t,X-1,by-53,r,Math.PI,TAU,2);
+    if(i.k==='exit'&&i.vk)drawVk();else if(i.k==='exit'){const by=240,X=Math.round(x);put(EXPIC??=exitPic(),X-30,by-80);
       if(boss.dead&&state!=='win'&&!(cine&&cine.shut))for(let j=0;j<62;j++)for(let k=0;k<20;k++){const v=Math.sin(k*.5+time*4+Math.sin(j*.2+time*3)*2)+Math.sin(j*.3-time*5);if(j>8||Math.abs(k-10)<j+2)rc(v>.7?'#ffffff':v>-.2?PAL.c:PAL.C,X-10+k,by-62+j)}}
   }
   for(let y=Math.max(0,y0);y<=y1;y++)for(let x=x0;x<=x1;x++){
     const yy=Math.min(y,LH-1),v=x>=0&&x<LW?at(x,yy):0;if(!v)continue;const X=x*16,Y=y*16,n=(x*7+yy*13+(x>>2))&3,up=yy>0&&y===yy?at(x,yy-1):y>yy?1:0;
     if(v===1){const deep=at(x,yy-1)===1&&at(x,yy-2)===1&&at(x-1,yy)===1&&at(x+1,yy)===1,cave=(lvN===1&&x>=97&&x<=111&&yy===4)||(yy<4),floor=up!==1&&indoor(x,yy);
-      put(TI[(up!==1?(floor?'fl':cave?'st':'top'):deep?'dk':'in')+n],X,Y-4);if(up!==1&&!cave&&!floor&&up!==4)for(let i=0;i<4;i++){const h=hash(x*5+i),gx=X+1+i*4+h*2,hh=2+h*4;pl(i%2?'#1a3a30':'#4f8a62',gx,Y,gx-(shrine&&!shrine.open&&!PR.st.scroll.wind&&yy===shrine.row&&x>=shrine.zone[0]&&x<=shrine.zone[1]?-1:1)*(1.2+Math.sin(time*2.2+gx*.06)*1.2+h)*.8,Y-hh,.5)}
+      put(TI[(up!==1?(floor?'fl':cave?'st':'top'):deep?'dk':'in')+n],X,Y-4);if(up!==1&&!cave&&!floor&&up!==4)for(let i=0;i<4;i++){const h=hash(x*5+i),gx=X+1+i*4+h*2,hh=2+h*4;grassBlade(i%2?'#1a3a30':'#4f8a62',gx,Y,gx-(shrine&&!shrine.open&&!PR.st.scroll.wind&&yy===shrine.row&&x>=shrine.zone[0]&&x<=shrine.zone[1]?-1:1)*(1.2+Math.sin(time*2.2+gx*.06)*1.2+h)*.8,Y-hh)}
       if(x>0&&at(x-1,yy)!==1){rc(PAL.k,X,Y+(up!==1?3:0),1,16)}if(x<LW-1&&at(x+1,yy)!==1){rc(PAL.k,X+15,Y+(up!==1?3:0),1,up!==1?13:16);rc('#5f8a84',X+15,Y+(up!==1?6:0),1,up!==1?10:16)}if(y<LH-1&&at(x,yy+1)!==1)rc(PAL.k,X,Y+15,16,1)}
     else if(v===5)drawTileX(v,X,Y,x,yy);
     else put(TI[v===2?'plat':v===3?'crk':'spk'],X,Y-4);
