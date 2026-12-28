@@ -214,14 +214,14 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, rnd=(a,b)=>a+Math.r
 const hash=n=>{const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)};
 const over=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 let touch=matchMedia('(pointer:coarse)').matches,mode=touch?'touch':'kb';
-const defKeys=()=>({l:['KeyA','ArrowLeft'],r:['KeyD','ArrowRight'],j:['Space','KeyW','ArrowUp'],a:['KeyJ','KeyX'],h:['KeyQ','KeyL'],s:['KeyE','KeyK'],D:['KeyR','ShiftLeft','ShiftRight']});
+const defKeys=()=>({l:['KeyA','ArrowLeft'],r:['KeyD','ArrowRight'],j:['Space','KeyW','ArrowUp'],a:['Mouse0','KeyJ','KeyX'],h:['Mouse2','KeyQ','KeyL'],s:['KeyE','KeyK'],D:['KeyR','ShiftLeft','ShiftRight']}); // Mouse0, Mouse2: the left and the right mouse button
 let BIND=defKeys(),KN={},KM={},capKey=null; // BIND: which keys do what; KN: what a key is called on this keyboard; KM: key -> action
-const keyName=c=>KN[c]||(c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num '+c.slice(6):({Space:'Szóköz',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',ShiftLeft:'Shift',ShiftRight:'jobb Shift',Enter:'Enter',Tab:'Tab',CapsLock:'Caps Lock',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`'})[c]||c);
-const kn=a=>BIND[a]?.length?keyName(BIND[a][0]):'(nincs gomb)';
+const keyName=c=>KN[c]||(c.startsWith('Mouse')?(['bal egér','középső egér','jobb egér'][+c.slice(5)]||(+c.slice(5)+1)+'. egérgomb'):c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?'Num '+c.slice(6):({Space:'Szóköz',ArrowLeft:'←',ArrowRight:'→',ArrowUp:'↑',ArrowDown:'↓',ShiftLeft:'Shift',ShiftRight:'jobb Shift',Enter:'Enter',Tab:'Tab',CapsLock:'Caps Lock',Comma:',',Period:'.',Slash:'/',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backslash:'\\',Minus:'-',Equal:'=',Backquote:'`'})[c]||c);
+const kn=(a,two)=>BIND[a]?.length?BIND[a].slice(0,two?2:1).map(keyName).join(' vagy '):'(nincs gomb)';
 function mapKeys(){KM={};for(const a in BIND)for(const c of BIND[a])KM[c]=a}
-function saveKeys(){mapKeys();try{localStorage.setItem('osforras.mix.keys',JSON.stringify({b:BIND,n:KN}))}catch{}}
-try{const d=JSON.parse(localStorage.getItem('osforras.mix.keys')||'null');if(d&&d.b){for(const a in BIND)if(Array.isArray(d.b[a]))BIND[a]=d.b[a].filter(c=>typeof c==='string').slice(0,3);KN=d.n&&typeof d.n==='object'?d.n:{}}}catch{}mapKeys();
-const by=(t,k,p)=>mode==='touch'?t:mode==='pad'?p:k.replace(/\{(\w)\}/g,(m,a)=>kn(a)); // {j} in a keyboard text = the key that jumps now
+function saveKeys(){mapKeys();try{localStorage.setItem('osforras.mix.keys',JSON.stringify({v:2,b:BIND,n:KN}))}catch{}}
+try{const d=JSON.parse(localStorage.getItem('osforras.mix.keys')||'null');if(d&&d.b){for(const a in BIND)if(Array.isArray(d.b[a]))BIND[a]=d.b[a].filter(c=>typeof c==='string').slice(0,3);KN=d.n&&typeof d.n==='object'?d.n:{};if(d.v!==2){if(!BIND.a.includes('Mouse0'))BIND.a=['Mouse0',...BIND.a].slice(0,3);if(!BIND.h.includes('Mouse2'))BIND.h=['Mouse2',...BIND.h].slice(0,3)}}}catch{}mapKeys(); // keys saved before the mouse could be set get the mouse buttons added
+const by=(t,k,p)=>mode==='touch'?t:mode==='pad'?p:k.replace(/\{(\w)(\+?)\}/g,(m,a,two,i)=>{const t=kn(a,two);return i?t:t[0].toUpperCase()+t.slice(1)}); // {j} in a keyboard text = the key that jumps now
 
 /* ---------- sound: one bus for effects, one for music ---------- */
 let AC=null,master,fxG,musG,musLP,verb,ambG=null,mute=false,noiseBuf,vol={mus:3,fx:4}; // volumes go 0..5
@@ -449,24 +449,24 @@ setInterval(()=>{if(!AC||document.hidden)return;if(AC.state!=='running'){try{AC.
 const SPEC={goblin:[24,30,2],crow:[30,18,2],bat:[24,18,1],skel:[24,44,4],spiky:[36,26,3],archer:[22,40,2]};
 /* ---------- progress: xp, levels and skills ---------- */
 const SKILLS=[ // br: tab, req: all needed first (any:1 = one is enough), base: always known, auto: the game teaches it
-  {id:'c1',br:0,cost:0,req:[],base:1,n:'Gyors csapás',d:'Gyors vágás a kardoddal. Két vágás váltja egymást, és minden kombó ebből indul.',i:()=>by('[a]','bal egérgomb vagy {a}','X'),len:1.6,shot:0.48,ev:[[.4,'a'],[.68,'a']],set:()=>dummy('goblin',44,2)},
-  {id:'c2',br:0,cost:0,req:[],auto:1,n:'Erős csapás',d:'Lassabb, de háromszor akkorát sebez. A pajzsot és a repedt falat is betöri.',i:()=>by('[h]','{h}, vagy nyomva tartott bal egérgomb','Y'),len:2.5,shot:0.82,ev:[[.4,'h'],[1.1,'>'],[1.38,'.'],[1.4,'h']],set:()=>dummy('skel',50,4,true)},
-  {id:'k1',br:0,cost:1,req:['c1'],n:'Háromcsapás',d:'A harmadik ütés messzire érő döfés, ami duplát sebez és hátralöki az ellenfelet.',i:()=>by('[a] [a] [a]','bal egér ×3','X, X, X'),len:1.9,shot:1.04,ev:[[.4,'a'],[.65,'a'],[.92,'a']],set:()=>dummy('skel',46,4)},
+  {id:'c1',br:0,cost:0,req:[],base:1,n:'Gyors csapás',d:'Gyors vágás a kardoddal. Két vágás váltja egymást, és minden kombó ebből indul.',i:()=>by('[a]','{a+}','X'),len:1.6,shot:0.48,ev:[[.4,'a'],[.68,'a']],set:()=>dummy('goblin',44,2)},
+  {id:'c2',br:0,cost:0,req:[],auto:1,n:'Erős csapás',d:'Lassabb, de háromszor akkorát sebez. A pajzsot és a repedt falat is betöri.',i:()=>by('[h]','{h+}, vagy nyomva tartott gyors csapás','Y'),len:2.5,shot:0.82,ev:[[.4,'h'],[1.1,'>'],[1.38,'.'],[1.4,'h']],set:()=>dummy('skel',50,4,true)},
+  {id:'k1',br:0,cost:1,req:['c1'],n:'Háromcsapás',d:'A harmadik ütés messzire érő döfés, ami duplát sebez és hátralöki az ellenfelet.',i:()=>by('[a] [a] [a]','{a} ×3','X, X, X'),len:1.9,shot:1.04,ev:[[.4,'a'],[.65,'a'],[.92,'a']],set:()=>dummy('skel',46,4)},
   {id:'k5',br:0,cost:2,req:['c1'],n:'Élezett penge',d:'Minden kardcsapásod másfélszer akkorát sebez.',i:()=>'állandó hatás',len:2,shot:.5,ev:[[.4,'a'],[.65,'a']],set:()=>{dummy('goblin',42,3)}},
-  {id:'k2',br:0,cost:1,req:['c1', 'c2'],n:'Felütés',d:'Két gyors csapás után az erős csapás a levegőbe dobja az ellenfelet. A pajzsot is betöri.',i:()=>by('[a] [a] [h]','bal egér ×2, majd {h}','X, X, Y'),len:2.3,shot:1.03,ev:[[.4,'a'],[.65,'a'],[.92,'h']],set:()=>dummy('goblin',40,7)},
-  {id:'k4',br:0,cost:2,req:['c1', 'j2'],n:'Légi tánc',d:'A levegőben bevitt találat fent tart, és másfélszer akkorát sebez a repülő ellenfélen.',i:()=>by('levegőben [a]','levegőben bal egér','levegőben X'),len:2.3,shot:0.84,ev:[[0.3,'j'],[0.55,'a'],[0.65,'>'],[0.73,'.'],[0.75,'a'],[0.85,'>'],[0.93,'.'],[0.95,'a'],[1.05,'>'],[1.13,'.'],[1.15,'a'],[1.25,'>'],[1.33,'.'],[1.35,'a']],set:()=>{dummy('bat',46,7);ents[0].y=P.y-64}},
+  {id:'k2',br:0,cost:1,req:['c1', 'c2'],n:'Felütés',d:'Két gyors csapás után az erős csapás a levegőbe dobja az ellenfelet. A pajzsot is betöri.',i:()=>by('[a] [a] [h]','{a} ×2, majd {h}','X, X, Y'),len:2.3,shot:1.03,ev:[[.4,'a'],[.65,'a'],[.92,'h']],set:()=>dummy('goblin',40,7)},
+  {id:'k4',br:0,cost:2,req:['c1', 'j2'],n:'Légi tánc',d:'A levegőben bevitt találat fent tart, és másfélszer akkorát sebez a repülő ellenfélen.',i:()=>by('levegőben [a]','levegőben {a}','levegőben X'),len:2.3,shot:0.84,ev:[[0.3,'j'],[0.55,'a'],[0.65,'>'],[0.73,'.'],[0.75,'a'],[0.85,'>'],[0.93,'.'],[0.95,'a'],[1.05,'>'],[1.13,'.'],[1.15,'a'],[1.25,'>'],[1.33,'.'],[1.35,'a']],set:()=>{dummy('bat',46,7);ents[0].y=P.y-64}},
   {id:'k3',br:0,cost:1,req:['c2', 'j2'],n:'Lecsapás',d:'A levegőből lecsapsz, és a lökéshullám mindenkit megsebez körülötted.',i:()=>by('levegőben [h]','levegőben {h}','levegőben Y'),len:1.8,shot:.86,ev:[[.35,'j'],[.7,'h']],set:()=>{dummy('goblin',62,2);dummy('goblin',-46,2)}},
   {id:'j1',br:1,cost:0,req:[],base:1,n:'Ugrás',d:'Ha tovább nyomod, magasabbra ugrasz. Az ellenfelek fejére ugrani is lehet.',i:()=>by('[j]','{j}','A'),len:1.5,shot:0.6,ev:[[.35,'j']],set:()=>{}},
   {id:'j2',br:1,cost:0,req:['j1'],auto:1,n:'Dupla ugrás',d:'A levegőben még egyszer elrugaszkodsz, bukfenccel.',i:()=>by('levegőben [j]','levegőben {j}','levegőben A'),len:2.2,shot:0.84,ev:[[.35,'j'],[.72,'j']],set:()=>{}},
   {id:'d0',br:1,cost:0,req:[],base:1,n:'Kitérés',d:'Átgurulsz az ellenfeleken és a támadásaikon, közben nem sebződsz.',i:()=>by('[d]','{D} vagy dupla irány','LB vagy RB'),len:1.5,shot:0.5,ev:[[.4,'D']],set:()=>dummy('goblin',60,2)},
   {id:'m1',br:1,cost:1,req:['j1', 'd0'],n:'Légi kitérés',d:'A kitérést ugrás közben is használhatod, ugrásonként egyszer.',i:()=>by('levegőben [d]','levegőben {D}','levegőben LB vagy RB'),len:2,shot:.8,ev:[[.35,'j'],[.72,'D']],set:()=>{}},
-  {id:'m2',br:1,cost:2,req:['d0'],n:'Suhanó vágás',d:'Kitérés közben csapsz, és végigvágsz mindenkin, akin átsuhansz.',i:()=>by('[d] majd [a]','{D}, majd bal egér','LB vagy RB, majd X'),len:2,shot:.68,ev:[[.45,'D'],[.55,'a']],set:()=>{dummy('goblin',66,2);dummy('goblin',112,2)}},
+  {id:'m2',br:1,cost:2,req:['d0'],n:'Suhanó vágás',d:'Kitérés közben csapsz, és végigvágsz mindenkin, akin átsuhansz.',i:()=>by('[d] majd [a]','{D}, majd {a}','LB vagy RB, majd X'),len:2,shot:.68,ev:[[.45,'D'],[.55,'a']],set:()=>{dummy('goblin',66,2);dummy('goblin',112,2)}},
   {id:'m3',br:1,cost:2,req:['d0'],n:'Tökéletes kitérés',d:'Ha átgurulsz egy ellenfélen vagy lövedéken, egy pillanatra lelassul körülötted a világ.',i:()=>by('[d] a támadásba','kitérés a támadásba','LB vagy RB a támadásba'),len:2.5,shot:.86,ev:[[.75,'D']],set:()=>shots.push({x:P.x+250,y:P.y+26,vx:-240,vy:0,r:4,t:0},{x:P.x+400,y:P.y-16,vx:-240,vy:0,r:4,t:0})},
   {id:'m4',br:1,cost:2,req:['m2', 'm3'],any:1,n:'Szívósság',d:'Négy élettel kezded a pályát három helyett.',i:()=>'állandó hatás, a következő pályakezdéstől',len:2.9,shot:.3,ev:[[2,'j']],set:()=>{P.x+=90;for(const q of scarf){q.x+=90;q.px+=90}shots.push({x:P.x+200,y:P.y+22,vx:-240,vy:0,r:4,t:0})},hearts:1},
-  {id:'w0',br:2,cost:0,req:[],auto:1,n:'Széllökés',d:'A Viharkürt ereje: ellöki az ellenfelet, a ládát és a lövedéket.',i:()=>by('[s]','jobb egérgomb vagy {s}','B'),len:1.7,shot:0.6,fx:14,mana:1,ev:[[.4,'s']],set:()=>dummy('goblin',90,2)},
-  {id:'f3',br:2,cost:1,req:['w0'],n:'Orkán',d:'A széllökés messzebbre ér, és meg is sebzi, akit eltalál.',i:()=>by('[s]','jobb egér','B'),len:1.8,shot:.6,fx:24,ev:[[.4,'s']],set:()=>{dummy('goblin',90,2);dummy('goblin',180,2)},mana:1},
-  {id:'f1',br:2,cost:2,req:['w0'],n:'Szélpenge',d:'Visszahívod a széllökést, és pengeként lövöd ki. Tele mana kell hozzá, mindet elviszi, és utána lassan tölt vissza.',i:()=>by('[s] gyorsan [h]','jobb egér, gyorsan {h}','B, gyorsan Y'),len:2.6,shot:1.08,fx:46,ev:[[.4,'s'],[.68,'h']],set:()=>{dummy('goblin',120,3);dummy('goblin',170,3)},mana:1},
-  {id:'f4',br:2,cost:2,req:['f1'],n:'Viharpenge',d:'A szélpenge másfélszer olyan messzire repül.',i:()=>by('[s] gyorsan [h]','jobb egér, gyorsan {h}','B, gyorsan Y'),len:2.8,shot:1.12,fx:56,ev:[[.4,'s'],[.68,'h']],set:()=>{dummy('goblin',150,3);dummy('goblin',270,2)},mana:1},
+  {id:'w0',br:2,cost:0,req:[],auto:1,n:'Széllökés',d:'A Viharkürt ereje: ellöki az ellenfelet, a ládát és a lövedéket.',i:()=>by('[s]','{s+}','B'),len:1.7,shot:0.6,fx:14,mana:1,ev:[[.4,'s']],set:()=>dummy('goblin',90,2)},
+  {id:'f3',br:2,cost:1,req:['w0'],n:'Orkán',d:'A széllökés messzebbre ér, és meg is sebzi, akit eltalál.',i:()=>by('[s]','{s}','B'),len:1.8,shot:.6,fx:24,ev:[[.4,'s']],set:()=>{dummy('goblin',90,2);dummy('goblin',180,2)},mana:1},
+  {id:'f1',br:2,cost:2,req:['w0'],n:'Szélpenge',d:'Visszahívod a széllökést, és pengeként lövöd ki. Tele mana kell hozzá, mindet elviszi, és utána lassan tölt vissza.',i:()=>by('[s] gyorsan [h]','{s}, gyorsan {h}','B, gyorsan Y'),len:2.6,shot:1.08,fx:46,ev:[[.4,'s'],[.68,'h']],set:()=>{dummy('goblin',120,3);dummy('goblin',170,3)},mana:1},
+  {id:'f4',br:2,cost:2,req:['f1'],n:'Viharpenge',d:'A szélpenge másfélszer olyan messzire repül.',i:()=>by('[s] gyorsan [h]','{s}, gyorsan {h}','B, gyorsan Y'),len:2.8,shot:1.12,fx:56,ev:[[.4,'s'],[.68,'h']],set:()=>{dummy('goblin',150,3);dummy('goblin',270,2)},mana:1},
   {id:'f2',br:2,cost:1,req:[],n:'Mély lélegzet',d:'A manád 40 százalékkal gyorsabban töltődik vissza, bármelyik elemet használod.',i:()=>'állandó hatás',len:3,shot:.75,ev:[[.5,'s'],[1.6,'s']],set:()=>{P.mana=60},mana:1}];
 const XPB={goblin:10,bat:10,skel:25,spiky:18,archer:18,crow:20,chief:90,boss:180},STYLE={up:.35,slam:.4,s3:.15,dash:.45,blade:.25,stomp:.1,gust:.5,crate:.8,reflect:.8,storm:.7};
 const PLACE=[ // where each skill hangs on its tree: across -1..1 from the trunk, and 0..1 up from the first fork
@@ -615,7 +615,7 @@ function level2(){ // the howling gorge: cross winds, crumbling planks
     [2,10,()=>'Süvítő szurdok: itt a szél is ellenfél'],[25,33,()=>'A korhadt deszka leszakad alattad. Ne állj meg rajta'],
     [44,52,()=>'Széllöket: ugorj vele, és messzebbre visz'],[74,82,()=>'Szembeszél: várd ki, amíg elül'],
     [84,90,()=>'Viharvarjú: amikor rikolt, rögtön zuhan. Térj ki'],
-    [111,116.5,()=>P.y>8*T?'':'Kőtábla: „A hegy lábánál a fű szembenéz a széllel.” '+by('[a] [a] [s]','bal egér, bal egér, jobb egér','X, X, B')],
+    [111,116.5,()=>P.y>8*T?'':'Kőtábla: „A hegy lábánál a fű szembenéz a széllel.” '+by('[a] [a] [s]','{a}, {a}, {s}','X, X, B')],
     [118,122.5,()=>shrine&&shrine.open&&!PR.st.scroll.wind?'A szikla megnyílt':'']];
 }
 function level3(){ // the roaring mills: moving platforms
@@ -639,7 +639,7 @@ function level3(){ // the roaring mills: moving platforms
   g(200,LW-1,15);cps.push({x:202,y:15});enemies(['goblin',206,15]);yard('scare',210,230);exitAt(231.5);
   decos([5,16,'bmill'],[9,16,'arch'],[36,14,'bmill'],[31,14,'col2'],[66,13,'bmill'],[73,13,'col'],[101,9,'col'],[110,9,'col2'],[114,15,'bmill'],[125,15,'arch'],[136,15,'col2'],[173,11,'bmill'],[180,11,'col'],[204,15,'arch'],[214,15,'bmill'],[221,15,'col']);
   hints=[[2,11,()=>'Zúgó malmok: a szél itt mindent mozgat'],[13,18,()=>'Ugorj a lebegő deszkára, veled együtt mozog'],
-    [38,46.5,()=>mills[0].on?'A malom húzza a liftet. Állj rá':by('[s] lökd meg a szélkereket','Jobb egérgomb: lökd meg a szélkereket','B gomb: lökd meg a szélkereket')],
+    [38,46.5,()=>mills[0].on?'A malom húzza a liftet. Állj rá':by('[s] lökd meg a szélkereket','{s}: lökd meg a szélkereket','B gomb: lökd meg a szélkereket')],
     [128,138,()=>'Told a ládát a falhoz, és mássz fel'],[140,146,()=>mills[1].on?'':'A kereket forgasd meg, az nyitja a kaput']];
 }
 function level4(){ // the storm gate: everything together, and whirlwinds bursting from the ground
@@ -825,19 +825,19 @@ function level1(){
   const K=(a,b,c)=>()=>by(a,b,c);
   hints=[
     [2,11,K('Bal oldali kar: mozgás','{l}, {r} vagy nyilak: mozgás','Bal kar vagy iránygombok: mozgás')],[11,17,K('[j] ugrás','{j}: ugrás','A gomb: ugrás')],
-    [18,24,K('Ugorj a fejére, vagy [a] gyors csapás','Ugorj a fejére, vagy bal egérgomb: gyors csapás','Ugorj a fejére, vagy X gomb: gyors csapás')],
+    [18,24,K('Ugorj a fejére, vagy [a] gyors csapás','Ugorj a fejére, vagy {a}: gyors csapás','Ugorj a fejére, vagy X gomb: gyors csapás')],
     [28,33.9,K('[d] kitérés, közben nem sebződsz','{D} vagy dupla irány: kitérés, közben nem sebződsz','LB és RB: kitérés, közben nem sebződsz')],
-    [44,50.5,()=>!has('k1')?(points()>0?'Van képességpontod! Nyisd meg a képességfát':'A szikra és az ölés XP-t ad. Szintlépéskor képességpont jár'):by('[a] [a] [a] a harmadik döfés hátralöki','Három gyors bal kattintás: a harmadik döfés hátralöki','X, X, X: a harmadik döfés hátralöki')],
-    [50.5,58,()=>!has('k3')?'':by('Levegőben [h] lecsapás','Levegőben {h} vagy nyomva tartott bal egérgomb: lecsapás','Levegőben Y: lecsapás')],
+    [44,50.5,()=>!has('k1')?(points()>0?'Van képességpontod! Nyisd meg a képességfát':'A szikra és az ölés XP-t ad. Szintlépéskor képességpont jár'):by('[a] [a] [a] a harmadik döfés hátralöki','{a} háromszor, gyorsan: a harmadik döfés hátralöki','X, X, X: a harmadik döfés hátralöki')],
+    [50.5,58,()=>!has('k3')?'':by('Levegőben [h] lecsapás','Levegőben {h}: lecsapás','Levegőben Y: lecsapás')],
     [34,38,()=>'A levegőben ugorj még egyszer: bukfences dupla ugrás'],
     [61,64,()=>'Ellenőrzőpont: zuhanás után innen folytatod'],
-    [83,88,K('Pajzsos: az erős csapás betöri [h]','Pajzsos: {h}, vagy tartsd nyomva a bal egérgombot, majd engedd el. Az erős csapás betöri','Pajzsos: az erős csapás betöri. Nyomd meg az Y gombot')],
-    [103.5,109.5,()=>P.relic?by('[s] lökd meg a szélkereket','Jobb egérgomb: lökd meg a szélkereket','B gomb: lökd meg a szélkereket'):''],
+    [83,88,K('Pajzsos: az erős csapás betöri [h]','Pajzsos: az erős csapás betöri. Nyomd meg: {h}','Pajzsos: az erős csapás betöri. Nyomd meg az Y gombot')],
+    [103.5,109.5,()=>P.relic?by('[s] lökd meg a szélkereket','{s}: lökd meg a szélkereket','B gomb: lökd meg a szélkereket'):''],
     [112,120,()=>'Az erőlökés a mélybe taszítja az ellenfelet'],
     [128,132,()=>'Tüskehátú: erre ne ugorj rá'],
     [134,143,()=>'A ládát csak a szél mozdítja. Told a falhoz, és mássz fel'],
-    [144,151,()=>!has('f1')?'':by('[s] majd gyorsan [h] szélpenge, ha tele a manád','Jobb egérgomb, majd gyorsan {h}: szélpenge, ha tele a manád','B, majd gyorsan Y: szélpenge, ha tele a manád')],
-    [168,176,()=>!has('k2')?'':by('[a] [a] [h] felütés, a levegőbe dobja','Két bal kattintás, majd {h}: felütés','X, X, Y: felütés, a levegőbe dobja')],
+    [144,151,()=>!has('f1')?'':by('[s] majd gyorsan [h] szélpenge, ha tele a manád','{s}, majd gyorsan {h}: szélpenge, ha tele a manád','B, majd gyorsan Y: szélpenge, ha tele a manád')],
+    [168,176,()=>!has('k2')?'':by('[a] [a] [h] felütés, a levegőbe dobja','{a} kétszer, majd {h}: felütés','X, X, Y: felütés, a levegőbe dobja')],
     [152,158,()=>'Ugorj a felszálló szélbe'],
     [193,198,()=>'A goblinvezér közel van. Ha rohan, a széllökés feldönti']
   ];
@@ -1873,7 +1873,7 @@ const winText=()=>lvN===1?['A romok csendesek','A goblinvezér rátalált a rejt
 function panel(k){
   release();root.classList.remove('play');
   const o={
-    relic:['Viharkürt','A szél őre valaha ezzel hívta a vihart. Most neked engedelmeskedik.',by('[s]','Jobb egérgomb vagy {s}','B gomb')+': erőlökés. Ellenfelet, ládát, lövedéket is ellök. A manád magától visszatölt.','Tovább'],
+    relic:['Viharkürt','A szél őre valaha ezzel hívta a vihart. Most neked engedelmeskedik.',by('[s]','{s+}','B gomb')+': erőlökés. Ellenfelet, ládát, lövedéket is ellök. A manád magától visszatölt.','Tovább'],
     over:['Elestél','Elfogyott minden életed. A pálya elölről indul, de az XP megmarad.',`Ebben a körben szerzett XP: ${runXP}.`,'Újra'],
     pause:['Szünet','',keysText(),'Folytatás'],
     scroll:['A Szél szent tekercse','A régi papok írása: „A kulcs megtalálásához meditálj a csend fennsíkján.”','Tartsd nyomva 3 másodpercig: '+by('[j]','{j}','A'),'Tovább'],
@@ -1901,7 +1901,7 @@ function pause(){if(state==='play'){state='pause';panel('pause')}}
 function win(){state='win';if(!dev&&!PR.st.done['p'+lvN]){PR.st.done['p'+lvN]=1;saveP()}inLevel=false;try{localStorage.removeItem(SK)}catch{}sfx.relic();if(!bests[lvN]||runT<bests[lvN].t)bests[lvN]={t:runT,got,total};try{localStorage.setItem('osforras.mix.best',JSON.stringify(bests))}catch{}panel('win')}
 const ico=t=>t.replace(/\[(\w)\]/g,(m,k)=>pic('i_'+k).replace('<img','<img class="ic"')); // [a] in a text = that button's icon
 function keysText(){return by('[j] ugrás, a levegőben újra · [a] gyors csapás · [h] erős csapás · [s] a forrás ereje · [d] kitérés',
-  '{l}, {r}: mozgás. {j}: ugrás, a levegőben újra. Bal egérgomb vagy {a}: kard, nyomva tartva erős csapás. {h}: erős csapás. Jobb egérgomb vagy {s}: a forrás ereje. {D}: kitérés. P: szünet. A gombok a Beállításokban átállíthatók.',
+  '{l}, {r}: mozgás. {j}: ugrás, a levegőben újra. {a+}: gyors csapás, nyomva tartva erős. {h+}: erős csapás. {s+}: a forrás ereje. {D}: kitérés. P: szünet. A gombok a Beállításokban átállíthatók.',
   'Bal kar: mozgás. A: ugrás, a levegőben újra. X: gyors csapás. Y: erős csapás. B: a forrás ereje. LB, RB: kitérés. Start: szünet.')}
 const MOVES=()=>['k1','k2','k3','m2','f1'].map(id=>[SKN[id].n,has(id)?SKN[id].i():'zárolt']).concat([['Kitérés',by('[d]','{D} vagy dupla irány','LB, RB')]]);
 const moveList=()=>MOVES().map(m=>`<div><dt>${m[0]}</dt><dd>${ico(m[1])}</dd></div>`).join('');
@@ -2142,7 +2142,7 @@ const medalPic=(x,y)=>{pl('#140f24',x-6,y-13,x,y-5,1.500);pl('#140f24',x+6,y-13,
 const ITEMS=[
   {id:'horn',n:'Viharkürt',k:'A szél ereklyéje',has:()=>P.relic||!!PR.st.done.p1,
     d:()=>lehel()?'A Viharőr eszköze volt, ezzel hívta a vihart. Amikor az Ősforrás összetört, a szél ereje ebbe zárult. A Viharőr maga bízta Lehelre, amíg még tudta, ki ő.':'A szél őre valaha ezzel hívta a vihart. A szélpap hozta el tőle, és a Szélfútta romok közé rejtette.',
-    f:()=>[by('[s]','Jobb egérgomb vagy {s}','B gomb')+': erőlökés. Ellenfelet, ládát, lövedéket is ellök.','A manád magától visszatölt. Az erőt nem tartod magadban, csak átengeded.'],dl:[['Itt találtad','Szélfútta romok']]},
+    f:()=>[by('[s]','{s+}','B gomb')+': erőlökés. Ellenfelet, ládát, lövedéket is ellök.','A manád magától visszatölt. Az erőt nem tartod magadban, csak átengeded.'],dl:[['Itt találtad','Szélfútta romok']]},
   {id:'scroll',n:'A Szél szent tekercse',k:'A régi papok írása',has:()=>!!PR.st.scroll.wind,
     d:()=>'A Süvítő szurdok rejtett szentélyében hevert. Ez áll rajta: „A kulcs megtalálásához meditálj a csend fennsíkján.”',
     f:()=>['Tartsd nyomva 3 másodpercig: '+by('[j]','{j}','A')],dl:[['Itt találtad','Süvítő szurdok']]},
@@ -2488,7 +2488,7 @@ let setFrom='title';
 function settings(from){
   if(from)setFrom=from;const keep=document.activeElement?.id;look('m');
   $('ovc').innerHTML='<h1>Beállítások</h1><div class="ml">'+['mus','fx'].map(k=>`<button class="mi vol" id="v_${k}" data-v="${k}"><span>${k==='mus'?'Zene':'Hangok'}</span><b class="pip" aria-label="${vol[k]} az 5-ből"><u data-d="-1">−</u>${pips(vol[k])}<u data-d="1">+</u></b></button>`).join('')+
-    mi('smus','Zenekészlet',{val:mset==='rec'?(recBad?'új (hiba)':'új'):'régi'})+mi('sez','Nehézség',{val:easy?'könnyű':'közepes'})+mi('scam','Kamera',{val:far?'távoli':'közeli'})+mi('skeys','Billentyűk')+mi('sdev','Fejlesztői mód',{val:dev?'be':'ki'})+(setFrom==='title'&&PR.st.intro?mi('tintro','Bevezető újra'):'')+(hasSave()?mi('twipe','Új játék, minden törlésével'):'')+mi('sback','Vissza',{go:1})+'</div>';
+    mi('smus','Zenekészlet',{val:mset==='rec'?(recBad?'új (hiba)':'új'):'régi'})+mi('sez','Nehézség',{val:easy?'könnyű':'közepes'})+mi('scam','Kamera',{val:far?'távoli':'közeli'})+mi('skeys','Gombok')+mi('sdev','Fejlesztői mód',{val:dev?'be':'ki'})+(setFrom==='title'&&PR.st.intro?mi('tintro','Bevezető újra'):'')+(hasSave()?mi('twipe','Új játék, minden törlésével'):'')+mi('sback','Vissza',{go:1})+'</div>';
   for(const b of $('ovc').querySelectorAll('.vol'))b.onclick=e=>{const k=b.dataset.v,u=e.target.closest('u');turnVol(k,u?+u.dataset.d:vol[k]>=5?-5:1)};
   $('sdev').onclick=()=>{dev=!dev;try{localStorage.setItem('osforras.mix.dev',dev?'1':'0')}catch{}hud();sfx.pick();settings()};
   $('smus').onclick=()=>{audio();mset=mset==='rec'?'synth':'rec';recBad=false;if(!recB[0])recQ[0]=null;if(!recB[1])recQ[1]=null;try{localStorage.setItem('osforras.mix.music',mset)}catch{}if(AC)playSong('');sfx.pick();settings()};
@@ -2499,10 +2499,12 @@ function settings(from){
   (keep&&$(keep)||$('v_mus')).focus({preventScroll:true});
 }
 const ACTS=[['l','Balra'],['r','Jobbra'],['j','Ugrás'],['a','Gyors csapás'],['h','Erős csapás'],['s','A forrás ereje'],['D','Kitérés']];
+function bindKey(c,name){const a=capKey;if(!a)return;capKey=null; // '' empties the row
+  if(!c)BIND[a]=[];else{for(const q in BIND)BIND[q]=BIND[q].filter(x=>x!==c);BIND[a]=[c,...BIND[a]].slice(0,3);if(name&&name.length===1&&name!==' ')KN[c]=name.toUpperCase()}saveKeys();sfx.pick();keysMenu()}
 function keysMenu(){ // every action and its keys; pick a row, press the new key
   capKey=null;const keep=document.activeElement?.id;look('m');
-  $('ovc').innerHTML='<h1>Billentyűk</h1><p class="k">Válassz egy sort, és nyomd meg az új gombot. Backspace: a sor törlése. Esc: mégse. Az egér marad: bal gomb kard, jobb gomb a forrás ereje.</p><div class="ml kl">'+ACTS.map(([a,n])=>mi('kb_'+a,n,{val:BIND[a].map(keyName).join(', ')||'nincs gomb'})).join('')+mi('kdef','Alaphelyzet')+mi('kback','Vissza',{go:1})+'</div>';
-  for(const [a] of ACTS)$('kb_'+a).onclick=()=>{capKey=a;$('kb_'+a).querySelector('b').textContent='nyomd meg az új gombot…';sfx.pick()};
+  $('ovc').innerHTML='<h1>Gombok</h1><p class="k">Válassz egy sort, és nyomd meg az új billentyűt vagy egérgombot. Backspace: a sor törlése. Esc: mégse.</p><div class="ml kl">'+ACTS.map(([a,n])=>mi('kb_'+a,n,{val:BIND[a].map(keyName).join(', ')||'nincs gomb'})).join('')+mi('kdef','Alaphelyzet')+mi('kback','Vissza',{go:1})+'</div>';
+  for(const [a] of ACTS)$('kb_'+a).onclick=()=>{capKey=a;$('kb_'+a).querySelector('b').textContent='billentyű vagy egérgomb…';sfx.pick()};
   $('kdef').onclick=()=>{BIND=defKeys();KN={};saveKeys();sfx.pick();keysMenu()};$('kback').onclick=()=>{sfx.back();settings()};$('kback').dataset.pb='B';
   (keep&&$(keep)||$('kb_l')).focus({preventScroll:true});
 }
@@ -2558,8 +2560,8 @@ function tapDir(k){const n=performance.now();if(tap.k===k&&n-tap.t<240){eD=k==='
 const down=k=>{if(K[k])return;K[k]=1;if(k==='j')eJ=1;if(k==='a')eA=1;if(k==='s')eS=1;if(k==='h')eH=1;if(k==='D')eD=K.r-K.l||P.dir;if(k==='DL')eD=-1;if(k==='DR')eD=1;if(k==='L1')eD=K.r-K.l||-1;if(k==='R1')eD=K.r-K.l||1;if(k==='l'||k==='r')tapDir(k)};
 const MK={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',KeyA:'l',KeyD:'r',KeyW:'u',KeyS:'d',Enter:'ok',Space:'ok',Escape:'back',Backspace:'back',KeyQ:'L1',KeyE:'R1',PageUp:'L1',PageDown:'R1',KeyT:'vw',KeyB:'y',KeyP:'st',KeyN:'x'};
 addEventListener('keydown',e=>{
-  if(capKey){e.preventDefault();const a=capKey,c=e.code;if(e.repeat||/^(Control|Alt|Meta|OS)/.test(c))return;capKey=null; // waiting for the new key of an action
-    if(c!=='Escape'){if(c==='Backspace'||c==='Delete')BIND[a]=[];else{for(const q in BIND)BIND[q]=BIND[q].filter(x=>x!==c);BIND[a]=[c,...BIND[a]].slice(0,2);if(e.key&&e.key.length===1&&e.key!==' ')KN[c]=e.key.toUpperCase()}saveKeys();sfx.pick()}keysMenu();return}
+  if(capKey){e.preventDefault();const c=e.code;if(e.repeat||/^(Control|Alt|Meta|OS)/.test(c))return; // waiting for the new key of an action
+    if(c==='Escape')keysMenu();else bindKey(c==='Backspace'||c==='Delete'?'':c,e.key);return}
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   audio();const menu=state!=='play'||!$('tree').hidden||!$('book').hidden||!$('tpop').hidden;
   if(menu){let m=MK[e.code];if(e.code==='KeyB'&&!$('tree').hidden)m=0;if(e.code==='KeyR'&&!$('tree').hidden)m='y';if(state==='intro'&&m==='back')m='st';if(!m)return;e.preventDefault();setMode('kb');if(e.repeat&&!'lrud'.includes(m))return;menuKey(m);return}
@@ -2573,11 +2575,13 @@ addEventListener('contextmenu',e=>e.preventDefault());
 for(const t of['touchstart','touchmove'])document.addEventListener(t,e=>{if(!e.target.closest('#ov,#tree,#tpop,#book,#mapui button,#dlg,#hud button,#prog button')&&e.cancelable)e.preventDefault()},{passive:false});
 addEventListener('pointerdown',e=>{lastPt=e.pointerType;if(e.pointerType==='touch'){aimX=null;setMode('touch');if(!touch){touch=true;resize()}}},true);
 /* mouse: left = sword (hold for heavy), right = source, facing the cursor */
-let lastPt='';const MB={0:'a',2:'s'};
+let lastPt='',eatClick=false;
 const aim=e=>{const b=cv.getBoundingClientRect();aimX=turned?(e.clientY-b.top)/b.height*VW:(e.clientX-b.left)/b.width*VW};
-cv.addEventListener('mousedown',e=>{const k=MB[e.button];if(lastPt==='touch'||state!=='play'||!k)return;e.preventDefault();cv.focus({preventScroll:true});setMode('kb');aim(e);down(k)});
+addEventListener('mousedown',e=>{if(!capKey||lastPt==='touch')return;e.preventDefault();e.stopPropagation();eatClick=true;addEventListener('mouseup',()=>setTimeout(()=>{eatClick=false},0),{once:true,capture:true});bindKey('Mouse'+e.button)},true); // while a row waits for its new key, a mouse button counts too
+for(const t of['click','auxclick'])addEventListener(t,e=>{if(eatClick){eatClick=false;e.preventDefault();e.stopPropagation()}},true);
+cv.addEventListener('mousedown',e=>{const k=KM['Mouse'+e.button];if(lastPt==='touch'||state!=='play'||!k)return;e.preventDefault();cv.focus({preventScroll:true});setMode('kb');aim(e);down(k)});
 addEventListener('mousemove',e=>{if(aimX!==null&&lastPt!=='touch')aim(e)});
-addEventListener('mouseup',e=>{const k=MB[e.button];if(k&&lastPt!=='touch')K[k]=0});
+addEventListener('mouseup',e=>{const k=KM['Mouse'+e.button];if(k&&lastPt!=='touch')K[k]=0});
 /* controller: standard layout (Xbox names; on PlayStation A=X, B=circle, X=square) */
 const gp={};
 function pads(){
