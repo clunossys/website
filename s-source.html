@@ -726,7 +726,7 @@ let SCRI=null;
 const RUNET={shrine:{hu:['A szél nem felejt','A csend a kulcs'],en:['The wind forgets not','Silence is the key']},
   gate:{hu:['A Viharkapu kulcsát','az ősök','a Csendre bízták'],en:['The key of the Storm Gate','the elders left','with Silence']},enter:{hu:['Aki belép,','a szelet hozza magával'],en:['Who enters','brings the wind along']},four:{hu:['Négy őrző,','egy Forrás'],en:['Four keepers,','one Source']},hush:{hu:['Itt hallgat a szél'],en:['Here the wind is silent']},oath:{hu:['Az eskü nem hal meg','az őrzővel'],en:['The oath does not die','with its keeper']}};
 function levelT(){noBoss();startAt={x:3,y:7};g(0,69,7);fill(8,24,9,20,0);fill(23,24,7,8,0);
-  hid.push({x0:8,x1:24,y0:9,y1:20,seen:0,fade:0,name:'Főzetverem'});lids.push({x:10,row:7,real:1,open:0,hold:0});
+  hid.push({x0:8,x1:24,y0:9,y1:20,seen:0,fade:0,name:'Főzetverem'});lids.push({x:10,row:7,real:1,open:0,hold:0,deep:1});
   crates.push({x:11*T,y:19*T,w:64,h:64,vx:0,vy:0,hx:11*T,hy:19*T});
   ['blue','gold','tri','rage','mist','mag'].forEach((id,k)=>{const R=21-2*k;if(k)plat(14,R,8);for(let j=0;j<6;j++)items.push({k:'pot',id,im:'pot_'+id,x:(14.2+j*1.25)*T+3,y:R*T-38,w:26,h:34})}); // six of each potion, a shelf for each kind
   drafts.push({x:23*T,y:3*T,w:2*T,h:18*T});decos([9,20.3,'torch'],[22,20.3,'torch']);cps.push({x:4,y:7});
@@ -872,7 +872,7 @@ function level4(){ // the Storm Gate: whirlwinds that walk the ground, the plate
   // Forgószelek útja, and the Viharjárat under it: a grate in the whirlwind's path, gusts in beats, niches to wait in
   g(52,64,12);cps.push({x:53,y:12});bolt(12,57,61);enemies(['archer',63,12],['crow',59,5]);
   items.push({k:'pot',id:'tri',im:'pot_tri',x:54.6*T+3,y:12*T-38,w:26,h:34});
-  lids.push({x:59,row:12,real:1,im:'lidG',open:0,hold:0},{x:55,row:12,real:0,im:'lidGf',msg:'Zárva.',open:0,hold:0});
+  lids.push({x:59,row:12,real:1,im:'lidG',open:0,hold:0,deep:1},{x:55,row:12,real:0,im:'lidGf',msg:'Zárva.',open:0,hold:0}); // deep: the shaft is two cells, both get the dark behind them
   hid.push({x0:53,x1:63,y0:14,y1:19,seen:0,fade:0,name:'Viharjárat'});fill(53,63,14,17,0);fill(60,63,18,19,1);for(const x of [55,57])fill(x,x,18,19,0);
   wind(55,59,14,18,190,3.4,2.1);decos([62.5,17.3,'torch'],[53.6,17.3,'torch']);
   lids.push({x:53.100,row:18,chest:1,loot:['bell4'],fixed:1,open:0,hold:0,b0:53*T,b1:55*T});items.push({k:'life',x:53.3*T,y:15.2*T,w:26,h:26},{k:'pot',id:'gold',im:'pot_gold',x:54.2*T,y:18*T-38,w:26,h:34});
@@ -903,7 +903,7 @@ function level4(){ // the Storm Gate: whirlwinds that walk the ground, the plate
   decor.push({k:'wbraz',x:203,y:15},{k:'wbraz',x:227.4,y:15});keySpot={x:111.5,row:17};
   decor.push({k:'bcloud',x:144.5,y:5,vm:1400},{k:'wdoor',x:231.250,y:15,front:1});
   // the crypt under the temple: a stone tomb between the pillars, which opens when the Keeper has fallen. No foes, no wind
-  lids.push({x:209,row:15,real:1,after:1,im:'lidK',open:0,hold:0});hid.push({x0:204,x1:215,y0:17,y1:19,seen:0,fade:0,name:'Kripta a templom alatt'});fill(204,215,17,19,0);
+  lids.push({x:209,row:15,real:1,after:1,im:'lidK',open:0,hold:0,deep:1});hid.push({x0:204,x1:215,y0:17,y1:19,seen:0,fade:0,name:'Kripta a templom alatt'});fill(204,215,17,19,0);
   lids.push({x:206,row:20,find:'oath4',im:'oath',fixed:1,open:0,hold:0},{x:213.2,row:20,chest:1,loot:['sh6'],sparks:10,fixed:1,open:0,hold:0});total+=10; // its own shard (it bore the number of one on level 3, and gave nothing to those who had that)
   
   decos([204.6,19.3,'torch'],[214.6,19.3,'torch']);decor.push({k:'runetext',x:209.5,y:17.25,t:'oath'});
