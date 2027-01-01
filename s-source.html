@@ -610,7 +610,7 @@ const PLACE=[ // where each skill hangs on its tree: across -1..1 from the trunk
   {w0:[-.3,.2],f2:[.42,.3],f3:[-.84,.52],f1:[-.36,.62],f4:[-.08,1]},{},{},{}]; // what a skill needs from another tab is written in its description
 const LATER={3:['Parázsszív','Hamubánya'],4:['Jégkönny','Fagyott katedrális'],5:['Égi szilánk','Vascitadella']}; // elements that open on later levels: relic, place
 const BRN=['Kard','Mozgás','Szél','Tűz','Jég','Villám'],SKN=Object.fromEntries(SKILLS.map(k=>[k.id,k]));
-let easy=false;try{easy=localStorage.getItem('osforras.fk.easy')==='1'}catch{}let tips=true,HORNGOT=0;try{tips=localStorage.getItem('osforras.fk.tips')!=='0'}catch{}const hornOwned=()=>!demo&&(!!PR.sk.w0||!!HORNGOT);
+let easy=false;try{easy=localStorage.getItem('osforras.fk.easy')==='1'}catch{}let tips=true,HORNGOT=0,bands=false;try{bands=localStorage.getItem('osforras.fk.bands')==='1'}catch{}try{tips=localStorage.getItem('osforras.fk.tips')!=='0'}catch{}const hornOwned=()=>!demo&&(!!PR.sk.w0||!!HORNGOT);
 const ez=()=>easy&&!demo; // easy: foes are slower, warn longer and rest between attacks
 let demo=null,dev=false,runXP=0,slow=0,pops=[];
 const PK='osforras.fk.profile',PR={xp:0,sk:{},seen:[],t:0,rs:0,st:{intro:0,done:{},scroll:{},key:{},gate:{}},bk:{}};
@@ -913,7 +913,7 @@ function level4(){ // the Storm Gate: whirlwinds that walk the ground, the plate
   {const on=!!PR.st.gate.wind;vk={x:233*T+448,rock:233*T+312,gby:192,rby:208,on,st:on?'on':'off',t:9,hold:0,lit:on?4:0,warn:0,asked:0,ready:false,burst:9}}
   if(PR.st.done.p4&&!dev){noBoss();for(const id of ['l','r']){const d=gateOf(id);d.want=d.open=1}startAt={x:217,y:15};npc={x:HOME[0],y:15*T,dir:-1,st:'post',t:0,gave:1,said:null,f:{x:HOME[1],dir:-1,give:0}}} // he does not come back before the Source is whole
   if(!PR.st.key.wind||dev)items.push({k:'key',x:111*T+2,y:14.1*T,w:28,h:36});
-  hints=[[2,8,()=>'Viharkapu: ahol a por kavarogni kezd, ott forgószél tör fel'],[8,15,()=>'Várd ki a forgószelet, vagy guruld át'],[40,50,()=>'A forgószél a szörnyeket is elhajítja. Lökd beléjük őket a széllel'],
+  hints=[[2,8,()=>'Viharkapu: ahol a por kavarogni kezd, ott forgószél tör fel'],[8,15,()=>'Várd ki a forgószelet. Csak tökéletes kitéréssel jutsz át rajta'],[40,50,()=>'A forgószél a szörnyeket is elhajítja. Lökd beléjük őket a széllel'],
     [121,129,()=>rock&&!rock.open?'A repedést három szélpenge vagy egy erős csapás töri be':''],
     [194,198,()=>boss.dead?'':'A kőtömböt vissza is fújhatod a gazdájának'],
     [240.5,243.2,()=>vk&&vk.st==='off'&&boss.dead&&(PR.st.key.wind||dev)?'Tartsd nyomva: '+by('[j]','{j}','A'):'']];
@@ -939,7 +939,7 @@ function upWorld(dt){
   for(const b of bolts){if(b.r){b.x=b.x0+Math.sin((runT+b.ph)*.55)*b.r;b.top=null}const t=boltT(b),near=Math.abs(b.x-p.x)<620&&!hush,half=h=>8+Math.max(0,h)*.09,cyc=(b.x0??b.x)*100+Math.floor((runT+b.ph)/(lvN===4&&!TEST?B4:3.200)),top=b.top??=boltTop(b);
     if((b.raw??t)>=.9&&(b.raw??t)-dt<.9&&near){nz(190,640,.95,.5,{q:.6,att:.14});nz(1000,330,1,.26,{q:1.6,att:.22,at:.08});osc(66,50,1,.13,{type:'sine',att:.16});osc(540*J(.05),780,.8,.03,{type:'sine',vb:.05,vr:6,att:.22});puff(b.x,b.y-3,14,'#d6f3ea',230,.5,2,-120);if(Math.abs(b.x-p.x)<260)bang(2)}
     const hot=lvN===4&&!TEST?b.raw>1.8&&b.raw<4.8:t>.9&&t<1.080,live=t>.3&&t<1.250;
-    if(hot){const h=b.y-(p.y+p.h/2);if(h>-12&&p.y+p.h/2>top&&Math.abs(p.x+p.w/2-b.x)<half(h)+p.w/2-2)hurtP(b.x,0,{amt:.5,fling:1})}
+    if(hot){const h=b.y-(p.y+p.h/2),dx=p.x+p.w/2-b.x,z=half(h)+p.w/2-2,inz=h>-12&&p.y+p.h/2>top&&Math.abs(dx)<z;if(lvN!==4||TEST){if(inz)hurtP(b.x,0,{amt:.5,fling:1})}else if(!inz){if(Math.abs(dx)<z+140)b.side=dx<0?-1:1}else if(p.pfT>0){}else if(p.dash>0&&has('m3')&&(p.dAge||0)<=PFW){p.pfT=.6;perfect()}else stormHit(b)}
     for(const e of ents){if(e.dead||e.dummy||e.t==='bat'||e.t==='crow')continue;const ex=e.x+e.w/2,h=b.y-(e.y+e.h/2);
       if(hot&&e.tw!==cyc&&h>-12&&e.y+e.h/2>top&&Math.abs(ex-b.x)<half(h)+e.w/2-2){e.tw=cyc;hurtE(e,3,ex<b.x?-1:1,{kb:230,lift:-470,tag:'storm'})} // caught: hurt and thrown
       else if(live&&e.kb<=0&&e.gr&&Math.abs(e.y+e.h-b.y)<6){const z=(lvN===4&&!TEST?44:11)+e.w/2;if(Math.abs(ex-b.x)<z){e.x=b.x+(ex<b.x?-z:z)-e.w/2;e.vx=0}}}} // on their own they stop at its edge
@@ -947,6 +947,11 @@ function upWorld(dt){
   const s=shrine;if(s&&s.open&&s.t<1.6){const a=s.t;s.t+=dt;if(!calm&&!demo)shake=Math.max(shake,4);const col=i=>s.x1-i;for(let i=0;i<=s.x1-s.x0;i++){const q=.35+i*.13;if(a<q&&s.t>=q){for(let y=s.y0;y<=s.y1;y++){set(col(i),y,0);puff(col(i)*T+16,y*T+16,6,INK,150,.7,5)}sfx.stomp()}}
     if(a<1.5&&s.t>=1.5&&!PR.st.scroll.wind)items.push({k:'scroll',x:s.ax*T+3,y:(s.y1-.9)*T-14,w:26,h:26})}
 }
+const PFW=.11; // a roll is a perfect one against a whirlwind if it reaches it within this long of its beginning
+function stormHit(b){const p=P,side=b.side||(p.x+p.w/2<b.x?-1:1),was=p.inv>0;p.dash=0;p.thruArm=0;
+  if(!was){hurtP(p.x+10-side*50,0,{amt:.5,fling:1});if(state!=='play')return}
+  if((was||p.stun<.3)&&!(p.twT>0)){p.twT=.3;p.vy=-440;p.cut=true;p.jumps=1;p.stun=.42;p.gr=false;sfx.flip();puff(p.x+10,p.y+30,8,'#d6f3ea',160,.4,2)}
+  p.vx=side*250}
 const boltTop=b=>{const cx=Math.floor(b.x/T);for(let y=Math.floor(b.y/T)-1;y>=0;y--)if(at(cx,y)===1)return (y+1)*T;return -9999}; // where a whirlwind meets rock above it
 const KNEEL={spr:'med',t:[.1,-1,-4.400,-6.500,0,3.500,0,4,-8.500],a:Math.PI/2,hx:7,hy:-12.500,L:15,sp:.4,noSword:true};
 function upPalace(p,dt){ // silence on the plateau; with the scroll, three seconds of stillness call the palace, and its door leads to the key
@@ -1467,7 +1472,7 @@ function step(dt){
   if(eA&&p.dash>0&&!p.dcut&&has('m2')){eA=0;p.dcut=true;p.dash=.21;p.hit.clear();sfx.rush()}
   if(eA){eA=0;p.bA=.2}if(eH){eH=0;if(has('c2'))p.bH=.24;else pop(p.x+10,p.y-12,'Még zárolva','#a8d4ff')}
   p.bA-=dt;p.bH-=dt;p.dcd-=dt;if(!K.a)p.comT-=dt;if(p.comT<=0)p.combo=0;
-  if(eD){const d=eD;eD=0;if(p.dcd<=0&&p.stun<=0&&!(p.atk>0&&p.mv==='slam')&&(p.gr||p.coy>0||(has('m1')&&!p.adash))){p.dcut=false;p.dash=.26;p.dcd=.5;p.dir=d;p.thru.clear();p.thruT=0;p.thruArm=0;p.atk=p.wind=p.hold=p.flip=0;if(!p.gr)p.adash=true;ghost.length=0;sfx.dash();puff(p.x+10,p.y+42,6,'#8fb5ab',90,.35,2)}}
+  if(eD){const d=eD;eD=0;if(p.dcd<=0&&p.stun<=0&&!(p.atk>0&&p.mv==='slam')&&(p.gr||p.coy>0||(has('m1')&&!p.adash))){p.dcut=false;p.dash=.26;p.dAge=0;p.dcd=.5;p.dir=d;p.thru.clear();p.thruT=0;p.thruArm=0;p.atk=p.wind=p.hold=p.flip=0;if(!p.gr)p.adash=true;ghost.length=0;sfx.dash();puff(p.x+10,p.y+42,6,'#8fb5ab',90,.35,2)}}
   const free=p.atk<=.04&&p.dash<=0&&p.stun<=0&&!(p.wind>0)&&!(gust&&gust.st==='back');
   if(p.bH>0&&free){p.bH=p.bA=0;if(inWin()&&!blade()){pop(p.x+10,p.y-12,'Tele mana kell','#96f6f0');if(!demo){const m=$('mana');m.classList.remove('no');void m.offsetWidth;m.classList.add('no')}}if((!p.gr&&p.coy<=0&&has('k3'))||(p.combo===2&&has('k2'))||blade())heavy();else p.wind=.28}
   else if(p.bA>0&&free){p.bA=0;p.combo=p.combo>=(has('k1')?3:2)?1:p.combo+1;p.comT=.62;swing('s'+p.combo)}
@@ -1493,7 +1498,7 @@ function step(dt){
   // gravity, updrafts
   p.vy=Math.min(620,p.vy+1500*dt);p.lift=false;
   for(const d of drafts)if(!(d.nest&&!boss.dead)&&over(p,d)){p.lift=true;p.vy+=(-250-p.vy)*Math.min(1,11*dt);p.jumps=1}
-  if(p.dash>0){p.dash-=dt;p.vx=p.dir*(p.dash>0?410:200);p.vy=p.gr?p.vy:0;if(ghost.length<4&&(!ghost.length||Math.abs(ghost[0].x-p.x)>20))ghost.unshift({x:p.x,y:p.y,t:.22})}
+  if(p.pfT>0)p.pfT-=dt;if(p.twT>0)p.twT-=dt;if(p.dash>0){p.dAge=(p.dAge||0)+dt;p.dash-=dt;p.vx=p.dir*(p.dash>0?410:200);p.vy=p.gr?p.vy:0;if(ghost.length<4&&(!ghost.length||Math.abs(ghost[0].x-p.x)>20))ghost.unshift({x:p.x,y:p.y,t:.22})}
   if(p.dash>0||p.thruArm||p.thruT>.3){for(const e of ents)if(!e.dead&&over(p,e))p.thru.add(e);if(!boss.dead&&over(p,boss))p.thru.add(boss)}
   if(p.dash>0){p.thruArm=1;p.thruD=p.dir}else{if(p.thruArm){p.thruArm=0;p.thruT=.4}p.dcut=false}
   if(p.thruT>0){p.thruT-=dt;if(p.stun<=0){let o=false;for(const e of p.thru)if(!e.dead&&over(p,e)){o=true;break}if(o)p.vx=p.thruD*230}if(p.thruT<=0)p.thru.clear()} // still inside someone: he slides on and out
@@ -1934,12 +1939,20 @@ function crisp(o,lit,seed){
   for(const [a,b] of lit){x.fillStyle='#ffd55e';x.fillRect(a,b,3,7);x.fillStyle='#ffe9b0';x.fillRect(a+1,b+1,1,4)}
   o.lw=W/2;o.lh=H/2;return o}
 function skin(){if(!artReady||!LAYS[1])return;const k=TIS[lvN]?lvN:1;Object.assign(TI,TIS[1],TIS[k]);layers=LAYS[k]||LAYS[1]} // each land has its own stone and its own far hills
+const MGLOW=[[0,'#fbf3cfaa'],[.35,'#e9e6bb40'],[1,'#e9e6bb00']],HZC={1:['#c48ad000','#c48ad030'],2:['#a8dce000','#a8dce038'],3:['#ffb84a00','#ffb84a30'],4:['#4a648000','#4a648030']},HZB={};
+const hexA=h=>{const n=parseInt(h.slice(1),16);return h.length>7?[(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,(n&255)/255]:[(n>>16)&255,(n>>8)&255,n&255,1]};
+const stopAt=(st,t)=>{let i=0;while(i<st.length-2&&t>st[i+1][0])i++;const a=hexA(st[i][1]),b=hexA(st[i+1][1]),u=clamp((t-st[i][0])/Math.max(1e-6,st[i+1][0]-st[i][0]),0,1);return 'rgba('+[0,1,2].map(k=>Math.round(a[k]+(b[k]-a[k])*u)).join(',')+','+(a[3]+(b[3]-a[3])*u).toFixed(3)+')'};
+function skyFill(c,W,H,st){if(!bands){const g=c.createLinearGradient(0,0,0,H);st.forEach(a=>g.addColorStop(...a));c.fillStyle=g;c.fillRect(0,0,W,H);return}
+  const S=40;for(let i=0;i<=S;i++){const y0=Math.max(0,Math.round((i-.5)/S*H)),y1=Math.min(H,Math.round((i+.5)/S*H));c.fillStyle=stopAt(st,i/S);c.fillRect(0,y0,W,y1-y0)}}
+function glowFill(c,x,y,r0,r1,st,n=7){ // smooth: sets the gradient and leaves the filling to the caller; in bands: paints the rings itself
+  if(!bands){const g=c.createRadialGradient(x,y,r0,x,y,r1);st.forEach(a=>g.addColorStop(...a));c.fillStyle=g;return false}
+  for(let i=n-1;i>=0;i--){c.fillStyle=stopAt(st,(i+.5)/n);c.beginPath();c.arc(x,y,r0+(r1-r0)*(i+1)/n,0,TAU);c.arc(x,y,r0+(r1-r0)*i/n,0,TAU,true);c.fill()}
+  c.fillStyle=stopAt(st,0);c.beginPath();c.arc(x,y,r0,0,TAU);c.fill();return true}
 function makeLayers(){
   skin();const W=cv.width,H=cv.height;
-  sky=off(W,H);let c=sky.getContext('2d'),gr=c.createLinearGradient(0,0,0,H);
-  SKYS[lvN].forEach(a=>gr.addColorStop(...a));c.fillStyle=gr;c.fillRect(0,0,W,H);
+  sky=off(W,H);let c=sky.getContext('2d'),gr;skyFill(c,W,H,SKYS[lvN]);
   const mx=lvN<3?-W*2:W*.7,my=H*.33,r=Math.min(W,H)*.15;
-  gr=c.createRadialGradient(mx,my,r*.8,mx,my,r*4.5);gr.addColorStop(0,'#fbf3cfaa');gr.addColorStop(.35,'#e9e6bb40');gr.addColorStop(1,'#e9e6bb00');c.fillStyle=gr;if(lvN!==4)c.fillRect(0,0,W,H);
+  if(lvN!==4&&!glowFill(c,mx,my,r*.8,r*4.5,MGLOW))c.fillRect(0,0,W,H);
   if(lvN===4)c.globalAlpha=0;c.fillStyle='#fbf4d4';c.beginPath();c.arc(mx,my,r,0,TAU);c.fill();
   c.fillStyle='#e3dbb0';for(const [a,b,s] of [[-.3,-.2,.22],[.25,.3,.3],[.35,-.35,.14],[-.4,.4,.13]]){c.beginPath();c.arc(mx+a*r,my+b*r,s*r,0,TAU);c.fill()}
   if(lvN!==4){for(let i=0;i<150;i++){const x=hash(i*1.7)*W,y=hash(i*3.1+7)**1.6*H*.62,b=hash(i*5.3);c.globalAlpha=.35+b*.65;c.fillStyle=['#ffffff','#bfe0ff','#ffe6b0','#ffc0e0'][i%4];c.fillRect(x|0,y|0,b>.86?2:1,b>.86?2:1);if(b>.95){c.globalAlpha=.5;c.fillRect((x|0)-2,(y|0),6,1);c.fillRect((x|0),(y|0)-2,1,6)}}c.globalAlpha=1;
@@ -2585,12 +2598,12 @@ function drawActors(vis){LIT=0;SKIP=0;
 let MOON=null,moonX=-1;
 function draw(){
   const W=cv.width/2,H=cv.height/2;G=ctx;ctx.setTransform(2,0,0,2,0,0);ctx.drawImage(sky,0,0,W,H);
-  if(lvN===1){const r=Math.min(W,H)*.15,S=Math.ceil(r*9);if(!MOON||MOON.width!==S*2){MOON=off(S*2,S*2);const c=MOON.getContext('2d'),m=S;c.scale(2,2);const q=S/2;let gr=c.createRadialGradient(q,q,r*.8,q,q,r*4.5);gr.addColorStop(0,'#fbf3cfaa');gr.addColorStop(.35,'#e9e6bb40');gr.addColorStop(1,'#e9e6bb00');c.fillStyle=gr;c.fillRect(0,0,S,S);c.fillStyle='#fbf4d4';c.beginPath();c.arc(q,q,r,0,TAU);c.fill();c.fillStyle='#e3dbb0';for(const [a,b,s] of [[-.3,-.2,.22],[.25,.3,.3],[.35,-.35,.14],[-.4,.4,.13]]){c.beginPath();c.arc(q+a*r,q+b*r,s*r,0,TAU);c.fill()}}
+  if(lvN===1){const r=Math.min(W,H)*.15,S=Math.ceil(r*9);if(!MOON||MOON.width!==S*2){MOON=off(S*2,S*2);const c=MOON.getContext('2d'),m=S;c.scale(2,2);const q=S/2;if(!glowFill(c,q,q,r*.8,r*4.5,MGLOW))c.fillRect(0,0,S,S);c.fillStyle='#fbf4d4';c.beginPath();c.arc(q,q,r,0,TAU);c.fill();c.fillStyle='#e3dbb0';for(const [a,b,s] of [[-.3,-.2,.22],[.25,.3,.3],[.35,-.35,.14],[-.4,.4,.13]]){c.beginPath();c.arc(q+a*r,q+b*r,s*r,0,TAU);c.fill()}}
     const tx=W*.7; // it hangs far away and never moves; the chapel may well stand before it
     moonX=tx;ctx.drawImage(MOON,moonX-S/2,H*.33-S/2,S,S)}
   const sh=shake?Math.round(rnd(-1,1)*shake*.25):0,cx=sn(cam.x/2)+sh,cy=sn(cam.y/2)+(shake?Math.round(rnd(-1,1)*shake*.25):0),dy=cam.y/2-145;
   layers.forEach((l,i)=>{const y=sn(H-200-dy*l.f*.5+(i-1)*3)-(lvN===4&&!TEST?34:0);let x=-(sn(cx*l.f)%LP);if(x>0)x-=LP;if(lvN===4&&!TEST&&i<3&&FART[0]){ctx.globalAlpha=[.5,.7,.9][i];for(let X=x;X<W;X+=LP)for(const [px,s,sd] of FARW[i]){const im=FART[Math.floor(time*(7+sd%3)+sd*3)%FART.length]||FART[0],w=ART.torn.fw/2*s,hh=Math.max(ART.torn.fh/2*s,y+FARB[i]+6),sx=Math.sin(time*(.32+sd*.03)+sd*2)*(5+i*2.5);ctx.drawImage(im,X+px+sx-w/2,y+FARB[i]-hh,w,hh)}ctx.globalAlpha=1}for(;x<W;x+=LP)put(l.o,x,y);
-    if(i<3){const f=ctx.createLinearGradient(0,H*.35,0,H*.8);f.addColorStop(0,lvN===2?'#a8dce000':lvN===3?'#ffb84a00':lvN===4?'#4a648000':'#c48ad000');f.addColorStop(1,lvN===2?'#a8dce038':lvN===3?'#ffb84a30':lvN===4?'#4a648030':'#c48ad030');ctx.fillStyle=f;ctx.fillRect(0,H*.35,W,H)}});
+    if(i<3&&bands){const q=HZB[lvN]||(HZB[lvN]=Array.from({length:9},(_,k)=>stopAt([[0,HZC[lvN][0]],[1,HZC[lvN][1]]],Math.min(1,(k+.5)/8)))),y0=H*.35,hh=H*.45/8;for(let k=0;k<8;k++){const ya=Math.round(y0+hh*k),yb=Math.round(y0+hh*(k+1));ctx.fillStyle=q[k];ctx.fillRect(0,ya,W,yb-ya)}ctx.fillStyle=q[8];ctx.fillRect(0,Math.round(y0+hh*8),W,H)}else if(i<3){const f=ctx.createLinearGradient(0,H*.35,0,H*.8);f.addColorStop(0,lvN===2?'#a8dce000':lvN===3?'#ffb84a00':lvN===4?'#4a648000':'#c48ad000');f.addColorStop(1,lvN===2?'#a8dce038':lvN===3?'#ffb84a30':lvN===4?'#4a648030':'#c48ad030');ctx.fillStyle=f;ctx.fillRect(0,H*.35,W,H)}});
   if(lvN>1){ctx.fillStyle=['','','#1a2a5a10','#6a2a2a10','#0a102420'][lvN];ctx.fillRect(0,0,W,H)}if(lvN===4&&!TEST&&DECK4){const gy=P.gr?P.y+P.h:DKY??P.y+P.h;DKY=DKY===null||Math.abs(gy-DKY)>700?gy:DKY+(gy-DKY)*.03;const yd=Math.round(Math.min(0,(DKY-4.6*44)/2-cam.y/2-152));let x=-(sn(cx*.1)%LP);if(x>0)x-=LP;for(;x<W;x+=LP)ctx.drawImage(DECK4,x,yd,600,DECK4.height/2)}
   ctx.translate(-cx,-cy);
   const x0=Math.floor(cx/16)-1,x1=Math.ceil((cx+W)/16)+1,y0=Math.floor(cy/16)-1,y1=Math.ceil((cy+H)/16)+1,vis=(x,m=160)=>x/2>cx-m&&x/2<cx+W+m;
@@ -3057,7 +3070,7 @@ function drawBook(){
   for(const b of $('blist').children)b.onclick=()=>{bsel=b.dataset.f;drawBook()};
   $('btx').innerHTML=!m?'<h3>Ismeretlen lény</h3><p>Még nem találkoztál vele. Ha a közelébe érsz, bekerül a könyvbe.</p>':
     `<em>${f.k}</em><h3>${f.n}</h3><p>${f.d}</p><h4>Amit tudni érdemes</h4><ul>${f.f.concat(f.after&&killed(f.id)?[f.after]:[]).map(t=>`<li>${t}</li>`).join('')}</ul><h4>Így győzöd le a leghatékonyabban</h4>`+
-    (known?`<div class="wk">${f.weak.map(([s])=>`<span><img alt="" src="${thumbs[s]}">${SKN[s].n}</span>`).join('')}</div><p class="k">Ezek a találatok másfélszer akkorát sebeznek rajta.</p>`:'<p class="k">Győzd le egyszer, és kiderül a gyengéje.</p>')+
+    (known?`<div class="wk">${f.weak.map(([s])=>`<span><img alt="" src="${ART.menu.icons[s]||thumbs[s]}">${SKN[s].n}</span>`).join('')}</div><p class="k">Ezek a találatok másfélszer akkorát sebeznek rajta.</p>`:'<p class="k">Győzd le egyszer, és kiderül a gyengéje.</p>')+
     `<dl><div><dt>Fő lakhelye</dt><dd>${NODES[f.home].n}</dd></div><div><dt>Legyőzve</dt><dd>${k}</dd></div></dl>`;
 }
 function bookTab(t){btab=((t|0)%3+3)%3;$('bpage').scrollTop=0;$('blist').scrollTop=0;drawBook()}
@@ -3361,12 +3374,12 @@ let setFrom='title';
 function settings(from){
   if(from)setFrom=from;const keep=document.activeElement?.id;look('m');
   $('ovc').innerHTML='<h1>Beállítások</h1><div class="ml">'+['mus','fx'].map(k=>`<button class="mi vol" id="v_${k}" data-v="${k}"><span>${k==='mus'?'Zene':'Hangok'}</span><b class="pip" aria-label="${vol[k]} az 5-ből"><u data-d="-1">−</u>${pips(vol[k])}<u data-d="1">+</u></b></button>`).join('')+
-    mi('smus','Zenekészlet',{val:mset==='rec'?(recBad?'új (hiba)':'új'):'régi'})+mi('sez','Nehézség',{val:easy?'könnyű':'közepes'})+mi('scam','Kamera',{val:far?'távoli':'közeli'})+mi('stip','Oktató feliratok',{val:tips?'be':'ki'})+mi('skeys','Gombok')+mi('sdev','Fejlesztői mód',{val:dev?'be':'ki'})+(setFrom==='title'&&PR.st.intro?mi('tintro','Bevezető újra'):'')+(hasSave()?mi('twipe','Új játék, minden törlésével'):'')+mi('sback','Vissza',{go:1})+'</div>';
+    mi('smus','Zenekészlet',{val:mset==='rec'?(recBad?'új (hiba)':'új'):'régi'})+mi('sez','Nehézség',{val:easy?'könnyű':'közepes'})+mi('scam','Kamera',{val:far?'távoli':'közeli'})+mi('stip','Oktató feliratok',{val:tips?'be':'ki'})+mi('ssky','Ég',{val:bands?'sávos':'sima'})+mi('skeys','Gombok')+mi('sdev','Fejlesztői mód',{val:dev?'be':'ki'})+(setFrom==='title'&&PR.st.intro?mi('tintro','Bevezető újra'):'')+(hasSave()?mi('twipe','Új játék, minden törlésével'):'')+mi('sback','Vissza',{go:1})+'</div>';
   for(const b of $('ovc').querySelectorAll('.vol'))b.onclick=e=>{const k=b.dataset.v,u=e.target.closest('u');turnVol(k,u?+u.dataset.d:vol[k]>=5?-5:1)};
   $('sdev').onclick=()=>{dev=!dev;try{localStorage.setItem('osforras.fk.dev',dev?'1':'0')}catch{}hud();sfx.pick();settings()};
   $('smus').onclick=()=>{audio();mset=mset==='rec'?'synth':'rec';recBad=false;if(!recB[0])recQ[0]=null;if(!recB[1])recQ[1]=null;try{localStorage.setItem('osforras.fk.music',mset)}catch{}if(AC)playSong('');sfx.pick();settings()};
 
-  $('scam').onclick=()=>{far=!far;try{localStorage.setItem('osforras.fk.far',far?'1':'0')}catch{}resize();if(P){cam.x=clamp(P.x+10-VW/2,0,LW*T-VW);camera(9)}sfx.pick();settings()};$('skeys').onclick=()=>{sfx.pick();keysMenu()};$('stip').onclick=()=>{tips=!tips;try{localStorage.setItem('osforras.fk.tips',tips?'1':'0')}catch{}hintNow='';sfx.pick();settings()};
+  $('scam').onclick=()=>{far=!far;try{localStorage.setItem('osforras.fk.far',far?'1':'0')}catch{}resize();if(P){cam.x=clamp(P.x+10-VW/2,0,LW*T-VW);camera(9)}sfx.pick();settings()};$('skeys').onclick=()=>{sfx.pick();keysMenu()};$('ssky').onclick=()=>{bands=!bands;try{localStorage.setItem('osforras.fk.bands',bands?'1':'0')}catch{}MOON=null;for(const k in HZB)delete HZB[k];if(VW)makeLayers();sfx.pick();settings()};$('stip').onclick=()=>{tips=!tips;try{localStorage.setItem('osforras.fk.tips',tips?'1':'0')}catch{}hintNow='';sfx.pick();settings()};
   $('sez').onclick=()=>{easy=!easy;try{localStorage.setItem('osforras.fk.easy',easy?'1':'0')}catch{}sfx.pick();settings()};
   $('sback').onclick=leaveSettings;$('sback').dataset.pb='B';if($('tintro'))$('tintro').onclick=startIntro;if($('twipe'))$('twipe').onclick=()=>askWipe(()=>settings());
   (keep&&$(keep)||$('v_mus')).focus({preventScroll:true});
@@ -3644,7 +3657,7 @@ requestAnimationFrame(frame);openCloud();});
 let bouncing=false;
 async function bounce(sec,f){const kp=[AC,master,fxG,musG,musLP,verb,noiseBuf,song,songId],W=window.AudioContext,oc=new OfflineAudioContext(2,44100*sec,44100);let b;try{window.AudioContext=function(){return oc};AC=null;song=null;audio();bouncing=true;f(oc);b=oc.startRendering()}finally{window.AudioContext=W;bouncing=false;[AC,master,fxG,musG,musLP,verb,noiseBuf,song,songId]=kp}return (await b)}
 const bounceSong=(id,sec,h)=>bounce(sec,()=>{songId='';playSong(id);song.hot.gain.value=h;const q=60/song.s.bpm/4;for(let i=0;.05+i*q<sec;i++)beat(song,i,.05+i*q,q)});
-window.__game={sfx,get vk(){return vk},get items(){return items},get rings(){return rings},get camAt(){return cam},get mus(){return {set:mset,id:songId,rec:song?song.rec||0:null,loop:song&&song.src?[song.src.loop,song.src.loopStart,song.src.loopEnd]:null,loaded:recB.map(b=>!!b),bad:recBad}},get palace(){return palace},get vk(){return vk},get npc(){return npc},get talk(){return talk},get warp(){return warp},get hush(){return [song?+song.out.gain.value.toFixed(3):null,ambG?+ambG.gain.value.toFixed(4):null]},get easy(){return easy},set easy(v){easy=v},mapWays,get intro(){return intro},drawIntro,bounce,bounceSong,chordOf,beat,SONGS,DIE,BODY,hitS,sfx,setVol,menuKey,mapStep,settings,get song(){return song&&[songId,song.step,heat]},get AC(){return AC},get mode(){return mode},setLv(n,x){lvN=n;restart();inLevel=true;if(x!=null){P.x=x*T}},get lvN(){return lvN},get lifts(){return lifts},get lids(){return lids},get keysNow(){return K},get rock(){return rock},rockHit,get tips(){return tips},get hints(){return hints},hintOn,hornOwned,get mills(){return mills},get shrine(){return shrine},get bolts(){return bolts},get cps(){return cps},grab,give,step1:()=>step(DT),mapa:()=>map,die,gateFilm,win,openMap,openBook,startIntro,nextLine,pickNode,showTitle,mapState:()=>[walker.i,mapSel,nodeSt(1),nodeSt(2)],get cine(){return cine},get introI(){return intro&&intro.i},items_:()=>items,film(id,ts){const o=newDemo(SKN[id]),out=[];let t=0;for(const q of ts){runDemo(o,q-t);t=q;out.push([tcv.toDataURL(),o.w.ents.map(e=>+e.hp.toFixed(1)),o.w.P.lives,Math.round(o.w.P.mana)])}return out},PR,has,lvl,points,addXP,openTree,setDev(v){dev=v},SKILLS,get pops(){return pops},get runXP(){return runXP},K,down,step:(n=1)=>{for(let i=0;i<n&&state==='play';i++)step(DT)},get P(){return P},get boss(){return boss},get ents(){return ents},get crates(){return crates},get gust(){return gust},get shots(){return shots},get gates(){return gates},get items(){return items},get state(){return state},freeze(){state='frozen'},thaw(){state='play'},cam:()=>{for(let i=0;i<200;i++)camera(.05)}};
+window.__game={sfx,get vk(){return vk},get items(){return items},get rings(){return rings},get camAt(){return cam},get mus(){return {set:mset,id:songId,rec:song?song.rec||0:null,loop:song&&song.src?[song.src.loop,song.src.loopStart,song.src.loopEnd]:null,loaded:recB.map(b=>!!b),bad:recBad}},get palace(){return palace},get vk(){return vk},get npc(){return npc},get talk(){return talk},get warp(){return warp},get hush(){return [song?+song.out.gain.value.toFixed(3):null,ambG?+ambG.gain.value.toFixed(4):null]},get easy(){return easy},set easy(v){easy=v},mapWays,get intro(){return intro},drawIntro,bounce,bounceSong,chordOf,beat,SONGS,DIE,BODY,hitS,sfx,setVol,menuKey,mapStep,settings,get song(){return song&&[songId,song.step,heat]},get AC(){return AC},get mode(){return mode},setLv(n,x){lvN=n;restart();inLevel=true;if(x!=null){P.x=x*T}},get lvN(){return lvN},get lifts(){return lifts},get lids(){return lids},get keysNow(){return K},get rock(){return rock},rockHit,get tips(){return tips},get bands(){return bands},get hints(){return hints},hintOn,hornOwned,get mills(){return mills},get shrine(){return shrine},get bolts(){return bolts},get cps(){return cps},grab,give,step1:()=>step(DT),mapa:()=>map,die,gateFilm,win,openMap,openBook,startIntro,nextLine,pickNode,showTitle,mapState:()=>[walker.i,mapSel,nodeSt(1),nodeSt(2)],get cine(){return cine},get introI(){return intro&&intro.i},items_:()=>items,film(id,ts){const o=newDemo(SKN[id]),out=[];let t=0;for(const q of ts){runDemo(o,q-t);t=q;out.push([tcv.toDataURL(),o.w.ents.map(e=>+e.hp.toFixed(1)),o.w.P.lives,Math.round(o.w.P.mana)])}return out},PR,has,lvl,points,addXP,openTree,setDev(v){dev=v},SKILLS,get pops(){return pops},get runXP(){return runXP},K,down,step:(n=1)=>{for(let i=0;i<n&&state==='play';i++)step(DT)},get P(){return P},get boss(){return boss},get ents(){return ents},get crates(){return crates},get gust(){return gust},get shots(){return shots},get gates(){return gates},get items(){return items},get state(){return state},freeze(){state='frozen'},thaw(){state='play'},cam:()=>{for(let i=0;i<200;i++)camera(.05)}};
 }
 </script>
 </body>
